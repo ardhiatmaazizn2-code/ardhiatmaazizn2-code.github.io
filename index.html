@@ -1186,7 +1186,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="cap">In the group, on one business process standard, counted on 14 December 2026</p>
    <div class="cv"><canvas id="bp-real" class="dotf" role="img" aria-label="78 filled squares, one for each section on the standard"></canvas></div>
    <dl class="facts"><div><dt>6</dt><dd>Companies on the standard</dd></div><div><dt>27</dt><dd>Divisions in those companies</dd></div></dl>
-   <figcaption class="src">Real: the group&rsquo;s business process monitoring of 14 December 2026. The audit below runs on the invented Site Alfa: the same 13 sections the KPI tree uses in step 3 and the same positions on the list in step 4.</figcaption>
+   <figcaption class="src">Real: the group&rsquo;s business process monitoring of 14 December 2026; each square is one section. The audit below runs on the invented Site Alfa: the same 13 sections the KPI tree uses in step 3 and the same positions on the list in step 4.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh2a">
@@ -1488,7 +1488,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="big" id="pr-big"></p>
    <p class="cap" id="pr-cap"></p>
    <div class="prmini" id="pr-mini" aria-hidden="true"></div>
-   <figcaption class="src">Site Alfa is invented and its figures are dummy. The six checks and the rule that only Raker commitments count are the ones I use.</figcaption>
+   <div class="prkey"><span><i class="on"></i>On target</span><span><i class="under"></i>90% to 99%</span><span><i class="miss"></i>Under 90%</span><span><i class="nodata"></i>No figure</span><span><i class="absent"></i>Not on the dashboard</span></div>
+   <figcaption class="src">Each square is one KPI in the count above. Site Alfa is invented and its figures are dummy. The six checks and the rule that only Raker commitments count are the ones I use.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh8">
@@ -1525,9 +1526,9 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   <figure class="ofig fc">
    <p class="big" id="en-big">57.8%<small>replied</small></p>
    <p class="cap">Staff past one year, all replies over all staff. Averaging the department rates read 54.9%.</p>
-   <div class="cv"><canvas id="tr-real" class="dotf" role="img" aria-label="540 dots for a dummy set of eligible employees, 312 of them filled"></canvas></div>
+   <div class="cv"><canvas id="tr-real" class="dotf" role="img" aria-label="540 dots, one for each employee past one year; the 312 filled dots replied"></canvas></div>
    <dl class="facts"><div><dt>24</dt><dd>Departments scored</dd></div><div><dt>351</dt><dd>Responses in all</dd></div></dl>
-   <figcaption class="src">Dummy figures with the same pattern as the real survey: averaging the department rates reads lower than dividing all replies by all staff. 312 &divide; 540 = 57.8%.</figcaption>
+   <figcaption class="src">Each dot is one employee past one year; a filled dot replied. Dummy figures with the same pattern as the real survey: averaging the department rates reads lower than dividing all replies by all staff. 312 &divide; 540 = 57.8%.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh7">
@@ -2327,7 +2328,7 @@ function renderIN(R){
   for(o=0;o<xs.length;o++){var px=X(xs[o]),py=Y(ys[o]);if(!o)cx.moveTo(px,py);else{cx.lineTo(px,Y(ys[o-1]));cx.lineTo(px,py);}}
   cx.stroke();
   if(gate>0){cx.fillStyle='#b8321c';cx.font='600 12px Jost, Arial, sans-serif';cx.textAlign='right';cx.fillText('−'+(cw<460?'Rp '+nf(gate/1e6,1)+' m':rpm(gate)),X(90)-8,Y(ys[gi-1])+18);}
-  if(bi>0){cx.fillStyle=ink;cx.font='12px Jost, Arial, sans-serif';cx.textAlign='left';cx.fillText('basic rate steps up',X(xs[bi])+7,(Y(ys[bi])+Y(ys[bi-1]))/2+4);}
+  if(bi>0){cx.fillStyle=ink;cx.font='12px Jost, Arial, sans-serif';var bl='basic rate steps up',bx=X(xs[bi]),by=(Y(ys[bi])+Y(ys[bi-1]))/2+4;if(bx+7+cx.measureText(bl).width>cw-pd.r){cx.textAlign='right';cx.fillText(bl,bx-7,by);}else{cx.textAlign='left';cx.fillText(bl,bx+7,by);}}
   if(cur>=80&&cur<=115){var qx=X(cur),qy=Y(ys[cur-80]);cx.beginPath();cx.arc(qx,qy,7,0,6.2832);cx.fillStyle='#2747b3';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#fff';cx.stroke();}
   var pl=R.pool;
   var rpb=function(v){return Math.abs(v)>=1e6?'Rp '+nf(v/1e6,1)+'<small> million</small>':rp(v);};
