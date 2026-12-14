@@ -1502,7 +1502,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="cap" id="pr-cap"></p>
    <div class="prmini" id="pr-mini" aria-hidden="true"></div>
    <div class="prkey"><span><i class="on"></i>On target</span><span><i class="under"></i>90% to 99%</span><span><i class="miss"></i>Under 90%</span><span><i class="nodata"></i>No figure</span><span><i class="absent"></i>Not on the dashboard</span></div>
-   <figcaption class="src">Each square is one KPI in the count above. Site Alfa is invented and its figures are dummy. The six checks and the rule that only Raker commitments count are the ones I use.</figcaption>
+   <figcaption class="src">Each square is one KPI in the count above, in the order of the table below. Site Alfa is invented and its figures are dummy. The six checks and the rule that only Raker commitments count are the ones I use.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh8">
@@ -2568,7 +2568,8 @@ function renderPR(){
       zeros=E.filter(function(e){return e.onDash&&!e.k.zok&&e.k.a.some(function(v){return v===0;});}),
       rkOn=on(rk),dkOn=on(dk),pct=function(a,b){return Math.round(a/b*100)+'%';};
   $('pr-big').innerHTML=(dash?dkOn:rkOn)+'<small>KPIs on target</small>';
-  $('pr-cap').innerHTML=dash?'In September, counted against the '+dk.length+' on the dashboard. Counted against the '+rk.length+' committed at the Raker, it is '+rkOn+'.':'In September, counted against the '+rk.length+' committed at the Raker. Counted against the '+dk.length+' on the dashboard instead, it would read '+dkOn+'.';
+  var ex=dk.filter(function(e){return !e.k.raker;}),pl=function(n,a,b){return n+' '+(n===1?a:b);};
+  $('pr-cap').innerHTML=dash?'Counted on the '+dk.length+' KPIs of the dashboard, which leaves out '+pl(absent.length,'Raker commitment','Raker commitments')+' and adds '+pl(ex.length,'KPI','KPIs')+' nobody committed to. Against the '+rk.length+' committed at the Raker, '+rkOn+(rkOn===1?' is':' are')+' on target.':'Site Alfa&rsquo;s Mining Department committed '+rk.length+' KPIs at the Raker, and '+rkOn+(rkOn===1?' is':' are')+' on target in September. Its dashboard shows '+dk.length+': it leaves out '+pl(absent.length,'commitment','commitments')+' and adds '+pl(ex.length,'KPI','KPIs')+' nobody committed to, so it would read '+dkOn+'.';
   $('pr-mini').innerHTML=(dash?dk:rk).map(function(e){return '<i class="'+e.st+'"></i>';}).join('');
   var s1;
   if(dash)s1='Counted against the dashboard, extras included, the department shows <b>'+dk.length+'</b> KPIs and <b>'+dkOn+'</b> on target, '+pct(dkOn,dk.length)+'. Against its Raker commitment it has <b>'+rk.length+'</b> KPIs and <b>'+rkOn+'</b> on target, '+pct(rkOn,rk.length)+'.';
