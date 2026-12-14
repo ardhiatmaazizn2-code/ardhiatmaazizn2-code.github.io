@@ -922,6 +922,21 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
 @media (max-width:760px){.rd-mo{width:44px;padding:0;justify-content:center}.rd-mo .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
 @media print{.js-anim .rv,.js-anim .rv-mask,.js-anim .rd-parts li,.js-anim .pline li{opacity:1!important;transform:none!important;clip-path:none!important}}
 
+/* fleet against the plan, under the manpower insight */
+.mpcap{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--ink2);margin:-6px 0 18px;max-width:76ch}
+.mpcap b{color:var(--ink);font-weight:600}
+.mpcap.short b{color:var(--r)}
+
+/* phone: text tables stack row by row */
+@media (max-width:640px){
+.att.stk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.att.stk,.att.stk tbody,.att.stk tr,.att.stk td{display:block;width:auto}
+.att.stk tr{border-bottom:1px solid var(--line2);padding:12px 0 14px}
+.att.stk td{border:0;padding:0;white-space:normal}
+.att.stk td:first-child{white-space:normal;font-weight:600;font-size:15.5px;line-height:1.35}
+.att.stk td+td::before{content:attr(data-label);display:block;margin-top:8px;font-size:12.5px;font-weight:500;color:var(--ink2)}
+}
+
 </style>
 </head>
 <body>
@@ -973,8 +988,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
  </div>
  <ul class="rd-pillars">
   <li><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="17" cy="23" r="13"/><circle cx="17" cy="23" r="7.5"/><circle cx="17" cy="23" r="1.6"/><path d="M17 23 33 7"/><path d="M26.5 6.5 33 7l.5 6.5"/></svg><h3>Business strategy and planning</h3><p>The strategic plan, the corporate KPIs worked back from it, and the monthly review against them.</p><p class="rd-steps"><a href="#strategic-plan">Step 1</a><a href="#kpi-tree">Step 3</a><a href="#performance-review">Step 8</a></p></li>
-  <li><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="14" y="4" width="12" height="9" rx="2"/><rect x="2.5" y="27" width="10.5" height="9" rx="2"/><rect x="14.75" y="27" width="10.5" height="9" rx="2"/><rect x="27" y="27" width="10.5" height="9" rx="2"/><path d="M20 13v14M7.75 27v-6h24.5v6"/></svg><h3>Organization development</h3><p>Business process documents, job descriptions, manpower sizing and the workforce supply forecast.</p><p class="rd-steps"><a href="#business-process">Step 2</a><a href="#roles">Step 4</a><a href="#manpower">Step 5</a><a href="#workforce">Step 6</a></p></li>
-  <li><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M4 35.5h32"/><rect x="8" y="23" width="5.5" height="12.5" rx="1"/><rect x="17.25" y="17" width="5.5" height="18.5" rx="1"/><rect x="26.5" y="10" width="5.5" height="25.5" rx="1"/><path d="M5 18 14 11l6 4L33 5"/><path d="M27.5 4.5H33V10"/></svg><h3>Performance and engagement</h3><p>Incentive pay tied to the same targets, and the engagement survey that listens back.</p><p class="rd-steps"><a href="#incentive">Step 7</a><a href="#engagement">Step 9</a></p></li>
+  <li><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="14" y="4" width="12" height="9" rx="2"/><rect x="2.5" y="27" width="10.5" height="9" rx="2"/><rect x="14.75" y="27" width="10.5" height="9" rx="2"/><rect x="27" y="27" width="10.5" height="9" rx="2"/><path d="M20 13v14M7.75 27v-6h24.5v6"/></svg><h3>Organization development</h3><p>Organization structure, positions and grades, business process documents, job descriptions, manpower sizing and the workforce supply forecast.</p><p class="rd-steps"><a href="#business-process">Step 2</a><a href="#roles">Step 4</a><a href="#manpower">Step 5</a><a href="#workforce">Step 6</a></p></li>
+  <li><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M4 35.5h32"/><rect x="8" y="23" width="5.5" height="12.5" rx="1"/><rect x="17.25" y="17" width="5.5" height="18.5" rx="1"/><rect x="26.5" y="10" width="5.5" height="25.5" rx="1"/><path d="M5 18 14 11l6 4L33 5"/><path d="M27.5 4.5H33V10"/></svg><h3>Performance and engagement</h3><p>Individual plans (IPPA) carried down from the KPI tree, incentive pay tied to the same targets, and the engagement survey that listens back.</p><p class="rd-steps"><a href="#kpi-tree">Step 3</a><a href="#incentive">Step 7</a><a href="#engagement">Step 9</a></p></li>
  </ul>
 </div></section>
 <section class="rd-sec band" id="work" aria-labelledby="work-h"><div class="in">
@@ -992,7 +1007,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <ol class="rd-parts">
     <li><a href="#strategic-plan"><span class="rd-n">1</span><b>Strategic plan</b><span>Corporate KPIs worked back from what shareholders expect, approved at the Raker</span></a></li>
     <li><a href="#business-process"><span class="rd-n">2</span><b>Business process</b><span>Every process document scored against a published rule set</span></a></li>
-    <li><a href="#kpi-tree"><span class="rd-n">3</span><b>KPI tree</b><span>One standard from corporate down to every section, in <strong>6</strong> companies</span></a></li>
+    <li><a href="#kpi-tree"><span class="rd-n">3</span><b>KPI tree</b><span>One standard from corporate down to each person&rsquo;s IPPA, in <strong>6</strong> companies</span></a></li>
     </ol>
    </div>
   </article>
@@ -1002,7 +1017,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <p class="rd-phase">Do<span>Steps 4 to 7</span></p>
     <h3 id="ph-do">Organize, staff and pay</h3>
     <ol class="rd-parts">
-    <li><a href="#roles"><span class="rd-n">4</span><b>Roles</b><span>Job descriptions assembled from the system, line by line</span></a></li>
+    <li><a href="#roles"><span class="rd-n">4</span><b>Organization</b><span>Structure, positions, grades and key positions built from zero, with job descriptions on top</span></a></li>
     <li><a href="#manpower"><span class="rd-n">5</span><b>Manpower</b><span>Operators, mechanics and leaders sized from the fleet</span></a></li>
     <li><a href="#workforce"><span class="rd-n">6</span><b>Workforce supply</b><span>Supply forecast as a range, not one number</span></a></li>
     <li><a href="#incentive"><span class="rd-n">7</span><b>Incentive</b><span>Pay that follows output, with a gate on each KPI</span></a></li>
@@ -1022,7 +1037,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   </article>
  </div>
  <a class="rd-act" href="#performance-review"><span class="rd-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg></span><b>Act: PICA</b><span>Each missed KPI gets a cause, an action, an owner and a date, and next year&rsquo;s strategic plan opens with them. The cycle then starts again at step 1.</span></a>
- <p class="rd-scope">Scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP): <b>7</b> entities and <b>1,253</b> employees, from the company employee list of 31 August 2026; the group publishes both kinds of figure in its annual report. Apart from these and the count of companies on one KPI tree standard, every number on this page is dummy data or an invented example, and each one is marked as such. The methods are the ones I built.</p>
+ <p class="rd-scope">Scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP): <b>7</b> entities and <b>1,253</b> employees, from the company employee list of 31 August 2026. The group reports both publicly; its 2025 sustainability report counts <b>1,217</b> employees at year end. Apart from these and the count of companies on one KPI tree and business process standard, every number on this page is dummy data or an invented example, and each one is marked as such. The methods are the ones I built.</p>
 </div></section>
 <section class="rd-try band" id="try" aria-labelledby="try-h"><svg class="rd-topo" aria-hidden="true" focusable="false"><use href="#topo"/></svg><div class="in">
  <p class="rd-kick">Try it</p>
@@ -1047,7 +1062,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <li><a href="#strategic-plan"><span class="cname"><span class="cnum">1</span><span class="lnm">Strategic plan</span><span class="snm">Strategy</span></span><small>Sets the direction</small></a></li>
    <li><a href="#business-process"><span class="cname"><span class="cnum">2</span><span class="lnm">Business process</span><span class="snm">Process</span></span><small>Defines the work</small></a></li>
    <li><a href="#kpi-tree"><span class="cname"><span class="cnum">3</span>KPI tree</span><small>Cascades the targets</small></a></li>
-   <li><a href="#roles"><span class="cname"><span class="cnum">4</span>Roles</span><small>Assigns the work</small></a></li>
+   <li><a href="#roles"><span class="cname"><span class="cnum">4</span>Organization</span><small>Builds the organization</small></a></li>
    <li><a href="#manpower"><span class="cname"><span class="cnum">5</span>Manpower</span><small>Sizes each position</small></a></li>
    <li><a href="#workforce"><span class="cname"><span class="cnum">6</span><span class="lnm">Workforce supply</span><span class="snm">Supply</span></span><small>Projects who is left</small></a></li>
    <li><a href="#incentive"><span class="cname"><span class="cnum">7</span>Incentive</span><small>Pays on the targets</small></a></li>
@@ -1113,7 +1128,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <details class="dd"><summary>The calculation, step by step: <b id="sp-s"></b></summary>
     <div class="scroll"><table class="deriv" id="sp-t"><thead><tr><th><span class="vh">No.</span></th><th>Step</th><th>Formula</th><th>Value</th></tr></thead><tbody></tbody></table></div>
    </details>
-   <p class="note">Equity of US$90 million, tax at 22%, interest of US$3 million, depreciation and amortization of US$9.5 million, overhead of US$5 million, a capacity of 1.60 million tonnes and a strip ratio of 7.9 bcm a tonne are dummy values. The price is set by the market, so it stays an assumption and never becomes a KPI. Volume and cash cost are the two numbers that become corporate KPIs.</p>
+   <p class="note">Equity of US$31.2 million, tax at 22%, interest of US$1.0 million, depreciation and amortization of US$3.0 million, overhead of US$2.0 million, a capacity of 0.55 million tonnes and a strip ratio of 7.2 bcm a tonne are dummy values. The price is set by the market, so it stays an assumption and never becomes a KPI. Volume and cash cost are the two numbers that become corporate KPIs.</p>
   </div>
  </section>
  <section class="sheet" aria-labelledby="sh1b">
@@ -1137,15 +1152,16 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="when">Organization Development Specialist, Mar 2024 to Aug 2026</p>
    <div class="txt">
     <p>The strategic plan says what the group must reach; the business processes say how the work gets done. Across the business units, those documents existed in different shapes, and nobody could say which ones were complete, which sections had no process at all, or which processes had no SOP standing behind them.</p>
-    <p>I wrote the business process documents with their owners across six business units, then built a workbook that scores every one of them against a published rule set: nine subcriteria, three aspects, six status bands. Because the rules were published before anything was scored, an owner who disagreed with a finding argued with a rule instead of with me. The processes then feed two later parts: the operational KPIs in step 3 and the RACI lines in every job description in step 4.</p>
+    <p>I wrote one business process document per section with the section&rsquo;s owner, across six business units. Each document sets out the processes on three levels, the output of every step, the SOP, work instruction or standard behind it, a RACI column for every position in the section, and the FTE each step takes. A workbook then scores every document against a published rule set: nine subcriteria, three aspects, six status bands. Because the rules were published before anything was scored, an owner who disagreed with a finding argued with a rule instead of with me.</p>
+    <p>The documents feed two later parts: the operational KPIs in step 3 and the RACI lines in every job description in step 4. A section with no document has nothing to take operational KPIs from, which is why the same sections come up short in both.</p>
    </div>
   </div>
   <figure class="ofig fw">
-   <p class="big">1,520</p>
-   <p class="cap">Process rows checked for a full plan, do and evaluate cycle</p>
-   <div class="cv"><canvas id="bp-real" class="dotf" role="img" aria-label="1,520 small squares, one for each process row checked, a dummy count"></canvas></div>
-   <dl class="facts"><div><dt class="red">19,600</dt><dd>Findings logged</dd></div><div><dt>70</dt><dd>Sections</dd></div></dl>
-   <figcaption class="src">Dummy counts. The real ones stay inside the company; the rule set, the bands and the cycle check are the ones I built.</figcaption>
+   <p class="big">11<small>of 13 sections</small></p>
+   <p class="cap">On Site Alfa with a business process document, each written with the section&rsquo;s owner</p>
+   <div class="cv"><canvas id="bp-real" class="dotf" role="img" aria-label="13 squares, one for each Site Alfa section; 11 are filled for the sections with a business process document"></canvas></div>
+   <dl class="facts"><div><dt>6</dt><dd>Business units on one business process standard</dd></div><div><dt>44</dt><dd>Positions in those 11 sections, each with its own RACI column</dd></div></dl>
+   <figcaption class="src">The six business units are real. Site Alfa&rsquo;s sections and positions are dummy: the same 13 sections the KPI tree uses in step 3 and the same positions on the list in step 4.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh2a">
@@ -1169,7 +1185,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   </div>
  </section>
  <section class="sheet" aria-labelledby="sh2b">
-  <header class="sh"><h3 id="sh2b">Business process audit across eight sections</h3><dl class="tb"><div class="iv"><dt>Entities</dt><dd>Invented</dd></div><div><dt>Rule set</dt><dd>Real</dd></div><div class="iv"><dt>Band cut-offs</dt><dd>Dummy</dd></div></dl></header>
+  <header class="sh"><h3 id="sh2b">Business process audit, Site Alfa</h3><dl class="tb"><div class="iv"><dt>Sections</dt><dd>Invented</dd></div><div><dt>Rule set</dt><dd>Real</dd></div><div class="iv"><dt>Band cut-offs</dt><dd>Dummy</dd></div></dl></header>
   <div class="sb">
    <div class="chips"><b>Try</b>
     <button type="button" class="chip" data-bp="raci">Judge RACI only</button>
@@ -1181,7 +1197,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="wts" id="bp-w"></div>
    <div class="audit">
     <div class="scroll"><table class="bpt" id="bp-t">
-     <thead><tr><th>Entity, section</th><th>Processes</th><th>Mapping</th><th>RACI</th><th>FTE</th><th>Conformance</th><th>Status</th></tr></thead>
+     <thead><tr><th>Department, section</th><th>Processes</th><th>Mapping</th><th>RACI</th><th>FTE</th><th>Conformance</th><th>Status</th></tr></thead>
      <tbody></tbody>
     </table></div>
     <div id="bp-d"></div>
@@ -1195,11 +1211,12 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
  <div class="open">
   <div class="otext">
    <p class="step"><b><span class="vh">Step </span>3</b>Cascades the targets</p>
-   <h2>One KPI tree standard for six companies, and the workbook that checks it</h2>
+   <h2>One KPI tree standard for six companies, carried down to each person&rsquo;s IPPA</h2>
    <p class="when">Strategic Management Office Specialist, Sep 2026 to now</p>
    <div class="txt">
     <p>Six companies in the group wrote KPIs in six shapes. Nothing linked a corporate objective to the target a section carried, and nobody could say how much of the group was covered.</p>
     <p>A section&rsquo;s KPI tree carries two kinds of KPI. Strategic ones are cascaded down from the corporate KPIs in step 1; operational ones come from the processes the section owns in step 2. A tree with only the first kind misses most of the daily work, so both have to be there.</p>
+    <p>The tree stops at the section. IPPA, the individual performance plan and appraisal, carries it the rest of the way: the KPIs a section carries become weighted lines in the plans of the people who deliver them. Each plan is appraised at year end and calibrated across the department before the result reaches the talent review in step 4.</p>
     <p>I set one KPI tree standard on Balanced Scorecard logic, cascaded from corporate to section, and built the workbook that audits it. The tree below is invented. The two views are the ones I work in: the Cascade view reads top-down for alignment, and the Monitor view reads bottom-up for coverage.</p>
    </div>
   </div>
@@ -1221,6 +1238,21 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="insight" id="k-ins" aria-live="polite"></p>
    <div class="scroll"><ul class="tree" id="ktree"></ul></div>
    <div class="legend" id="k-leg"></div>
+   <p class="note">The targets come from step 1. An EBITDA margin of 27.8% is the US$10.0 million of EBITDA that the calculation needs, over US$36.0 million of revenue from 0.50 Mt at US$72. Overburden is the 3.6 Mbcm that 0.50 Mt needs at a strip ratio of 7.2, and overhead stays within the US$2.0 million the calculation assumed. The three sections with no tree are the two with no business process document and the one with only a draft in step 2; the three with targets nobody can measure are the next three lowest in the audit.</p>
+  </div>
+ </section>
+ <section class="sheet" aria-labelledby="sh1c">
+  <header class="sh"><h3 id="sh1c">From the tree to one person: IPPA, Site Alfa</h3><dl class="tb"><div class="iv"><dt>Position</dt><dd>Invented</dd></div><div><dt>Cascade and calibration</dt><dd>Real</dd></div><div class="iv"><dt>Weights and targets</dt><dd>Dummy</dd></div></dl></header>
+  <div class="sb">
+   <p class="insight">The hauling group leader&rsquo;s plan for the year has five weighted lines. Each one comes from a part of the system that already exists, so the plan cannot drift from the tree.</p>
+   <div class="scroll"><table class="att stk" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Line in the plan</th><th role="columnheader">Comes from</th><th role="columnheader">Weight</th><th role="columnheader">Target</th></tr></thead><tbody role="rowgroup">
+    <tr role="row"><td role="cell" data-label="Line in the plan" class="k">Coal hauled by the crew</td><td role="cell" data-label="Comes from">Hauling KPI tree in step 3, 0.50 Mt for the section</td><td role="cell" data-label="Weight">30%</td><td role="cell" data-label="Target">100% of the crew plan</td></tr>
+    <tr role="row"><td role="cell" data-label="Line in the plan" class="k">Haul cycle time</td><td role="cell" data-label="Comes from">Hauling KPI tree in step 3</td><td role="cell" data-label="Weight">25%</td><td role="cell" data-label="Target">95 minutes or less</td></tr>
+    <tr role="row"><td role="cell" data-label="Line in the plan" class="k">Dispatch log complete</td><td role="cell" data-label="Comes from">Process RACI in step 2, Accountable for &ldquo;Dispatch trucks&rdquo;</td><td role="cell" data-label="Weight">15%</td><td role="cell" data-label="Target">Every shift</td></tr>
+    <tr role="row"><td role="cell" data-label="Line in the plan" class="k">Lost time injuries in the crew</td><td role="cell" data-label="Comes from">Destination D4, zero harm, in step 1</td><td role="cell" data-label="Weight">10%</td><td role="cell" data-label="Target">Zero</td></tr>
+    <tr role="row"><td role="cell" data-label="Line in the plan" class="k">Competencies for the level</td><td role="cell" data-label="Comes from">Competency model for the group leader level in step 4</td><td role="cell" data-label="Weight">20%</td><td role="cell" data-label="Target">Level 3 of 4</td></tr>
+   </tbody></table></div>
+   <p class="note">At year end each line is scored against its target and the plan is appraised. The results are calibrated across the department, then go to the nine-box talent review behind the key positions in step 4. The weights and targets are dummy; the cascade from the section tree and the calibration are the ones I run.</p>
   </div>
  </section>
 </div></article>
@@ -1228,23 +1260,46 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
 <article class="entry flip band" id="roles"><div class="in">
  <div class="open">
   <div class="otext">
-   <p class="step"><b><span class="vh">Step </span>4</b>Assigns the work</p>
-   <h2>Job descriptions assembled from the system, not written from scratch</h2>
-   <p class="when">Organization Development Specialist</p>
+   <p class="step"><b><span class="vh">Step </span>4</b>Builds the organization</p>
+   <h2>The organization layer I built from zero: structure, positions, grades and job descriptions</h2>
+   <p class="when">Organization Development Specialist, Mar 2024 to Aug 2026</p>
    <div class="txt">
-    <p>Every job description, competency model and SOP used to start from a blank page, so the same position in two companies could end up with two different documents.</p>
-    <p>I built a production line instead of a prompt. A fixed input schema carries the approved structure, the position list, the level ladder and the process map. One template governs each output, and a human review gate sits before release. What matters is provenance: every line of a job description says which part of the system it came from, so when a KPI or a RACI assignment changes upstream, the reviewer knows which documents it touches.</p>
+    <p>I built the group&rsquo;s organization development from zero. Before it, the same position in two companies could carry two titles, two levels and two job descriptions, and nothing said when a unit had grown enough to need another level.</p>
+    <p>I built it in the order each piece is read. A framework I wrote sets the levels from sizing variables. Every position goes on one list with its section, level and reporting line, and every job is evaluated with Mercer IPE onto one grade ladder for the group. Key positions come from the grades, with successors named in a talent review that reads performance from IPPA in step 3. Job descriptions come last, assembled from all of it by a production line with a fixed input schema, one template per output and a human review gate, so every line says which layer it came from.</p>
    </div>
   </div>
-  <figure class="ofig fy" aria-label="The production line for job descriptions">
+  <figure class="ofig fy" aria-label="The five layers of the organization, in the order they are read">
    <ol class="pline">
-    <li><b>Fixed input schema</b><span class="ins"><i>Approved structure</i><i>Position list</i><i>Level ladder</i><i>Process map</i></span></li>
-    <li><b>One template per output</b><span>Job description, competency model, SOP</span></li>
-    <li><b>Human review gate</b><span>Before anything is released</span></li>
-    <li><b>Released with provenance</b><span>Every line names the part of the system it came from</span></li>
+    <li><b>Structure</b><span>Levels set from sizing variables</span></li>
+    <li><b>Position list</b><span>Section, level and reporting line for every position</span></li>
+    <li><b>Grading</b><span>Mercer IPE onto one ladder for the group</span></li>
+    <li><b>Key positions</b><span>Successors from the talent review</span></li>
+    <li><b>Job descriptions</b><span>Assembled from the layers above, line by line</span></li>
    </ol>
   </figure>
  </div>
+ <section class="sheet" id="org-layer" aria-labelledby="sh3o">
+  <header class="sh"><h3 id="sh3o">The organization layer, Site Alfa</h3><dl class="tb"><div class="iv"><dt>Site</dt><dd>Invented</dd></div><div><dt>Rules and order</dt><dd>Real</dd></div><div class="iv"><dt>Counts</dt><dd>Dummy</dd></div></dl></header>
+  <div class="sb">
+   <p class="insight">Site Alfa&rsquo;s organization in five layers, each read by the one after it: <b>13</b> sections, <b>57</b> positions on <b>6</b> levels, <b>20</b> key positions and one job description per position.</p>
+   <div class="scroll"><table class="att stk" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Layer</th><th role="columnheader">Rule I use</th><th role="columnheader">On Site Alfa</th><th role="columnheader">Read by</th></tr></thead><tbody role="rowgroup">
+    <tr role="row"><td role="cell" data-label="Layer" class="k">Structure</td><td role="cell" data-label="Rule I use">A level appears only when the size under it reaches a threshold in the table below, or when one of the framework&rsquo;s decision criteria calls for it</td><td role="cell" data-label="On Site Alfa">2 directorates, 5 departments and 13 sections, each section led at the level its size calls for</td><td role="cell" data-label="Read by">The same 13 sections in steps 2 and 3; the spans in step 5</td></tr>
+    <tr role="row"><td role="cell" data-label="Layer" class="k">Position list</td><td role="cell" data-label="Rule I use">One row per position, with its section, level and reporting line</td><td role="cell" data-label="On Site Alfa">57 positions: 50 in the sections, 5 department heads, 2 directors</td><td role="cell" data-label="Read by">One RACI column each in step 2</td></tr>
+    <tr role="row"><td role="cell" data-label="Layer" class="k">Grading</td><td role="cell" data-label="Rule I use">Each job evaluated with Mercer IPE, then placed on one grade ladder for the group</td><td role="cell" data-label="On Site Alfa">57 positions on 6 levels, from operator to director; Site Alfa has no division head</td><td role="cell" data-label="Read by">The level band in every job description</td></tr>
+    <tr role="row"><td role="cell" data-label="Layer" class="k">Key positions</td><td role="cell" data-label="Rule I use">The directors and the head of every department and section, at whatever level, with successors named in a nine-box talent review that reads IPPA from step 3</td><td role="cell" data-label="On Site Alfa">20 key positions, 12 with a ready successor: 60%</td><td role="cell" data-label="Read by">The 70% target in step 1 and in the HCGA tree in step 3</td></tr>
+    <tr role="row"><td role="cell" data-label="Layer" class="k">Job descriptions</td><td role="cell" data-label="Rule I use">Assembled from the four layers above and the process RACI</td><td role="cell" data-label="On Site Alfa">57, one per position</td><td role="cell" data-label="Read by">The assembler below</td></tr>
+   </tbody></table></div>
+   <h4 class="sub">When a level appears, from my structure framework</h4>
+   <div class="scroll"><table class="att stk" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Level</th><th role="columnheader">Appears when</th><th role="columnheader">Span</th></tr></thead><tbody role="rowgroup">
+    <tr role="row"><td role="cell" data-label="Level" class="k">Group leader or officer</td><td role="cell" data-label="Appears when">8 to 15 people need direct supervision</td><td role="cell" data-label="Span">5 to 8 direct reports</td></tr>
+    <tr role="row"><td role="cell" data-label="Level" class="k">Sub-section head</td><td role="cell" data-label="Appears when">15 to 25 people work in the area</td><td role="cell" data-label="Span">2 to 4 group leaders</td></tr>
+    <tr role="row"><td role="cell" data-label="Level" class="k">Section head</td><td role="cell" data-label="Appears when">50 to 75 people work in the department</td><td role="cell" data-label="Span">3 to 5 sub-section heads</td></tr>
+    <tr role="row"><td role="cell" data-label="Level" class="k">Department head</td><td role="cell" data-label="Appears when">100 to 200 people work in the division</td><td role="cell" data-label="Span">Several sections with related work</td></tr>
+    <tr role="row"><td role="cell" data-label="Level" class="k">Division head</td><td role="cell" data-label="Appears when">300 or more people, or several business units</td><td role="cell" data-label="Span">One for every 200 to 500 people</td></tr>
+   </tbody></table></div>
+   <p class="note">From my framework for designing structure from sizing variables, which also weighs formalization, centralization, specialization and the other structure variables before a level is added. Below a threshold, a level needs one of the framework&rsquo;s decision criteria, such as distinct responsibilities or specialized knowledge; that is why Site Alfa&rsquo;s small Finance and HCGA departments keep a head while their sections are led by officers. Step 5 sizes Site Alfa&rsquo;s leaders with the top of the first two spans: 8 people per group leader and 4 group leaders per sub-section head. The counts on Site Alfa are dummy.</p>
+  </div>
+ </section>
  <section class="sheet" aria-labelledby="sh3">
   <header class="sh"><h3 id="sh3">Job description assembler, Site Alfa</h3><dl class="tb"><div class="iv"><dt>Positions</dt><dd>Invented</dd></div><div><dt>Linked to</dt><dd>Steps 2, 3, 5 and 7</dd></div><div class="iv"><dt>Figures</dt><dd>Dummy</dd></div></dl></header>
   <div class="sb">
@@ -1289,11 +1344,12 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="chips"><b>Try</b>
     <button type="button" class="chip" data-mp="pa75">Availability 85% to 75%</button>
     <button type="button" class="chip" data-mp="r12">Roster 16:2 to 12:2</button>
-    <button type="button" class="chip" data-mp="sp6">Span 10 to 6 per leader</button>
+    <button type="button" class="chip" data-mp="sp6">Span 8 to 6 per leader</button>
     <button type="button" class="chip" data-mp="x2">Double the fleet</button>
     <button type="button" class="chip rs" data-mp="reset">Reset</button>
    </div>
    <p class="insight" id="mp-ins" aria-live="polite"></p>
+   <p class="mpcap" id="mp-cap" aria-live="polite"></p>
    <div class="ctlrow">
     <div>
      <p class="grp">Fleet and roster</p>
@@ -1334,7 +1390,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    </details>
    <details class="dd"><summary>Model 3, supervision: <b id="d3-s"></b>, span formulas per section</summary>
     <div class="scroll"><table class="deriv" id="d3"><thead><tr><th><span class="vh">No.</span></th><th>Layer</th><th>Formula</th><th>Heads</th></tr></thead><tbody></tbody></table></div>
-    <p class="note">Spans sit at the midpoint of each published range: 6 to 12 operators per group leader, 4 to 8 group leaders per sub-section head, relief 15% to 25% for leave, absence and training. The admin ratio follows APQC’s 2023 HR benchmarking, roughly one administrator per 35 to 50 employees in energy and natural resources.</p>
+    <p class="note">Spans follow the structure framework in step 4: a group leader takes 5 to 8 direct reports and a sub-section head 2 to 4 group leaders, and the model uses the top of each range. Relief of 15% to 25% covers leave, absence and training. The admin ratio follows APQC’s 2023 HR benchmarking, roughly one administrator per 35 to 50 employees in energy and natural resources.</p>
    </details>
   </div>
  </section>
@@ -1348,7 +1404,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="when">Organization Development Specialist</p>
    <div class="txt">
     <p>A consolidated manpower plan could not be traced back to the position it came from, and it assumed that whoever is here now will still be here in three years.</p>
-    <p>My system forecasts internal supply with a Markov chain, tests a proposed structure with HR ratio analysis and projects headcount with a Monte Carlo simulation, so the plan carries its own uncertainty and drills from the group view down to a single position. The full version runs as its own dashboard on placeholder entities: <a href="https://claude.ai/artifact/PWTPxE6zDbeHrFVpNjvNc7">Workforce Planning System</a>. The reduced version below starts from the Site Alfa structure that step 5 just computed.</p>
+    <p>My system forecasts internal supply with a Markov chain, tests a proposed structure with HR ratio analysis and projects headcount with a Monte Carlo simulation, so the plan carries its own uncertainty and drills from the group view down to a single position. The full version runs as its own dashboard on placeholder entities: <a href="https://claude.ai/artifact/PWTPxE6zDbeHrFVpNjvNc7">Workforce Planning System</a>. The reduced version below starts from the operators, mechanics and leaders that step 5 just sized for Site Alfa.</p>
    </div>
   </div>
   <figure class="ofig fw">
@@ -1395,7 +1451,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="when">Organization Development Specialist</p>
    <div class="txt">
     <p>The old scheme rewarded showing up and said nothing about how much a crew moved, how safely, or at what fuel cost. I built a scheme that scores the project, then the person, then applies a killing-point matrix. It ships with a dummy dataset and a recorded walkthrough so an operator can recompute his own number, because a bonus nobody can recompute is read as a favor.</p>
-    <p>Below is the scheme’s arithmetic with dummy values: project weights, weights for five functions, a gate on each KPI, the day-without-accident ladder and the penalty matrix, applied to Site Alfa’s headcount.</p>
+    <p>Below is the scheme’s arithmetic with dummy values: project weights, weights for five functions, a gate on each KPI, the day-without-accident ladder and the penalty matrix, applied to Site Alfa’s headcount from step 5 and to the September results the review reads in step 8.</p>
    </div>
   </div>
   <figure class="ofig fy">
@@ -1442,7 +1498,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="scroll"><table class="deriv" id="in-t3"><tbody></tbody></table></div>
    <div class="wfall" id="in-wf" aria-label="From MIS before penalties to take-home pay"></div>
    <div class="pool" id="in-pool"></div>
-   <p class="note">Within the discipline group only the highest killing point counts. Hazard and BBS observations, then tire failure, each multiply what is left. Days-without-accident pay sits outside all three. Physical availability is scored against a plan of 85%, so it moves with step 5. Attendance is held at 100% here; absences act through the killing points. The individual score is the operator’s own scorecard, equally weighted. The pool assumes a clean month at 100% individual performance for every operator and mechanic.</p>
+   <p class="note">Within the discipline group only the highest killing point counts. Hazard and BBS observations, then tire failure, each multiply what is left. Days-without-accident pay sits outside all three. Physical availability is September&rsquo;s actual 82% against the 85% target in the KPI tree, the same reading the review makes in step 8. Attendance is held at 100% here; absences act through the killing points. The individual score is the operator’s own scorecard, equally weighted. The pool assumes a clean month at 100% individual performance for every operator and mechanic.</p>
    <p class="note">Scheme logic from my incentive workbook: project score, function weights, a gate on each KPI, the days-without-accident ladder and the order in which penalties apply. Every weight, gate, rate and penalty shown here is a dummy value.</p>
   </div>
  </section>
@@ -1548,7 +1604,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
  <div class="rd-emp"><b>PT Mitrabara Adiperdana Tbk &amp; Subsidiaries (IDX: MBAP)</b><span>Jakarta, Feb 2023 to now</span><p>A listed coal mining and energy group with seven entities, from mining services to wood-pellet biomass, aquaculture, drilling and water services, and solar.</p></div>
  <ol class="rd-roles">
   <li class="rd-now"><time datetime="2026-09">Sep 2026 to now</time><div><h3>Strategic Management Office Specialist</h3><p>Turn the corporate vision into strategic objectives, initiatives and a KPI tree, test each target for feasibility before it is locked, and drive PICA on the gaps.</p></div></li>
-  <li><time datetime="2024-03">Mar 2024 to Aug 2026</time><div><h3>Organization Development Specialist</h3><p>Built the OD backbone for the parent and every subsidiary: business process documents, position KPI trees, structures, job analysis, manpower and workforce planning, and an incentive scheme that pays on output.</p></div></li>
+  <li><time datetime="2024-03">Mar 2024 to Aug 2026</time><div><h3>Organization Development Specialist</h3><p>Built the OD function from zero for the parent and every subsidiary: structures, the position list and grading, job descriptions, business processes, position KPI trees and IPPA, key positions, manpower and workforce planning, and an incentive scheme that pays on output.</p></div></li>
   <li><time datetime="2023-09">Sep 2023 to Feb 2024</time><div><h3>People Development Specialist</h3><p>Ran the group engagement survey and turned department gaps into follow-up plans tracked monthly; ran training needs analysis and an ISO-based learning cycle.</p></div></li>
   <li><time datetime="2023-02">Feb 2023 to Aug 2023</time><div><h3>Management Trainee</h3><p>Analyzed engagement and presented a program to all departments and the Board of Directors; served as an internal auditor for ISO 9001, 14001 and 45001.</p></div></li>
  </ol>
@@ -1739,8 +1795,8 @@ var clone=function(o){return JSON.parse(JSON.stringify(o));};
 
 /* ================= shared state ================= */
 var DEF={small:24,med:6,big:2,roster:112,leave:14,train:4,shift:2,pa:0.85,oh:20,thmp:10,
-  spanFore:10,relief:0.20,spanSup:6,adminRatio:45,
-  kpi:{ob:0.80,coal:0.98,dig:1.08,trk:1.04,fuel:0.92},fn:0,ip:1.00,lti:1,dwa:216,paPlan:0.85,
+  spanFore:8,relief:0.20,spanSup:4,adminRatio:45,
+  kpi:{ob:0.80,coal:1,dig:314/310,trk:64/70,fuel:1.2/1.35},fn:0,ip:1.00,lti:1,dwa:131,paPlan:0.85,paAct:0.82,
   pen:{a:0,lw:0,p1:0,p2:0,lo:0,sp:0,hz:1,bbs:1,ty:0},
   exit:0.09,prom:0.06,vol:0.03,years:3,
   bpw:{'1a':1,'1b':1,'1c':1,'1d':1,'2a':1,'2b':1,'2c':1,'3a':1,'3b':1},
@@ -1796,7 +1852,7 @@ var DWA=[[120,500000],[90,350000],[60,200000],[30,80000],[0,0]];
 function projPerf(st){var f=0;PROJ.forEach(function(x){f+=st.kpi[x.k]*x.p;});return Math.round(f*1e9)/1e9;}
 function basicRate(f){return f<=BR_LO?0:(f<1?BR1:BR2);}
 function misOf(st,fi,clean){
-  var b=basicRate(projPerf(st)),a={ob:st.kpi.ob,coal:st.kpi.coal,dig:st.kpi.dig,trk:st.kpi.trk,fuel:st.kpi.fuel,att:1,pa:st.pa/st.paPlan,lti:st.lti,ind:clean?1:st.ip};
+  var b=basicRate(projPerf(st)),a={ob:st.kpi.ob,coal:st.kpi.coal,dig:st.kpi.dig,trk:st.kpi.trk,fuel:st.kpi.fuel,att:1,pa:st.paAct/st.paPlan,lti:st.lti,ind:clean?1:st.ip};
   var rows=[],t=0;
   KO.forEach(function(k){var w=W[k][fi];if(!w)return;var ok=a[k]>=GATE-1e-9,p=ok?w*a[k]*b:0;t+=p;rows.push({k:k,w:w,a:a[k],ok:ok,p:p});});
   return {b:b,rows:rows,v:t};
@@ -1942,29 +1998,29 @@ function dotf(id,n,fill,cols,g,maxS,round){
     if(round){x.beginPath();x.arc(cx+s/2,cy+s/2,i<fill?s/2:s/2-.6,0,6.2832);if(i<fill)x.fill();else{x.globalAlpha=.5;x.stroke();x.globalAlpha=1;}}
     else if(i<fill)x.fillRect(cx,cy,s,s);else{x.globalAlpha=.55;x.strokeRect(cx+.5,cy+.5,s-1,s-1);x.globalAlpha=1;}}
 }
-function drawReal(){dotf('k-real',60,60,12,4,28,false);dotf('bp-real',1520,1520,50,2,8,false);dotf('tr-real',540,312,36,3,10,true);}
+function drawReal(){dotf('k-real',60,60,12,4,28,false);dotf('bp-real',13,11,13,8,44,false);dotf('tr-real',540,312,36,3,10,true);}
 
 /* ================= 01 KPI tree ================= */
-var TREE={id:'site',nm:'Site Alfa',kp:'EBITDA margin',tv:'&ge; 24%',ps:'F',ch:[
+var TREE={id:'site',nm:'Site Alfa',kp:'EBITDA margin',tv:'&ge; 27.8%',ps:'F',ch:[
  {id:'ops',nm:'Operations Directorate',kp:'Cash cost per tonne',tv:'&le; US$48',ps:'F',ch:[
-  {id:'min',nm:'Mining Department',kp:'Overburden removed',tv:'11.5 Mbcm',ps:'IP',ch:[
-   {id:'pa',nm:'Pit A',kp:'Overburden removed; digger productivity',tv:'6.2 Mbcm; 310 bcm/h',ps:'IP',st:'live'},
-   {id:'pb',nm:'Pit B',kp:'Overburden removed; truck productivity',tv:'5.3 Mbcm; 70 bcm/h/km',ps:'IP',st:'live'},
+  {id:'min',nm:'Mining Department',kp:'Overburden removed',tv:'3.6 Mbcm',ps:'IP',ch:[
+   {id:'pa',nm:'Pit A',kp:'Overburden removed; digger productivity',tv:'1.9 Mbcm; 310 bcm/h',ps:'IP',st:'live'},
+   {id:'pb',nm:'Pit B',kp:'Overburden removed; truck productivity',tv:'1.7 Mbcm; 70 bcm/h/km',ps:'IP',st:'live'},
    {id:'db',nm:'Drill and Blast',kp:'Powder factor',tv:'&le; 0.25 kg/bcm',ps:'IP',st:'none'}]},
   {id:'hp',nm:'Hauling and Port Department',kp:'Coal delivered on specification',tv:'&ge; 98% of shipments',ps:'C',ch:[
-   {id:'hl',nm:'Hauling',kp:'Coal hauled; cycle time',tv:'1.45 Mt; &le; 95 min',ps:'C',st:'live'},
+   {id:'hl',nm:'Hauling',kp:'Coal hauled; cycle time',tv:'0.50 Mt; &le; 95 min',ps:'C',st:'live'},
    {id:'pt',nm:'Port',kp:'Vessel turnaround',tv:'&le; 36 h',ps:'C',st:'vague',vg:'Improve coordination with shipping agents'},
    {id:'cp',nm:'Coal Processing Plant',kp:'Crusher availability',tv:'&ge; 90%',ps:'IP',st:'none'}]},
   {id:'pl',nm:'Plant Department',kp:'Fleet physical availability',tv:'&ge; 85%',ps:'IP',ch:[
    {id:'mt',nm:'Maintenance',kp:'Physical availability; MTBF',tv:'&ge; 85%; &ge; 120 h',ps:'IP',st:'live'},
    {id:'ty',nm:'Tire',kp:'Tire life',tv:'&ge; 2,500 h',ps:'IP',st:'live'}]}]},
- {id:'cs',nm:'Corporate Support Directorate',kp:'Overhead cost',tv:'&le; 9% of revenue',ps:'F',ch:[
+ {id:'cs',nm:'Corporate Support Directorate',kp:'Overhead cost',tv:'&le; US$2.0 million',ps:'F',ch:[
   {id:'fi',nm:'Finance Department',kp:'Month-end close',tv:'&le; working day 5',ps:'IP',ch:[
    {id:'ac',nm:'Accounting',kp:'Books closed',tv:'&le; working day 5',ps:'IP',st:'live'},
    {id:'tr',nm:'Treasury',kp:'Cash runway',tv:'&ge; 3 months',ps:'F',st:'vague',vg:'Maintain a healthy cash position'}]},
-  {id:'hc',nm:'HCGA Department',kp:'Critical roles with a ready successor',tv:'&ge; 70%',ps:'LG',ch:[
+  {id:'hc',nm:'HCGA Department',kp:'Key positions with a ready successor',tv:'&ge; 70%',ps:'LG',ch:[
    {id:'pd',nm:'People Development',kp:'Training plan delivered',tv:'&ge; 95%',ps:'LG',st:'live'},
-   {id:'od',nm:'Organization Development',kp:'Critical roles with a ready successor',tv:'&ge; 70%',ps:'LG',st:'none'},
+   {id:'od',nm:'Organization Development',kp:'Key positions with a ready successor',tv:'&ge; 70%',ps:'LG',st:'none'},
    {id:'ir',nm:'Industrial Relations',kp:'Grievances closed within 14 days',tv:'&ge; 90%',ps:'LG',st:'vague',vg:'Support harmonious industrial relations'}]}]}]};
 var PS={F:'Financial',C:'Customer',IP:'Internal process',LG:'Learning and growth'};
 var kOpen={site:1,ops:1,cs:1,min:1,hp:1,pl:1,fi:1,hc:1};
@@ -2015,19 +2071,22 @@ var SUBS=[{k:'1a',g:'map',t:'Output filled and written as a noun'},{k:'1b',g:'ma
  {k:'3a',g:'fte',t:'FTE filled at the deepest rows'},{k:'3b',g:'fte',t:'Parent FTE equals the sum of its children'}];
 var BANDS=[[0.85,'Lengkap'],[0.70,'Hampir lengkap'],[0.45,'Sebagian'],[0.20,'Minim'],[0.01,'Awal/Draft'],[0,'Belum ada']];
 var FILES=[
- {e:'ALF',s:'Operations &middot; Hauling',p:46,on:46,ou:41,ph:28,pc:26,sd:9,sm:8,a1:45,r1:46,pos:11,pr:11,dr:30,df:30,pt:16,pm:15},
- {e:'ALF',s:'Operations &middot; Plant',p:38,on:35,ou:30,ph:22,pc:17,sd:7,sm:4,a1:33,r1:36,pos:9,pr:7,dr:25,df:21,pt:13,pm:9},
- {e:'ALF',s:'Supply Chain &middot; Procurement',p:31,on:31,ou:29,ph:19,pc:18,sd:12,sm:11,a1:31,r1:31,pos:8,pr:8,dr:21,df:21,pt:10,pm:10},
- {e:'BRJ',s:'Finance &middot; Treasury',p:24,on:19,ou:14,ph:14,pc:7,sd:6,sm:2,a1:17,r1:20,pos:6,pr:4,dr:15,df:9,pt:9,pm:5},
- {e:'BRJ',s:'HCGA &middot; People Development',p:29,on:26,ou:24,ph:17,pc:14,sd:8,sm:6,a1:26,r1:27,pos:7,pr:6,dr:19,df:17,pt:10,pm:8},
- {e:'BRJ',s:'HSE &middot; Safety',p:35,on:34,ou:32,ph:21,pc:20,sd:10,sm:9,a1:34,r1:35,pos:9,pr:9,dr:23,df:23,pt:12,pm:11},
- {e:'CDM',s:'Operations &middot; Port',p:18,on:11,ou:7,ph:10,pc:3,sd:5,sm:1,a1:9,r1:12,pos:5,pr:2,dr:12,df:4,pt:6,pm:2},
- {e:'CDM',s:'Engineering &middot; Planning',p:27,on:22,ou:19,ph:16,pc:11,sd:7,sm:4,a1:21,r1:23,pos:7,pr:5,dr:18,df:13,pt:9,pm:6}];
+ {e:'Mining',s:'Pit A',p:42,on:42,ou:40,ph:26,pc:25,sd:10,sm:9,a1:41,r1:42,pos:7,pr:7,dr:28,df:28,pt:14,pm:13},
+ {e:'Mining',s:'Pit B',p:40,on:40,ou:37,ph:25,pc:23,sd:9,sm:8,a1:39,r1:40,pos:7,pr:7,dr:27,df:26,pt:13,pm:12},
+ {e:'Hauling and Port',s:'Hauling',p:46,on:45,ou:41,ph:28,pc:26,sd:9,sm:8,a1:45,r1:46,pos:5,pr:5,dr:30,df:29,pt:16,pm:15},
+ {e:'Hauling and Port',s:'Port',p:18,on:11,ou:7,ph:10,pc:3,sd:5,sm:1,a1:9,r1:12,pos:4,pr:2,dr:12,df:4,pt:6,pm:2},
+ {e:'Hauling and Port',s:'Coal Processing Plant',p:12,on:4,ou:3,ph:7,pc:1,sd:4,sm:0,a1:2,r1:3,pos:3,pr:0,dr:8,df:0,pt:4,pm:0},
+ {e:'Plant',s:'Maintenance',p:38,on:35,ou:30,ph:22,pc:17,sd:7,sm:4,a1:33,r1:36,pos:5,pr:4,dr:25,df:21,pt:13,pm:9},
+ {e:'Plant',s:'Tire',p:16,on:16,ou:15,ph:10,pc:9,sd:4,sm:4,a1:15,r1:16,pos:3,pr:3,dr:11,df:10,pt:5,pm:4},
+ {e:'Finance',s:'Accounting',p:26,on:26,ou:25,ph:16,pc:15,sd:8,sm:7,a1:26,r1:26,pos:3,pr:3,dr:17,df:17,pt:9,pm:8},
+ {e:'Finance',s:'Treasury',p:24,on:19,ou:14,ph:14,pc:7,sd:6,sm:2,a1:17,r1:20,pos:2,pr:1,dr:15,df:9,pt:9,pm:5},
+ {e:'HCGA',s:'People Development',p:29,on:26,ou:24,ph:17,pc:14,sd:8,sm:6,a1:26,r1:27,pos:2,pr:2,dr:19,df:17,pt:10,pm:8},
+ {e:'HCGA',s:'Industrial Relations',p:21,on:17,ou:13,ph:12,pc:6,sd:5,sm:2,a1:15,r1:17,pos:3,pr:2,dr:13,df:8,pt:7,pm:3}];
 function ratios(f){return {'1a':f.on/f.p,'1b':f.on?f.ou/f.on:0,'1c':f.ph?f.pc/f.ph:0,'1d':f.sd?f.sm/f.sd:0,'2a':f.a1/f.p,'2b':f.r1/f.p,'2c':f.pos?f.pr/f.pos:0,'3a':f.dr?f.df/f.dr:0,'3b':f.pt?f.pm/f.pt:0};}
 function aspect(r,w,g){var n=0,d=0;SUBS.forEach(function(s){if(s.g!==g)return;n+=r[s.k]*w[s.k];d+=w[s.k];});return d>0?n/d:null;}
 function band(v){for(var i=0;i<BANDS.length;i++)if(v>=BANDS[i][0])return BANDS[i][1];return 'Belum ada';}
 function scoreBP(w){return FILES.map(function(f){var r=ratios(f),m=aspect(r,w,'map'),c=aspect(r,w,'raci'),t=aspect(r,w,'fte'),ps=[m,c,t].filter(function(x){return x!==null;}),cf=ps.length?sum(ps)/ps.length:0;return {f:f,r:r,map:m,raci:c,fte:t,conf:cf,status:band(cf)};});}
-var bpSel=6;
+var bpSel=3;
 function lc(t){return /^[A-Z]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);}
 function bcell(v){return v===null?'<span style="color:var(--ink2)">off</span>':'<span class="mbar"><i style="width:'+Math.round(v*100)+'%"></i></span>'+pc(v);}
 function renderBP(){
@@ -2040,10 +2099,10 @@ function renderBP(){
     h+='<span style="font-weight:600;color:var(--ink)">'+{map:'Process mapping',raci:'RACI',fte:'FTE'}[g]+'</span><b>'+(x[g]===null?'off':pc(x[g]))+'</b><span class="w"></span><hr>';});
   $('bp-d').innerHTML=h+'<span style="font-weight:600;color:var(--ink)">Conformance</span><b style="color:var(--cl)">'+pc(x.conf)+'</b><span class="w">'+x.status+'</span></div>';
   var full=rows.filter(function(r){return r.status==='Lengkap';}).length,ins;
-  if(base){var ch=rows.map(function(r,i){return base[i].status!==r.status?r.f.e+' '+r.f.s.replace(' &middot; ',' ')+' '+arrow(base[i].status,r.status):null;}).filter(Boolean);
-    ins=ch.length?'Of 8 sections, '+ch.length+(ch.length>1?' change':' changes')+' band: '+ch.join('; ')+'. The weights are a policy choice, which is why the workbook prints them.':'No section changes band. The rule set is stable against this choice.';}
+  if(base){var ch=rows.map(function(r,i){return base[i].status!==r.status?r.f.s+' '+arrow(base[i].status,r.status):null;}).filter(Boolean);
+    ins=ch.length?'Of 11 sections with a document, '+ch.length+(ch.length>1?' change':' changes')+' band: '+ch.join('; ')+'. The weights are a policy choice, which is why the workbook prints them.':'No section changes band. The rule set is stable against this choice.';}
   else{var lo=rows.slice().sort(function(a,b){return a.conf-b.conf;})[0],weak=SUBS.slice().sort(function(a,b){return lo.r[a.k]-lo.r[b.k];}).slice(0,2);
-    ins='Of 8 sections, <b>'+full+'</b> '+(full===1?'reaches':'reach')+' Lengkap. The weakest, '+lo.f.e+' '+lo.f.s.replace(' &middot; ',' ')+' at <b>'+pc(lo.conf)+'</b>, fails first on '+weak[0].k+' ('+lc(weak[0].t)+', '+pc(lo.r[weak[0].k],0)+') and '+weak[1].k+' ('+lc(weak[1].t)+', '+pc(lo.r[weak[1].k],0)+').';}
+    ins='Of 11 sections with a document, <b>'+full+'</b> '+(full===1?'reaches':'reach')+' Lengkap. The weakest, '+lo.f.s+' at <b>'+pc(lo.conf)+'</b>, fails first on '+weak[0].k+' ('+lc(weak[0].t)+', '+pc(lo.r[weak[0].k],0)+') and '+weak[1].k+' ('+lc(weak[1].t)+', '+pc(lo.r[weak[1].k],0)+').';}
   $('bp-ins').innerHTML=ins;
 }
 $('bp-t').addEventListener('click',function(e){var tr=e.target.closest('tr[data-i]');if(tr){bpSel=Number(tr.dataset.i);renderBP();}});
@@ -2059,7 +2118,7 @@ var POS={sh:{t:'Hauling Section Head',lvl:'Section Head',to:'Hauling and Port De
  gl:{t:'Hauling Group Leader',lvl:'Group Leader / Officer',to:'Hauling Sub-section Head',kpi:'tree'},
  op:{t:'Dump Truck Operator',lvl:'Operator / Technician',to:'Hauling Group Leader',kpi:'mis'},
  pl:{t:'Hauling Planner',lvl:'Officer',to:'Hauling Section Head',kpi:'none'}};
-var TAG={tree:['KPI tree','#kpi-tree'],raci:['Process RACI','#business-process'],audit:['Process audit','#business-process'],span:['Span model','#manpower'],m1:['Model 1','#manpower'],mis:['Incentive scheme','#incentive'],str:['Structure','#manpower'],lad:['Level ladder','']};
+var TAG={tree:['KPI tree','#kpi-tree'],raci:['Process RACI','#business-process'],audit:['Process audit','#business-process'],span:['Span model','#manpower'],m1:['Model 1','#manpower'],mis:['Incentive scheme','#incentive'],str:['Structure','#org-layer'],lad:['Level ladder','#org-layer']};
 function tg(k,warn){var t=TAG[k];return t[1]?'<a class="tag'+(warn?' w':'')+'" href="'+t[1]+'">'+t[0]+'</a>':'<span class="tag">'+t[0]+'</span>';}
 function li(txt,k,gap){return '<li'+(gap?' class="gap"':'')+'><span>'+txt+'</span>'+tg(k,gap)+'</li>';}
 function renderJD(R){
@@ -2072,7 +2131,7 @@ function renderJD(R){
   if(A.length){h+='<h5>Accountable for</h5><ul>'+A.map(function(r){lines++;up++;return li(r.p,'raci');}).join('')+'</ul>';}
   if(Rr.length){h+='<h5>Responsible for</h5><ul>'+Rr.map(function(r){lines++;up++;return li(r.p,'raci');}).join('')+'</ul>';}
   h+='<h5>Key performance indicators</h5><ul>';
-  if(P.kpi==='tree'){h+=li('Coal hauled &ge; 1.45 Mt a year','tree')+li('Haul cycle time &le; 95 minutes','tree');lines+=2;up+=2;}
+  if(P.kpi==='tree'){h+=li('Coal hauled &ge; 0.50 Mt a year','tree')+li('Haul cycle time &le; 95 minutes','tree');lines+=2;up+=2;}
   else if(P.kpi==='mis'){var m=misOf(S,0,true);m.rows.slice().sort(function(a,b){return b.w-a.w;}).forEach(function(r){h+=li(KN[r.k]+', '+Math.round(r.w*100)+'% of the incentive','mis');lines++;up++;});}
   else{h+=li('No KPI in the tree for this position. The gap goes back to the Hauling section, not into this job description.','tree',true);lines++;gaps++;}
   h+='</ul><h5>Leadership and sizing</h5><ul>';
@@ -2095,6 +2154,12 @@ $('jd-pos').addEventListener('change',function(){S.jd=this.value;renderAll();});
 qa('[data-jd]').forEach(function(b){b.addEventListener('click',function(){S.jd=b.getAttribute('data-jd');renderAll();});});
 
 /* ================= 04 manpower ================= */
+var NW=['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+function capCheck(){var el=$('mp-cap');if(!el)return;
+  var u=S.small+S.med+S.big,n=Math.max(1,Math.round(u*3/32)),hrs=7200*S.pa*0.65,cap=n*310*hrs/1e6,need=spCalc(SPS).ob,ok=isFinite(need)&&cap>=need-1e-9,nn=n<11?NW[n]:nf(n);
+  el.innerHTML='Fleet against the plan: '+nn+' of the '+nf(u)+' units dig overburden. At 310 bcm an hour, the Pit A target in step 3, and '+nf(hrs)+' effective hours a year each (7,200 machine hours &times; '+pc(S.pa,0)+' availability &times; 65% use), '+(n===1?'it moves':'they move')+' <b>'+nf(cap,1)+' Mbcm</b> a year'
+   +(isFinite(need)?(ok?', enough for the <b>'+nf(need,1)+' Mbcm</b> that step 1 asks for.':', short of the <b>'+nf(need,1)+' Mbcm</b> that step 1 asks for: the plan needs another excavator or a higher availability.'):'.');
+  el.classList.toggle('short',!ok);}
 function renderMP(R){
   var uu=S.small+S.med+S.big,spx=R.sp,fx=function(n,v,f){return '<div><span>'+n+'</span><b>'+nf(v)+'</b><code>'+f+'</code></div>';};
   $('mp-big').innerHTML=nf(spx.total)+'<small>people</small>';
@@ -2130,12 +2195,12 @@ function renderMP(R){
   $('org').innerHTML='<div>'+dept('pr','Production','operators',sp.P)+'</div><div>'+dept('pl','Plant','mechanics',sp.M)+'<div class="dept"><h4>Administration <span>&middot; '+sp.admin+'</span></h4><div class="adm">'+new Array(sp.admin+1).join('<i></i>')+'</div></div></div>';
   var ins;
   if(SC.mp){var B=SC.mp.before.R,k=SC.mp.key;
-    if(k==='pa75')ins='Availability 85% &rarr; 75%: operators '+arrow(B.op.v,R.op.v)+', mechanics '+arrow(B.me.v,R.me.v)+'. Fewer machines run, more wait in the workshop, and site headcount goes '+arrow(B.sp.total,R.sp.total)+'.'+(S.pa/S.paPlan<GATE?' The incentive in step 7 also loses its availability KPI, which falls under the '+GP+' gate.':' In step 7 the availability KPI drops to '+Math.round(S.pa/S.paPlan*100)+'% of plan, still above the '+GP+' gate, so it pays less instead of nothing.');
+    if(k==='pa75')ins='Availability 85% &rarr; 75%: operators '+arrow(B.op.v,R.op.v)+', mechanics '+arrow(B.me.v,R.me.v)+'. Fewer machines run, more wait in the workshop, and site headcount goes '+arrow(B.sp.total,R.sp.total)+'.'+' The incentive in step 7 scores September&rsquo;s actual availability against the 85% target, so it does not move here.';
     else if(k==='r12')ins='Roster 16:2 &rarr; 12:2: operators '+arrow(B.op.v,R.op.v)+'. A shorter tour means more leave cycles a year, so more people are needed to keep the same seats filled.';
-    else if(k==='sp6')ins='Span 10 &rarr; 6 operators per leader: group leaders '+arrow(B.sp.gl,R.sp.gl)+', sub-section heads '+arrow(B.sp.ssh,R.sp.ssh)+', site headcount '+arrow(B.sp.total,R.sp.total)+', with no extra machine moving.';
+    else if(k==='sp6')ins='Span 8 &rarr; 6 operators per leader: group leaders '+arrow(B.sp.gl,R.sp.gl)+', sub-section heads '+arrow(B.sp.ssh,R.sp.ssh)+', site headcount '+arrow(B.sp.total,R.sp.total)+', with no extra machine moving.';
     else ins='Double the fleet: operators '+arrow(B.op.v,R.op.v)+', mechanics '+arrow(B.me.v,R.me.v)+', group leaders '+arrow(B.sp.gl,R.sp.gl)+'. Crews double; supervision grows more slowly because each ceiling is shared by more people.';}
   else ins='Site Alfa needs <b>'+nf(R.op.v)+'</b> operators and <b>'+nf(R.me.v)+'</b> mechanics. With '+Math.round(S.relief*100)+'% relief cover, <b>'+nf(R.sp.gl)+'</b> group leaders and <b>'+nf(R.sp.ssh)+'</b> sub-section heads run them, plus <b>'+nf(R.sp.admin)+'</b> administrators: <b>'+nf(R.sp.total)+'</b> people in all. The dashed boxes are relief leaders, the cost of covering leave and training at every shift.';
-  $('mp-ins').innerHTML=ins;
+  $('mp-ins').innerHTML=ins;capCheck();
 }
 
 /* ================= 05 workforce ================= */
@@ -2164,7 +2229,7 @@ function renderWF(R){
   $('wf-l2').innerHTML='<span>P10 '+nf(p10)+'</span><span>Median '+nf(p50)+'</span><span>P90 '+nf(p90)+'</span><span>2,000 runs</span>';
   var t0=R.t0,LL=function(v){return clamp(v/Math.max(1,t0)*100,0,100);};
   $('wf-big').innerHTML=nf(Math.max(0,R.short))+'<small>'+(R.short===1?'seat':'seats')+'</small>';
-  $('wf-cap').innerHTML='Empty within '+S.years+(S.years===1?' year':' years')+' with no hiring, from '+nf(t0)+' people on Site Alfa today';
+  $('wf-cap').innerHTML='Empty within '+S.years+(S.years===1?' year':' years')+' with no hiring, out of the '+nf(t0)+' crew and leaders step 5 sized for Site Alfa';
   $('wf-range').innerHTML='<div class="rg" aria-hidden="true"><div class="rg-b" style="left:'+LL(p10).toFixed(2)+'%;width:'+Math.max(0.6,LL(p90)-LL(p10)).toFixed(2)+'%"></div><i class="rg-m" style="left:'+LL(p50).toFixed(2)+'%"></i><i class="rg-t" style="left:100%"></i></div><div class="rg-l"><span>0</span><span>8 runs in 10 end with <b>'+nf(p10)+'</b> to <b>'+nf(p90)+'</b> on site, median <b>'+nf(p50)+'</b></span><span><b>'+nf(t0)+'</b> today</span></div>';
   var end=R.path[R.path.length-1],gl=function(v){v=Math.round(v)||0;return v>0?'<span style="color:var(--r)">'+nf(v)+' to hire</span>':v<0?'<span style="color:var(--cl)">'+nf(-v)+' surplus</span>':'<span style="color:var(--ink2)">holds</span>';};
   $('wf-t').querySelector('tbody').innerHTML=LV.map(function(n,i){return '<tr><td></td><td>'+n+'</td><td>'+nf(st[i])+'</td><td>'+nf(Math.round(end[i]))+'</td><td>'+gl(st[i]-end[i])+'</td></tr>';}).join('')+'<tr class="out"><td></td><td>Total to recruit</td><td>'+nf(R.t0)+'</td><td>'+nf(Math.round(R.tH))+'</td><td>'+nf(Math.max(0,R.short))+'</td></tr>';
@@ -2173,7 +2238,7 @@ function renderWF(R){
     if(k==='ex15')ins='Exits 9% &rarr; 15%: seats to refill in '+S.years+' years '+arrow(nf(B.short),nf(R.short))+'. The Monte Carlo band now runs from '+nf(p10)+' to '+nf(p90)+' people still on site.';
     else if(k==='noprom'){var be=B.path[B.path.length-1],ae=R.path[R.path.length-1];ins='Freeze promotions: the total does not move, '+nf(R.short)+' seats either way, because a promotion moves a person instead of losing one. What moves is where the gap sits: group leaders end at '+arrow(nf(Math.round(be[1])),nf(Math.round(ae[1])))+' and sub-section heads at '+arrow(nf(Math.round(be[2])),nf(Math.round(ae[2])))+'. The shortfall climbs the ladder, where a seat takes longer to fill.';}
     else ins='Eight years out: '+arrow(nf(B.short),nf(R.short))+' seats to refill with no hiring. P10 to P90 spans '+nf(p10)+' to '+nf(p90)+', a band wide enough that a single-number plan would hide it.';}
-  else ins='Starting from Site Alfa&rsquo;s <b>'+nf(R.t0)+'</b> people, '+Math.round(S.exit*100)+'% annual exits leave <b>'+nf(Math.round(R.tH))+'</b> after '+S.years+' '+(S.years===1?'year':'years')+': <b>'+nf(Math.max(0,R.short))+'</b> seats to refill. Across 2,000 runs the total lands between <b>'+nf(p10)+'</b> and <b>'+nf(p90)+'</b> eight times in ten.';
+  else ins='Starting from the <b>'+nf(R.t0)+'</b> operators, mechanics and leaders that step 5 sized, without its '+nf(R.sp.admin)+' administrators, '+Math.round(S.exit*100)+'% annual exits leave <b>'+nf(Math.round(R.tH))+'</b> after '+S.years+' '+(S.years===1?'year':'years')+': <b>'+nf(Math.max(0,R.short))+'</b> seats to refill. Across 2,000 runs the total lands between <b>'+nf(p10)+'</b> and <b>'+nf(p90)+'</b> eight times in ten.';
   $('wf-ins').innerHTML=ins;
 }
 
@@ -2192,7 +2257,7 @@ function renderIN(R){
   h+=rw('Tire failure under 2,500 h',P.Yl||'None on site',pc(P.Y,0)+' off');
   h+=rw('MIS after penalties','ROUND(MIS &times; (1 &minus; W) &times; (1 &minus; X)) &times; (1 &minus; Y)',rp(T.J));
   h+=rw('Days without accident',nf(S.dwa)+' days, outside the penalties','+ '+rp(T.D));
-  h+='<tr class="out"><td></td><td>Take-home incentive</td><td class="f">This employee, this month</td><td>'+rp(T.total)+'</td></tr>';
+  h+='<tr class="out"><td></td><td>Take-home incentive</td><td class="f">This employee, September</td><td>'+rp(T.total)+'</td></tr>';
   $('in-t3').querySelector('tbody').innerHTML=h;
   var a0=m.v,b1=a0*(1-P.W),b2=b1*(1-P.X),b2r=Math.round(b2),mxw=Math.max(a0,T.total,1);
   var seg=function(lab,from,to,cls,val){var l=Math.min(from,to)/mxw*100,wd=Math.abs(to-from)/mxw*100;return '<div class="wf-r '+cls+(wd<=0.05&&cls==='cut'?' zero':'')+'"><span class="wf-n">'+lab+'</span><span class="wf-t"><i class="'+cls+'" style="left:'+l.toFixed(2)+'%;width:'+(wd>0?Math.max(wd,0.5):0).toFixed(2)+'%"></i></span><b>'+val+'</b></div>';};
@@ -2209,7 +2274,7 @@ function renderIN(R){
   for(o=1;o<xs.length;o++){var sa=clone(S),sb=clone(S);sa.kpi.ob=xs[o-1]/100;sb.kpi.ob=xs[o]/100;var ra=basicRate(projPerf(sa)),rb=basicRate(projPerf(sb));if(ra!==rb){bi=o;br0=ra;br1=rb;break;}}
   var cur=Math.round(S.kpi.ob*100);
   $('in-big').innerHTML=R.pool.mis>=1e6?'<span class="cur">Rp</span>'+nf(R.pool.mis/1e6,1)+'<small>million a month</small>':rp(R.pool.mis)+'<small>a month</small>';
-  $('in-cap').innerHTML='MIS pool for Site Alfa with overburden at '+cur+'% of plan. Slipping under the '+GP+' gate takes '+rpm(gate)+' off the pool'+(bi>0?'; at '+xs[bi]+'% overburden, project performance '+(br1>br0?(br1===BR2?'reaches 100%':'passes '+Math.round(BR_LO*100)+'%'):'drops a band')+' and the basic rate goes from '+rp(br0)+' to '+rp(br1)+'.':'.');
+  $('in-cap').innerHTML='September&rsquo;s MIS pool for Site Alfa, with overburden at '+cur+'% of plan. Slipping under the '+GP+' gate takes '+rpm(gate)+' off the pool'+(bi>0?'; at '+xs[bi]+'% overburden, project performance '+(br1>br0?(br1===BR2?'reaches 100%':'passes '+Math.round(BR_LO*100)+'%'):'drops a band')+' and the basic rate goes from '+rp(br0)+' to '+rp(br1)+'.':'.');
   var cv=$('in-cliff'),g=sizeCanvas(cv),cx=g.x,cw=g.w,ch=g.h,pd={l:40,r:10,t:24,b:28},ink=getComputedStyle(cv).color;
   cx.clearRect(0,0,cw,ch);
   var mxv=Math.max.apply(null,ys)/1e6,stp=mxv>400?100:(mxv>200?50:25),topv=Math.max(stp,Math.ceil(mxv/stp)*stp);
@@ -2231,11 +2296,11 @@ function renderIN(R){
   $('in-pool').innerHTML='<div><b>'+rpb(pl.mis)+'</b><span>MIS pool: '+nf(R.op.v)+' operators at '+rp(pl.mo)+' and '+nf(R.me.v)+' mechanics at '+rp(pl.mm)+(pl.ty?', after the site tire penalty':'')+'</span></div><div><b>'+rpb(pl.dwa)+'</b><span>days-without-accident pay</span></div><div><b>'+rpb(pl.mis+pl.dwa)+'</b><span>monthly cost</span></div>';
   var ins,c0;
   if(SC.in){var B=SC.in.before.R,k=SC.in.key;
-    if(k==='cliff'){c0=B.th.m.v-R.th.m.v;ins='Overburden '+GP+' &rarr; '+(Math.round(GATE*100)-1)+'%: overburden drops under the '+GP+' gate and pays nothing. A digger and truck operator loses <b>'+rp(c0)+'</b>, and the site pool falls <b>'+rpm(B.pool.mis-R.pool.mis)+'</b> on one point of production. Between '+GP+' and '+(Math.round(GATE*100)+5)+'% the same point is worth <b>'+rpm(R.cliff>0&&S.kpi.ob>=GATE?R.cliff:(function(){var s2=clone(S);s2.kpi.ob=GATE+0.05;var a=poolOf(s2,R.op.v,R.me.v).mis;s2.kpi.ob=GATE+0.04;return a-poolOf(s2,R.op.v,R.me.v).mis;})())+'</b>. Where the gates sit decides where crews push hardest.';}
+    if(k==='cliff'){c0=B.th.m.v-R.th.m.v;ins='Overburden '+GP+' &rarr; '+(Math.round(GATE*100)-1)+'%: overburden drops under the '+GP+' gate and pays nothing. A digger and truck operator loses <b>'+rp(c0)+'</b>, and the site pool falls <b>'+rpm(B.pool.mis-R.pool.mis)+'</b> on one point of production. Between '+GP+' and '+(Math.round(GATE*100)+5)+'% the same point moves the site pool by <b>'+rpm(R.cliff>0&&S.kpi.ob>=GATE?R.cliff:(function(){var s2=clone(S);s2.kpi.ob=GATE+0.05;var a=poolOf(s2,R.op.v,R.me.v).mis;s2.kpi.ob=GATE+0.04;return a-poolOf(s2,R.op.v,R.me.v).mis;})())+'</b>. Where the gates sit decides where crews push hardest.';}
     else if(k==='sp1')ins='One first warning letter (SP1): this employee&rsquo;s MIS loses 40%, '+arrow(rp(B.th.J),rp(R.th.J))+'. Days-without-accident pay is untouched, so the month goes '+arrow(rp(B.th.total),rp(R.th.total))+'.';
     else if(k==='tyre')ins='One tire failure under 2,500 hours anywhere on site takes 15% off every other employee&rsquo;s MIS and all of it from the operator whose unit failed. The site pool falls <b>'+rpm(B.pool.mis-R.pool.mis)+'</b>, which turns tire care into everyone&rsquo;s business.';
     else ins='No hazard report this month: this employee&rsquo;s MIS goes to zero, '+arrow(rp(B.th.J),rp(R.th.J))+', while days-without-accident pay stays. Safety reporting is priced as high as the heaviest discipline breach.';}
-  else ins='A '+FN[S.fn].toLowerCase()+' earns <b>'+rp(T.J)+'</b> in MIS this month and <b>'+rp(T.D)+'</b> for '+nf(S.dwa)+' days without accident. Across the site, <b>'+nf(R.op.v)+'</b> operators and <b>'+nf(R.me.v)+'</b> mechanics draw <b>'+rpm(R.pool.mis)+'</b> in MIS. One point less overburden would cost <b>'+rpm(R.cliff)+'</b>.';
+  else ins='A '+FN[S.fn].toLowerCase()+' earns <b>'+rp(T.J)+'</b> in MIS for September and <b>'+rp(T.D)+'</b> for '+nf(S.dwa)+' days without accident. Across the site, <b>'+nf(R.op.v)+'</b> operators and <b>'+nf(R.me.v)+'</b> mechanics draw <b>'+rpm(R.pool.mis)+'</b> in MIS. One point less overburden would cost <b>'+rpm(R.cliff)+'</b>.';
   $('in-ins').innerHTML=ins;$('in-ins').classList.toggle('loss',!!SC.in);
 }
 $('in-proj').innerHTML=PROJ.map(function(x){return '<div><label for="k-'+x.k+'">'+x.n+' <output data-show="kpi.'+x.k+'" data-fmt="pct0"></output></label><input type="range" id="k-'+x.k+'" data-bind="kpi.'+x.k+'" data-scale="100" min="60" max="120"></div>';}).join('');
@@ -2258,7 +2323,7 @@ $('tr-t').addEventListener('input',function(e){var el=e.target;if(!el.dataset.tr
   var tb=$('tr-t').querySelector('tbody'),pos=el.selectionStart;renderTrap();var n=tb.querySelector('[data-tri="'+el.dataset.tri+'"][data-trf="'+el.dataset.trf+'"]');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(_){}}});
 
 /* ================= 01 strategic plan: backward calculation ================= */
-var SPK={E:90,tax:0.22,int:3,da:9.5,oh:5,cap:1.60,sr:7.9};
+var SPK={E:31.2,tax:0.22,int:1,da:3,oh:2,cap:0.55,sr:7.2};
 var SPD={roe:15,px:72,cc:48},SPS=clone(SPD),SPC={roe20:{roe:20,px:72,cc:48},px60:{roe:15,px:60,cc:48},cc52:{roe:15,px:72,cc:52}};
 function spCalc(s){
   var np=s.roe/100*SPK.E,ebt=np/(1-SPK.tax),ebitda=ebt+SPK.int+SPK.da,contr=ebitda+SPK.oh,mg=s.px-s.cc,v=mg>0?contr/mg:Infinity;
@@ -2273,19 +2338,19 @@ function renderSP(){
   $('sp-roe').value=s.roe;$('sp-px').value=s.px;$('sp-cc').value=s.cc;
   $('sp-roe-o').textContent=s.roe+'%';$('sp-px-o').textContent='US$'+s.px;$('sp-cc-o').textContent='US$'+s.cc;
   if(c.mg<=0)ins='At US$'+s.px+' coal and a cash cost of US$'+s.cc+', every tonne loses money, so <b>no volume</b> reaches a '+s.roe+'% return. The price assumption or the cost base has to change before Raker.';
-  else if(c.ok)ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa needs <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne. Capacity is 1.60 Mt, so the target holds with <b>'+nf(SPK.cap-c.v,2)+' Mt</b> to spare, and cash cost can rise to <b>'+ut(c.ccMax)+'</b> before it breaks.';
-  else ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa would need <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne, more than the 1.60 Mt it can move. Before the Raker, either cash cost comes down to <b>'+ut(c.ccMax)+'</b> or the return asked drops to <b>'+nf(c.roeMax,1)+'%</b>.';
+  else if(c.ok)ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa needs <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne. Capacity is '+nf(SPK.cap,2)+' Mt, so the target holds with <b>'+nf(SPK.cap-c.v,2)+' Mt</b> to spare, and cash cost can rise to <b>'+ut(c.ccMax)+'</b> before it breaks.';
+  else ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa would need <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne, more than the '+nf(SPK.cap,2)+' Mt it can move. Before the Raker, either cash cost comes down to <b>'+ut(c.ccMax)+'</b> or the return asked drops to <b>'+nf(c.roeMax,1)+'%</b>.';
   var el=$('sp-ins');el.innerHTML=ins;el.classList.toggle('loss',!c.ok);
   $('sp-out').innerHTML='<span class="spl">Corporate KPIs that fall out</span><span>Volume</span><b>'+(isFinite(c.v)?'At least '+mt(c.v):'None reaches the target')+'</b><span>Cash cost</span><b>At most US$'+s.cc+' a tonne</b><span>Overburden</span><b>'+(isFinite(c.v)?nf(c.ob,1)+' Mbcm':'None')+'</b>';
   var rows=[[1,'Return on equity asked','Input',s.roe+'%'],[2,'Equity','Dummy',um(SPK.E)],[3,'Net profit required','1 &times; 2',um(c.np)],
    [4,'Profit before tax','3 &divide; (1 &minus; 22%)',um(c.ebt)],[5,'Interest','Dummy',um(SPK.int)],[6,'Depreciation and amortization','Dummy',um(SPK.da)],
    [7,'EBITDA required','4 + 5 + 6',um(c.ebitda)],[8,'Overhead','Dummy',um(SPK.oh)],[9,'Margin the coal has to earn','7 + 8',um(c.contr)],
-   [10,'Price less cash cost, per tonne','Input &minus; input',ut(c.mg)],[11,'Volume required','9 &divide; 10',mt(c.v)],[12,'Capacity','Dummy','1.60 Mt'],
-   [13,'Overburden at a strip ratio of 7.9','11 &times; 7.9',isFinite(c.v)?nf(c.ob,1)+' Mbcm':'None']];
+   [10,'Price less cash cost, per tonne','Input &minus; input',ut(c.mg)],[11,'Volume required','9 &divide; 10',mt(c.v)],[12,'Capacity','Dummy',nf(SPK.cap,2)+' Mt'],
+   [13,'Overburden at a strip ratio of '+nf(SPK.sr,1),'11 &times; '+nf(SPK.sr,1),isFinite(c.v)?nf(c.ob,1)+' Mbcm':'None']];
   $('sp-t').querySelector('tbody').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="f">'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')
    +'<tr class="out"><td></td><td>'+(c.mg<=0?'Not feasible: the price does not cover cash cost':(c.ok?'Feasible, with '+nf(SPK.cap-c.v,2)+' Mt to spare':'Not feasible, '+nf(c.v-SPK.cap,2)+' Mt over capacity'))+'</td><td class="f">11 against 12</td><td>'+(c.ok?'Holds':'Breaks')+'</td></tr>';
   $('sp-s').textContent=mt(c.v)+(c.ok?', feasible':', not feasible');
-  var cv=$('sp-c'),g=sizeCanvas(cv),x=g.x,W=g.w,H=g.h,pd={l:40,r:12,t:12,b:28},ink=getComputedStyle(cv).color,X0=35,X1=65,Y0=0.5,Y1=2.5,
+  var cv=$('sp-c'),g=sizeCanvas(cv),x=g.x,W=g.w,H=g.h,pd={l:40,r:12,t:12,b:28},ink=getComputedStyle(cv).color,X0=35,X1=65,Y0=0.2,Y1=1.0,
       xs=function(v){return pd.l+(v-X0)/(X1-X0)*(W-pd.l-pd.r);},ys=function(v){return H-pd.b-(v-Y0)/(Y1-Y0)*(H-pd.t-pd.b);},
       sans=css('--sans')||'sans-serif',cl=css('--cl'),rd=css('--r'),i2=css('--ink2'),l2=css('--line2');
   x.clearRect(0,0,W,H);x.font='12px '+sans;
@@ -2293,9 +2358,9 @@ function renderSP(){
   x.lineWidth=1;x.fillStyle=i2;x.textAlign='center';x.textBaseline='top';
   [35,40,45,50,55,60,65].forEach(function(t){var px=xs(t);x.strokeStyle=l2;x.beginPath();x.moveTo(px,pd.t);x.lineTo(px,H-pd.b);x.stroke();x.fillText(String(t),px,H-pd.b+7);});
   x.textAlign='right';x.textBaseline='middle';
-  [0.5,1,1.5,2,2.5].forEach(function(t){var py=ys(t);x.strokeStyle=l2;x.beginPath();x.moveTo(pd.l,py);x.lineTo(W-pd.r,py);x.stroke();x.fillText(nf(t,1),pd.l-7,py);});
+  [0.2,0.4,0.6,0.8,1.0].forEach(function(t){var py=ys(t);x.strokeStyle=l2;x.beginPath();x.moveTo(pd.l,py);x.lineTo(W-pd.r,py);x.stroke();x.fillText(nf(t,1),pd.l-7,py);});
   x.strokeStyle=ink;x.setLineDash([5,4]);x.beginPath();x.moveTo(pd.l,ys(SPK.cap));x.lineTo(W-pd.r,ys(SPK.cap));x.stroke();x.setLineDash([]);
-  x.fillStyle=ink;x.textAlign='left';x.textBaseline='bottom';x.fillText('Capacity 1.60 Mt',pd.l+8,ys(SPK.cap)-5);
+  x.fillStyle=ink;x.textAlign='left';x.textBaseline='bottom';x.fillText('Capacity '+nf(SPK.cap,2)+' Mt',pd.l+8,ys(SPK.cap)-5);
   x.save();x.beginPath();x.rect(pd.l,pd.t,W-pd.l-pd.r,H-pd.t-pd.b);x.clip();
   var prev=null,prevV=0;x.lineWidth=2.5;x.lineCap='round';
   for(var q=X0;q<=X1+1e-9;q+=0.1){var m=s.px-q,v=m>0?c.contr/m:Infinity,pt=isFinite(v)?[xs(q),ys(Math.min(v,Y1+1))]:null;
@@ -2304,20 +2369,20 @@ function renderSP(){
   if(isFinite(c.v)&&s.cc>=X0&&s.cc<=X1){var px=xs(s.cc),py=ys(Math.max(Y0,Math.min(c.v,Y1)));x.fillStyle=css('--y');x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.arc(px,py,6.5,0,Math.PI*2);x.fill();x.stroke();}
   x.restore();
   $('sp-lg').innerHTML='<span><i style="background:'+cl+'"></i>Volume needed, within capacity</span><span><i style="background:'+rd+'"></i>Over capacity</span><span><i style="background:'+css('--y')+';width:10px;height:10px;border-radius:50%;border:1.5px solid '+ink+';vertical-align:0"></i>Your setting</span><span>Across: cash cost, US$ a tonne. Up: million tonnes.</span>';
-  cv.setAttribute('aria-label','Volume needed to reach a '+s.roe+'% return at each cash cost, with coal at US$'+s.px+'. At US$'+s.cc+' a tonne it is '+mt(c.v)+', against a capacity of 1.60 Mt.');
+  cv.setAttribute('aria-label','Volume needed to reach a '+s.roe+'% return at each cash cost, with coal at US$'+s.px+'. At US$'+s.cc+' a tonne it is '+mt(c.v)+', against a capacity of '+nf(SPK.cap,2)+' Mt.');
   qa('[data-sp]').forEach(function(b){var k=b.getAttribute('data-sp'),t=SPC[k];b.setAttribute('aria-pressed',String(!!t&&t.roe===s.roe&&t.px===s.px&&t.cc===s.cc));});
 }
-['sp-roe','sp-px','sp-cc'].forEach(function(id){$(id).addEventListener('input',function(e){SPS[id.slice(3)]=Number(e.target.value);renderSP();renderThread();});});
-qa('[data-sp]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-sp');SPS=clone(k==='reset'?SPD:SPC[k]);renderSP();renderThread();});});
+['sp-roe','sp-px','sp-cc'].forEach(function(id){$(id).addEventListener('input',function(e){SPS[id.slice(3)]=Number(e.target.value);renderSP();renderThread();capCheck();});});
+qa('[data-sp]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-sp');SPS=clone(k==='reset'?SPD:SPC[k]);renderSP();renderThread();capCheck();});});
 
 /* ================= 01 strategic plan: two-way alignment test ================= */
 var ATD=[
- {k:'D1',g:'Vision',t:'Grow revenue',m:'1.45 Mt sold at the index price',by:['F1','IP1'],kpi:'Revenue; Overburden removed',v:'ok'},
+ {k:'D1',g:'Vision',t:'Grow revenue',m:'0.50 Mt sold at the index price',by:['F1','IP1'],kpi:'Revenue; Overburden removed',v:'ok'},
  {k:'D2',g:'Vision',t:'Positive free cash flow',m:'Cash conversion measured every month',by:['F1'],kpi:'No KPI measures cash',v:'part'},
  {k:'D3',g:'Mission 1',t:'Lowest-quartile cash cost',m:'Cash cost at or below US$48 a tonne',by:['F2'],kpi:'Cash cost per tonne',v:'ok'},
  {k:'D4',g:'Mission 2',t:'Zero harm',m:'No fatality and no lost time injury',by:['IP3'],kpi:'Fatality; Lost time injuries',v:'ok'},
  {k:'D5',g:'Mission 2',t:'A fleet that is there when needed',m:'Physical availability of 85%',by:['IP2'],kpi:'Physical availability; MTBF',v:'ok'},
- {k:'D6',g:'Mission 3',t:'People ready for the next pit',m:'70% of critical roles with a ready successor',by:['LG1','LG2'],kpi:'Ready successors; Training plan delivered',v:'two'},
+ {k:'D6',g:'Mission 3',t:'People ready for the next pit',m:'70% of key positions with a ready successor',by:['LG1','LG2'],kpi:'Ready successors; Training plan delivered',v:'two'},
  {k:'D7',g:'Mission 3',t:'License to operate',m:'Every environmental permit renewed on time',by:['IP4'],kpi:'Permits renewed on time',v:'name'}];
 var ATO=[
  {k:'F1',p:'Financial',t:'Maximize cash flow',kpi:'EBITDA margin; Revenue',sv:['D1','D2'],v:'part',n:'Carries revenue, but no KPI measures cash'},
@@ -2327,7 +2392,7 @@ var ATO=[
  {k:'IP2',p:'Internal Business Process',t:'Fleet reliability',kpi:'Physical availability; MTBF',sv:['D5'],v:'ok'},
  {k:'IP3',p:'Internal Business Process',t:'Safe operation',kpi:'Fatality; Lost time injuries',sv:['D4'],v:'ok'},
  {k:'IP4',p:'Internal Business Process',t:'Community support',kpi:'Permits renewed on time',sv:['D7'],v:'name',n:'The name speaks of the community; the KPI measures permits'},
- {k:'LG1',p:'Learning and Growth',t:'Successor bench',kpi:'Critical roles with a ready successor',sv:['D6'],v:'ok'},
+ {k:'LG1',p:'Learning and Growth',t:'Successor bench',kpi:'Key positions with a ready successor',sv:['D6'],v:'ok'},
  {k:'LG2',p:'Learning and Growth',t:'',kpi:'Training plan delivered',sv:['D6'],v:'unnamed',n:'A box and a KPI on the map, but no name'}];
 var ATV={ok:['Carried','ok'],part:['Partly carried','part'],two:['Carried by two objectives','neu'],name:['Name does not match','part'],none:['Serves no destination','bad'],unnamed:['Objective has no name','part']};
 var ATG=[
@@ -2357,20 +2422,20 @@ $('at-d2').addEventListener('click',function(){ATS.dir=2;renderAT();scrollRegion
 
 /* ================= alignment: one objective traced through the nine parts ================= */
 var THS='vol',lastR=null;
-var THP=[['Strategic plan','#strategic-plan','Plan'],['Business process','#business-process','Plan'],['KPI tree','#kpi-tree','Plan'],['Roles','#roles','Do'],['Manpower','#manpower','Do'],['Workforce supply','#workforce','Do'],['Incentive','#incentive','Do'],['Performance review','#performance-review','Check'],['Engagement','#engagement','Check'],['PICA','#performance-review','Act']];
+var THP=[['Strategic plan','#strategic-plan','Plan'],['Business process','#business-process','Plan'],['KPI tree','#kpi-tree','Plan'],['Organization','#roles','Do'],['Manpower','#manpower','Do'],['Workforce supply','#workforce','Do'],['Incentive','#incentive','Do'],['Performance review','#performance-review','Check'],['Engagement','#engagement','Check'],['PICA','#performance-review','Act']];
 function renderThread(R){
   R=R||lastR;if(!R)return;
   var sp=spCalc(SPS),ob=S.kpi.ob,miss=ob<1-1e-9,u=S.small+S.med+S.big,rost=S.roster===112?'16:2':'12:2',yrs=S.years+(S.years===1?' year':' years'),sh=Math.max(0,R.short),
       L=function(t,lo){return '<b'+(lo?' class="lo"':'')+'>'+t+'</b>';};
   var T={
    vol:[
-    isFinite(sp.v)?'Worked back from a '+SPS.roe+'% return, Site Alfa needs '+L(mt(sp.v),!sp.ok)+' of coal'+(sp.ok?'':', more than its 1.60 Mt capacity')+'. At a strip ratio of 7.9 that is '+L(nf(sp.ob,1)+' Mbcm')+' of overburden.':'At this price and cash cost '+L('no volume',true)+' reaches the return asked, so the plan cannot set a volume yet.',
+    isFinite(sp.v)?'Worked back from a '+SPS.roe+'% return, Site Alfa needs '+L(mt(sp.v),!sp.ok)+' of coal'+(sp.ok?'':', more than its '+nf(SPK.cap,2)+' Mt capacity')+'. At a strip ratio of '+nf(SPK.sr,1)+' that is '+L(nf(sp.ob,1)+' Mbcm')+' of overburden.':'At this price and cash cost '+L('no volume',true)+' reaches the return asked, so the plan cannot set a volume yet.',
     'The “Plan hauling” and “Execute hauling” steps, under “Hauling management,” are where those tonnes are planned and moved. The audit finds that the process has no evaluate step.',
-    'The Mining Department carries “Overburden removed” at 11.5 Mbcm, split between Pit A and Pit B, with digger and truck productivity under each pit.',
-    'The hauling group leader’s job description takes “Dispatch trucks” from the process RACI and its KPI from the tree.',
+    'The Mining Department carries “Overburden removed” at 3.6 Mbcm, split between Pit A and Pit B, with digger and truck productivity under each pit.',
+    'The hauling group leader sits on the position list at the group leader level; the job description takes “Dispatch trucks” from the process RACI and its KPI from the tree.',
     'At '+pc(S.pa,0)+' availability, '+nf(u)+' units on a '+rost+' roster need '+L(nf(R.op.v))+' operators and '+L(nf(R.me.v))+' mechanics.',
     'At '+pc(S.exit,0)+' exits a year and no hiring, the site is '+L(nf(sh),sh>0)+' short within '+yrs+'.',
-    'Overburden carries 25% of project performance. At '+L(pc(ob,0),miss)+' of plan the monthly pool is '+L(rpm(R.pool.mis))+'.',
+    'Overburden carries 25% of project performance. At '+L(pc(ob,0),miss)+' of plan in September, the pool is '+L(rpm(R.pool.mis))+'.',
     miss?'At '+L(pc(ob,0),true)+' of plan, overburden misses its target, so the monthly review asks for a PICA.':'At '+L(pc(ob,0))+' of plan, overburden is on target, so no PICA is due this month.',
     'If the Mining Department scores below the index target, it gets its own top-three problem list, an owner and a monthly follow-up.',
     miss?'The PICA names the cause, confirmed with the Pit A owner, the action, the owner and the date. Next year’s strategic plan opens with it.':'Nothing to close this month. Set overburden under 100% in the Site Alfa instrument above and watch the chain change.'],
@@ -2393,7 +2458,7 @@ function renderThread(R){
     'A relief of '+L(pc(S.relief,0))+' covers leave, absence and training, so a gap does not turn into a double shift.',
     'With promotions frozen, the leader layers that run each shift only lose people; nobody moves up to replace them.',
     'An injury zeroes the safety KPI and a missing hazard report cuts the payout. Pay for days without accident sits outside the penalties.',
-    'Lost time injuries are read with a sum rule against a zero target: one case is a miss for the year, even when this month is clean.',
+    'Lost time injuries are read with a zero-tolerance rule: one case is a miss for the year, even when this month is clean.',
     'Departments below the index target get a top-three problem list, an owner and a monthly follow-up.',
     'Every injury’s PICA is judged against ISO 9001 clause 10.2 on nonconformity and corrective action.']
   };
@@ -2406,9 +2471,9 @@ qa('[data-th]').forEach(function(b){b.addEventListener('click',function(){THS=b.
 /* ================= 08 performance review: the monthly reading ================= */
 var PRM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
 var PRK=[
- {id:'ob',n:'Overburden removed',tt:'Target 0.96 Mbcm a month; sum rule',agg:'sum',dir:1,t:0.96,a:[0.91,0.94,0.99,1.01,0.97,0.93,0.95,0.98,0.89],raker:1,dash:1,
-  pica:{p:'Overburden 7% under plan in Pit A',c:'Two diggers down for unplanned engine work, confirmed by the Pit A owner',a:'Move one digger from Pit B for two weeks; plan the backlog with Plant',o:'Mining Section Head',d:'15 Oct'}},
- {id:'coal',n:'Coal mined',tt:'Target 100 kt a month in the wet season, 130 kt in the dry; sum rule',agg:'sum',dir:1,t:[100,100,100,130,130,130,130,130,130],a:[110,108,112,124,123,125,122,124,null],raker:1,dash:1},
+ {id:'ob',n:'Overburden removed',tt:'Target 0.30 Mbcm a month; sum rule',agg:'sum',dir:1,t:0.30,a:[0.28,0.29,0.31,0.32,0.30,0.29,0.30,0.31,0.24],raker:1,dash:1,
+  pica:{p:'Overburden 20% under plan; the shortfall is in Pit A',c:'Two diggers down for unplanned engine work, confirmed by the Pit A owner',a:'Move one digger from Pit B for two weeks; plan the backlog with Plant',o:'Mining Section Head',d:'15 Oct'}},
+ {id:'coal',n:'Coal mined',tt:'Target 37 kt a month in the wet season, November to March, and 45 kt in the dry, April to October; sum rule',agg:'sum',dir:1,t:[37,37,37,45,45,45,45,45,45],a:[41,40,41,43,42,43,42,43,45],raker:1,dash:1},
  {id:'dig',n:'Digger productivity',tt:'Target 310 bcm an hour; average rule',agg:'avg',dir:1,t:310,a:[300,305,315,318,312,309,311,316,314],raker:1,dash:1},
  {id:'trk',n:'Truck productivity',tt:'Target 70 bcm an hour per km; average rule',agg:'avg',dir:1,t:70,a:[66,68,69,71,72,70,69,71,64],raker:1,dash:1,
   pica:{p:'Truck productivity 9% under plan',c:null,cp:'Proposed in the review: haul road wet after rain. The Hauling owner has not confirmed it.',a:'Grade and drain ramp 3',o:'Hauling Section Head',d:'10 Oct'}},
@@ -2418,7 +2483,7 @@ var PRK=[
   fill:{p:'Availability 3 points under plan',c:'Component backorder on two units, confirmed by the Plant owner',a:'Expedite the order; swap in a standby unit',o:'Maintenance Section Head',d:'20 Oct'}},
  {id:'lti',n:'Lost time injuries',tt:'Target zero; zero tolerance',agg:'zero',dir:-1,t:0,zok:1,a:[0,0,0,0,1,0,0,0,0],raker:1,dash:1},
  {id:'hz',n:'Hazard reports closed on time',tt:'Target 90%; average rule',agg:'avg',dir:1,t:90,a:[92,95,0,0,88,91,93,94,null],raker:1,dash:1},
- {id:'pf',n:'Powder factor',tt:'Target 0.25 kg a bcm or less; average rule',agg:'avg',dir:-1,t:0.25,a:[0.24,0.25,0.26,0.24,0.25,0.23,0.24,0.25,0.24],raker:1,dash:1},
+ {id:'pf',n:'Powder factor',tt:'Target 0.25 kg a bcm or less; average rule',agg:'avg',dir:-1,t:0.25,a:[0.24,0.25,0.26,0.24,0.25,0.23,0.24,0.25,null],raker:1,dash:1},
  {id:'ppc',n:'Pit plan compliance',tt:'Target 90%; average rule',agg:'avg',dir:1,t:90,a:[null,null,null,null,null,null,null,null,null],raker:1,dash:0},
  {id:'mtg',n:'Safety meetings held',tt:'Target 20 a month; sum rule',agg:'sum',dir:1,t:20,a:[20,21,22,20,23,22,21,20,22],raker:0,dash:1},
  {id:'rep',n:'Reports submitted on time',tt:'Target 95%; average rule',agg:'avg',dir:1,t:95,a:[96,97,98,99,97,96,98,97,99],raker:0,dash:1}];
