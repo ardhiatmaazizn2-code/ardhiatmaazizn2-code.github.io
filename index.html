@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ardhiatma Aziz Nugraha – Business Strategy, Planning and Organization Development</title>
-<meta name="description" content="Ardhiatma Aziz Nugraha's work as one management cycle in nine parts, from the strategic plan, business processes and KPI tree to roles, manpower, workforce supply, incentive pay, the monthly performance review and the engagement survey, with every model running on the page.">
+<meta name="description" content="Ardhiatma Aziz Nugraha, business strategy, planning and organization development: strategic plans, KPI trees, organization design and manpower, as working models.">
 <link rel="canonical" href="https://ardhiatmaazizn2-code.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232d5a43'/%3E%3Crect x='7' y='8' width='12' height='6' rx='1' fill='%23ffffff'/%3E%3Crect x='7' y='18' width='18' height='6' rx='1' fill='%23e8b84a'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ardhiatmaazizn2-code.github.io/">
 <meta property="og:title" content="Ardhiatma Aziz Nugraha – Business Strategy, Planning and Organization Development">
-<meta property="og:description" content="Ardhiatma Aziz Nugraha's work as one management cycle in nine parts, from the strategic plan, business processes and KPI tree to roles, manpower, workforce supply, incentive pay, the monthly performance review and the engagement survey, with every model running on the page.">
+<meta property="og:description" content="One management cycle in nine working models: strategic plan, business processes, KPI tree and IPPA, the organization layer, manpower, workforce supply, incentive pay, the monthly review and the engagement survey.">
 <meta property="og:image" content="https://ardhiatmaazizn2-code.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -937,6 +937,26 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
 .att.stk td+td::before{content:attr(data-label);display:block;margin-top:8px;font-size:12.5px;font-weight:500;color:var(--ink2)}
 }
 
+/* audit fixes, Dec 2026: specialism line, quick routes, no-script notice */
+.rd-desc{margin:0 0 22px;font-size:16px;line-height:1.4;font-weight:600;color:var(--c)}
+:root[data-theme=dark] .rd-desc{color:var(--cl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rd-desc{color:var(--cl)}}
+.rd-quick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:32px}
+.rd-quick .rd-go{margin-top:0}
+.rd-ql{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--line)}
+.rd-ql:hover{text-decoration-color:currentColor}
+.js-anim .rd-desc,.js-anim .rd-ql{opacity:0;animation:rdFade .9s .7s cubic-bezier(.16,.84,.24,1) forwards}
+.js-anim .rd-desc{animation-delay:.3s}
+.js-calm .rd-desc{animation:rdFadeOnly .8s .3s ease both!important}
+.js-calm .rd-ql{animation:rdFadeOnly .8s .5s ease both!important}
+.nojs{margin:24px max(5vw,16px) 0;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--card);font-size:16px;line-height:1.5}
+.nojs a{color:inherit;font-weight:600}
+.outc{margin:20px 0 .9em;padding:2px 0 2px 16px;border-left:3px solid var(--c);color:var(--ink)}
+.outc-l{display:block;margin-bottom:2px;font-size:13.5px;font-weight:700;color:var(--c)}
+:root[data-theme=dark] .outc{border-left-color:var(--cl)}
+:root[data-theme=dark] .outc-l{color:var(--cl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .outc{border-left-color:var(--cl)}:root:not([data-theme=light]) .outc-l{color:var(--cl)}}
+
 </style>
 </head>
 <body>
@@ -964,9 +984,10 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   </nav>
   <div class="rd-hero">
    <div>
+    <p class="rd-desc">Business strategy, planning and organization development</p>
     <h1 class="rd-h1"><span class="ln"><span>From strategy</span> </span><span class="ln"><span>to structure</span> </span><span class="ln"><em>to the job.</em></span></h1>
-    <p class="rd-intro">I&rsquo;m <b>Ardhiatma Aziz Nugraha</b>, a business strategy, planning and organization development specialist in Jakarta. I build the management system a company runs on, then the instruments that check whether it is followed.</p>
-    <a class="rd-go" href="#work"><span class="rd-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>See the work</a>
+    <p class="rd-intro">I&rsquo;m <b>Ardhiatma Aziz Nugraha</b>, Strategic Management Office Specialist at PT Mitrabara Adiperdana Tbk, a listed coal and energy group in Jakarta. I build the management system a company runs on, then the instruments that check whether it is followed.</p>
+    <div class="rd-quick"><a class="rd-go" href="#work"><span class="rd-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>See the work</a><a class="rd-ql" href="mailto:ardhiatmaazizn2@gmail.com">Email</a><a class="rd-ql" href="https://www.linkedin.com/in/ardhiatmaaziz/">LinkedIn</a><a class="rd-ql" href="https://ardhiatmaazizn2-code.github.io/Ardhiatma-Aziz-Nugraha-CV.pdf">CV as PDF</a><a class="rd-ql" href="https://ardhiatmaazizn2-code.github.io/Ardhiatma-Aziz-Nugraha-Portfolio.pdf">Portfolio as PDF</a></div>
    </div>
    <figure class="rd-arch"><img data-rd src="https://images.unsplash.com/photo-1784608813241-4bd0f1556fa8?auto=format&amp;fit=crop&amp;q=72&amp;w=900" srcset="https://images.unsplash.com/photo-1784608813241-4bd0f1556fa8?auto=format&amp;fit=crop&amp;q=72&amp;w=600 600w, https://images.unsplash.com/photo-1784608813241-4bd0f1556fa8?auto=format&amp;fit=crop&amp;q=72&amp;w=900 900w, https://images.unsplash.com/photo-1784608813241-4bd0f1556fa8?auto=format&amp;fit=crop&amp;q=72&amp;w=1300 1300w" sizes="(max-width: 999px) 88vw, 36vw" width="900" height="1350" alt="" fetchpriority="high"></figure>
   </div>
@@ -980,6 +1001,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
 
 
 <main id="main" tabindex="-1">
+<noscript><p class="nojs">The nine models on this page run on JavaScript, which is off in this browser. The <a href="https://ardhiatmaazizn2-code.github.io/Ardhiatma-Aziz-Nugraha-Portfolio.pdf">portfolio PDF</a> shows every model in its default state.</p></noscript>
 <section class="rd-sec band" id="what" aria-labelledby="what-h"><div class="in">
  <p class="rd-kick">What I do</p>
  <div class="rd-split">
@@ -1037,7 +1059,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   </article>
  </div>
  <a class="rd-act" href="#performance-review"><span class="rd-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg></span><b>Act: PICA</b><span>Each missed KPI gets a cause, an action, an owner and a date, and next year&rsquo;s strategic plan opens with them. The cycle then starts again at step 1.</span></a>
- <p class="rd-scope">Scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP): <b>7</b> entities and <b>1,253</b> employees, from the company employee list of 31 August 2026. The group reports both publicly; its 2025 sustainability report counts <b>1,217</b> employees at year end. Apart from these and the count of companies on one KPI tree and business process standard, every number on this page is dummy data or an invented example, and each one is marked as such. The methods are the ones I built.</p>
+ <p class="rd-scope">Scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP): <b>7</b> entities and <b>1,253</b> employees, from the company employee list of 31 August 2026; the group&rsquo;s 2025 sustainability report counts <b>1,217</b> employees at year end. Six of the seven entities are the companies on one KPI tree and business process standard. All figures inside the models are dummy. Each model carries three labels: Invented for Site Alfa and its units, Dummy for figures replaced before publication, and Real for the method, rule or formula I built and use.</p>
 </div></section>
 <section class="rd-try band" id="try" aria-labelledby="try-h"><svg class="rd-topo" aria-hidden="true" focusable="false"><use href="#topo"/></svg><div class="in">
  <p class="rd-kick">Try it</p>
@@ -1091,7 +1113,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>Each company in the group writes a strategic plan every year. It starts from an internal and external reading: PESTEL, Porter’s five forces, SWOT and TOWS, and a portfolio map across the business pillars. From there come a destination statement with three- and five-year milestones, a strategy map on the four Balanced Scorecard perspectives, the corporate KPIs, and strategic initiatives for the KPIs that are important and hard to reach. The plans are approved at the Raker, the group&rsquo;s annual work meeting, and next year&rsquo;s plan opens with this year&rsquo;s results and PICA.</p>
     <p>My part is keeping the targets honest. A corporate KPI starts from the return shareholders expect, the long-term plan and the annual budget, then gets worked back into drivers that operations can move. Adding up the directors’ own commitments gives a safe, low number, so I use that sum only as a cross-check. I wrote the manual that facilitators in the Strategic Management Office follow for this, and before a plan cascades I test it in both directions: every destination must be carried by an objective, and every KPI must serve a destination.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Each company now takes to the Raker the corporate KPIs and targets this calculation produces, and every target is tested against capacity and cost before it is locked.</p>
+</div>
   </div>
   <figure class="ofig fy" aria-label="The order of a strategic plan">
    <ol class="pline">
@@ -1154,7 +1177,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <p>The strategic plan says what the group must reach; the business processes say how the work gets done. Across the business units, those documents existed in different shapes, and nobody could say which ones were complete, which sections had no process at all, or which processes had no SOP standing behind them.</p>
     <p>I wrote one business process document per section with the section&rsquo;s owner, across six business units. Each document sets out the processes on three levels, the output of every step, the SOP, work instruction or standard behind it, a RACI column for every position in the section, and the FTE each step takes. A workbook then scores every document against a published rule set: nine subcriteria, three aspects, six status bands. Because the rules were published before anything was scored, an owner who disagreed with a finding argued with a rule instead of with me.</p>
     <p>The documents feed two later parts: the operational KPIs in step 3 and the RACI lines in every job description in step 4. A section with no document has nothing to take operational KPIs from, which is why the same sections come up short in both.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Six business units now write their processes on one standard, and every document carries a score its owner can check against the published rules.</p>
+</div>
   </div>
   <figure class="ofig fw">
    <p class="big">11<small>of 13 sections</small></p>
@@ -1218,13 +1242,14 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <p>A section&rsquo;s KPI tree carries two kinds of KPI. Strategic ones are cascaded down from the corporate KPIs in step 1; operational ones come from the processes the section owns in step 2. A tree with only the first kind misses most of the daily work, so both have to be there.</p>
     <p>The tree stops at the section. IPPA, the individual performance plan and appraisal, carries it the rest of the way: the KPIs a section carries become weighted lines in the plans of the people who deliver them. Each plan is appraised at year end and calibrated across the department before the result reaches the talent review in step 4.</p>
     <p>I set one KPI tree standard on Balanced Scorecard logic, cascaded from corporate to section, and built the workbook that audits it. The tree below is invented. The two views are the ones I work in: the Cascade view reads top-down for alignment, and the Monitor view reads bottom-up for coverage.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Six companies now run one KPI tree standard, and the KPIs a section carries reach the IPPA of the people who deliver them.</p>
+</div>
   </div>
   <figure class="ofig fc">
    <p class="big">6<small>companies</small></p>
    <p class="cap">On one KPI tree standard, from corporate down to every section</p>
    <div class="cv"><canvas id="k-real" class="dotf" role="img" aria-label="60 squares for a dummy set of sections, all of them filled"></canvas></div>
-   <figcaption class="src">Real: six companies on one standard, every section covered by December 2026. The squares are a dummy count; the real number of sections stays inside the company.</figcaption>
+   <figcaption class="src">Real: six of the group&rsquo;s seven entities on one standard, every section covered by December 2026. The squares are a dummy count; the real number of sections stays inside the company.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh1">
@@ -1266,7 +1291,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>I built the group&rsquo;s organization development from zero. Before it, the same position in two companies could carry two titles, two levels and two job descriptions, and nothing said when a unit had grown enough to need another level.</p>
     <p>I built it in the order each piece is read. A framework I wrote sets the levels from sizing variables. Every position goes on one list with its section, level and reporting line, and every job is evaluated with Mercer IPE onto one grade ladder for the group. Key positions come from the grades, with successors named in a talent review that reads performance from IPPA in step 3. Job descriptions come last, assembled from all of it by a production line with a fixed input schema, one template per output and a human review gate, so every line says which layer it came from.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Every entity now works from one position list and one Mercer IPE grade ladder, and each job description traces its lines to the layer they came from.</p>
+</div>
   </div>
   <figure class="ofig fy" aria-label="The five layers of the organization, in the order they are read">
    <ol class="pline">
@@ -1329,7 +1355,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>Operator and mechanic headcount used to be argued from the previous year’s number. I wrote three models that replaced the argument: operators from fleet and roster, mechanics from the downtime the fleet generates, and supervisors from span of control. They run below on Site Alfa, linked, with the formulas and coefficients from the workbook.</p>
     <p>The models pull against each other, which is why they belong together. Lower availability means fewer machines to crew and more machines to fix.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Requests for operators, mechanics and leaders now start from the fleet, roster and availability, and the workbook shows how each number was reached.</p>
+</div>
   </div>
   <figure class="ofig fc">
    <p class="big" id="mp-big"></p>
@@ -1405,7 +1432,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>A consolidated manpower plan could not be traced back to the position it came from, and it assumed that whoever is here now will still be here in three years.</p>
     <p>My system forecasts internal supply with a Markov chain, tests a proposed structure with HR ratio analysis and projects headcount with a Monte Carlo simulation, so the plan carries its own uncertainty and drills from the group view down to a single position. The full version runs as its own dashboard on placeholder entities: <a href="https://claude.ai/artifact/PWTPxE6zDbeHrFVpNjvNc7">Workforce Planning System</a>. The reduced version below starts from the operators, mechanics and leaders that step 5 just sized for Site Alfa.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>The manpower plan now reports headcount as a range at the horizon and drills from the group view down to a single position.</p>
+</div>
   </div>
   <figure class="ofig fw">
    <p class="big" id="wf-big"></p>
@@ -1452,7 +1480,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>The old scheme rewarded showing up and said nothing about how much a crew moved, how safely, or at what fuel cost. I built a scheme that scores the project, then the person, then applies a killing-point matrix. It ships with a dummy dataset and a recorded walkthrough so an operator can recompute his own number, because a bonus nobody can recompute is read as a favor.</p>
     <p>Below is the scheme’s arithmetic with dummy values: project weights, weights for five functions, a gate on each KPI, the day-without-accident ladder and the penalty matrix, applied to Site Alfa’s headcount from step 5 and to the September results the review reads in step 8.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Operator incentive pay now follows output, safety and fuel results through the KPI gates, and each operator can recompute his own figure from the walkthrough.</p>
+</div>
   </div>
   <figure class="ofig fy">
    <p class="big money" id="in-big"></p>
@@ -1513,7 +1542,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>Before each monthly review I read a department’s Balanced Scorecard dashboard against what it committed at the Raker, with six checks. Do the KPI list and the targets still match the commitment? Is the monthly data complete? Do the month-to-date and year-to-date figures recompute from the monthly numbers? Does each figure have evidence behind it? Does every missed KPI have a PICA? Are the strategic initiatives complete?</p>
     <p>The percentages count only the KPIs committed at the Raker. Otherwise a KPI that quietly leaves the dashboard makes the department look better than it is. A missed KPI needs a PICA with a cause the owner has confirmed, an action, an owner and a date, judged against ISO 9001 clause 10.2 on nonconformity and corrective action. So that this stays traceable when a new plan renumbers its objectives, I designed a system that keeps strategic objectives, KPIs and corporate risks linked across plan versions, and built a working prototype of it.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>Each monthly review now counts what was committed at the Raker, and every missed KPI goes to a PICA with a confirmed cause, an owner and a date.</p>
+</div>
   </div>
   <figure class="ofig fw">
    <p class="big" id="pr-big"></p>
@@ -1550,7 +1580,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="txt">
     <p>I ran the group engagement survey on a combined Gallup and Willis Towers Watson framework and scored every department against a fixed index target, so each department below target got its own top-three problem list, an owner and a monthly follow-up.</p>
     <p>One finding sat in the reporting rather than the result. The survey’s total response rate averaged the department percentages instead of dividing all responses by all staff. Because the departments differ widely in size, that understated the real rate by a few points. The toy below shows why the two numbers split.</p>
-   </div>
+   <p class="outc"><span class="outc-l">Outcome</span>The group now reports the response rate as all replies over all staff, and tracks the follow-up of each department below target every month.</p>
+</div>
   </div>
   <figure class="ofig fc">
    <p class="big">312<small>of 540</small></p>
@@ -1622,7 +1653,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <div class="scroll"><table class="ct">
     <thead><tr><th scope="col">Scheme</th><th scope="col">Assessed by</th><th scope="col">Date</th></tr></thead>
     <tbody>
-     <tr><td>Manajer Pengembangan Organisasi, Organizational Development Manager. Assessed competent; the BNSP certificate is being issued.</td><td class="who">LSP MSDM Indonesia</td><td>Nov 2026</td></tr>
+     <tr><td>Manajer Pengembangan Organisasi, Organizational Development Manager. Assessed competent.</td><td class="who">LSP MSDM Indonesia</td><td>Nov 2026</td></tr>
      <tr><td>Supervisor Sumber Daya Manusia, Human Resource Supervisor</td><td class="who">LSP MSDM Indonesia</td><td>Mar 2025</td></tr>
     </tbody>
    </table></div>
@@ -1663,7 +1694,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
  </div>
  <div class="rd-btns">
   <a class="rd-btn rd-solid" href="mailto:ardhiatmaazizn2@gmail.com">Email me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="rd-btn" href="https://linkedin.com/in/ardhiatmaaziz">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="rd-btn" href="https://linkedin.com/in/ardhiatmaaziz">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="rd-btn" href="https://ardhiatmaazizn2-code.github.io/Ardhiatma-Aziz-Nugraha-CV.pdf">CV as PDF<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
  </div>
 </div></section>
 <footer class="rd-foot band"><div class="in">
