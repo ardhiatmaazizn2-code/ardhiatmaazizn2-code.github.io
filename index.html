@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://ardhiatmaazizn2-code.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The opening screen of the portfolio: Ardhiatma Aziz Nugraha in white type on cobalt, beside pictograms of trucks and crew for an invented mine.">
+<meta property="og:image:alt" content="The opening screen of the portfolio: Ardhiatma Aziz Nugraha in white type on cobalt, above a row of seven linked parts from KPI tree to engagement, each with a real figure.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="An interactive work record for Ardhiatma Aziz Nugraha, an organization development and strategic management specialist at an Indonesian listed mining group. A cobalt opening screen sets his real scope figures beside an invented mine, Site Alfa, drawn in Isotype pictograms of trucks, helmeted crews and coins that redraw as a reader drags the yellow numbers. Seven linked models follow, each opened by a large figure and worked on a sheet with a title block: KPI tree, process audit, job descriptions, manpower, workforce supply, incentive pay and engagement.">
+<meta name="claude:search" content="An interactive work record for Ardhiatma Aziz Nugraha, an organization development and strategic management specialist at an Indonesian listed mining group. A cobalt opening screen states the conclusion first: seven linked parts of one management system, each with a real figure, then an invented mine, Site Alfa, drawn in Isotype pictograms of trucks, helmeted crews and coins that redraw as a reader drags the yellow numbers. Seven linked models follow, each opened by a large figure and worked on a sheet with a title block: KPI tree, process audit, job descriptions, manpower, workforce supply, incentive pay and engagement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..700;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
@@ -446,6 +446,34 @@ details.dd summary b{color:var(--ink);font-weight:600}
 .foot .reach{margin:0;font-size:16px}
 @media (max-width:900px) and (min-width:561px){.split .c1{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ---------- opening conclusion: the seven parts as one chain ---------- */
+.sys{margin-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.28);padding-top:24px}
+.sysl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.sysl li{position:relative;margin:0}
+.sysl a{display:block;height:100%;color:#fff;text-decoration:none;padding:0 16px 4px 0}
+.sysl .sn{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;background:var(--c);font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+.sysl li:not(:last-child)::after{content:"";position:absolute;top:13px;left:36px;right:8px;height:1.5px;background:rgba(255,255,255,.4)}
+.sysl li:not(:last-child)::before{content:"";position:absolute;top:9.5px;right:4px;border-left:7px solid rgba(255,255,255,.55);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.sysl b{display:block;margin-top:12px;font:500 18px/1.2 var(--sans);letter-spacing:-.01em}
+.sysl i{display:block;margin-top:2px;font:400 13px/1.35 var(--sans);font-style:normal;color:var(--on2)}
+.sysl .so{display:block;margin-top:10px;font:400 14.5px/1.4 var(--sans);color:#fff}
+.sysl strong{font-weight:600}
+.sysl a:hover b,.sysl a:focus-visible b{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:4px}
+.sysl li:last-child .sn::after{content:"";position:absolute;left:34px;top:4px;width:16px;height:16px;background:rgba(255,255,255,.55);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3 1.5 6.5 6 10V7.6h4.2a3 3 0 0 1 0 6H8V15h2.2a4.4 4.4 0 0 0 0-8.8H6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3 1.5 6.5 6 10V7.6h4.2a3 3 0 0 1 0 6H8V15h2.2a4.4 4.4 0 0 0 0-8.8H6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sys-n{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--on2);margin:20px 0 0;max-width:46em}
+.sys-n b{color:#fff;font-weight:600}
+@media (max-width:999px){
+ .sysl{grid-template-columns:minmax(0,1fr)}
+ .sysl a{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:16px;padding:0 0 20px}
+ .sysl .sn{grid-row:1/span 3}
+ .sysl b{margin-top:3px;grid-column:2}
+ .sysl i,.sysl .so{grid-column:2}
+ .sysl .so{margin-top:6px}
+ .sysl li:not(:last-child)::after{top:32px;bottom:4px;left:13px;right:auto;width:1.5px;height:auto}
+ .sysl li:not(:last-child)::before{top:auto;bottom:0;right:auto;left:9.5px;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:7px solid rgba(255,255,255,.55);border-bottom:0}
+ .sysl li:last-child .sn::after{left:3px;top:32px}
+}
+
 /* ---------- usability and accessibility layer (WCAG 2.2 AA, platform target sizes) ---------- */
 .skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--y);color:#14161b;font:600 16px/1 var(--sans);padding:14px 18px;border-radius:4px;text-decoration:none}
 .skip:focus{top:16px}
@@ -496,8 +524,21 @@ details.dd summary b{color:var(--ink);font-weight:600}
     <p class="role">Organization development and strategic management office, Jakarta</p>
     <p class="reach"><a href="mailto:ardhiatmaazizn2@gmail.com">ardhiatmaazizn2@gmail.com</a><a href="https://linkedin.com/in/ardhiatmaaziz">linkedin.com/in/ardhiatmaaziz</a></p>
    </div>
-   <p class="claim">I build the management system a group runs on, then I build the instrument that checks whether it is being followed.</p>
+   <p class="claim">I build the management system a group runs on, then I build the instrument that checks whether it is being followed. For a seven-entity mining group I built it in seven linked parts, each taking its input from the one before.</p>
   </div>
+  <section class="sys" aria-labelledby="sys-h">
+   <h2 id="sys-h" class="vh">The seven linked parts</h2>
+   <ol class="sysl">
+    <li><a href="#kpi-tree"><span class="sn">1</span><b>KPI tree</b><i>sets the targets</i><span class="so"><strong>84 of 84</strong> sections on one standard</span></a></li>
+    <li><a href="#business-process"><span class="sn">2</span><b>Business process</b><i>defines the work</i><span class="so"><strong>50</strong> documents scored against <strong>9</strong> rules</span></a></li>
+    <li><a href="#roles"><span class="sn">3</span><b>Roles</b><i>assigns it to positions</i><span class="so"><strong>606</strong> positions mapped, <strong>84</strong> jobs graded</span></a></li>
+    <li><a href="#manpower"><span class="sn">4</span><b>Manpower</b><i>sizes each position</i><span class="so">Operators, mechanics and leaders sized from the fleet</span></a></li>
+    <li><a href="#workforce"><span class="sn">5</span><b>Workforce supply</b><i>projects who is left</i><span class="so">Supply forecast as a range, not one number</span></a></li>
+    <li><a href="#incentive"><span class="sn">6</span><b>Incentive</b><i>pays on the targets</i><span class="so">Pay gated at <strong>90%</strong> per KPI</span></a></li>
+    <li><a href="#engagement"><span class="sn">7</span><b>Engagement</b><i>listens back</i><span class="so"><strong>400 of 688</strong> staff replied, <strong>26</strong> departments scored</span></a></li>
+   </ol>
+   <p class="sys-n">Scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP): <b>7</b> entities, <b>1,253</b> employees. Real figures counted from the company workbooks: the employee list of 31 August 2026, the position list, the KPI tree and business process monitors, the Mercer IPE upload and the 2024&ndash;2025 survey. KPI tree coverage as of December 2026.</p>
+  </section>
   <div class="inst">
    <div class="lbox">
     <p class="kick">Site Alfa, an invented mine, run through every model on this page</p>
@@ -513,17 +554,6 @@ details.dd summary b{color:var(--ink);font-weight:600}
   </div>
  </div>
 </header>
-
-<section class="keys band" aria-label="Scope of the real work"><div class="in">
- <dl class="scope">
-  <div><dt>7</dt><dd>entities</dd></div>
-  <div><dt>1,253</dt><dd>employees</dd></div>
-  <div><dt>606</dt><dd>positions mapped</dd></div>
-  <div><dt>50</dt><dd>process documents</dd></div>
-  <div><dt>84</dt><dd>jobs graded</dd></div>
- </dl>
- <p class="scope-n">Actual scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP), counted from the company workbooks: the employee list of 31 August 2026, the position list, the business process monitor and the Mercer IPE upload.</p>
-</div></section>
 
 <nav class="chain band" id="chain" aria-label="The chain of models">
  <div class="in">
