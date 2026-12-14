@@ -40,7 +40,7 @@ a{color:inherit}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){html:not(.js-anim) *,html:not(.js-anim) *::before,html:not(.js-anim) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- opening screen: masthead row, then the instrument row ---------- */
 .hero{position:relative;background:var(--c);color:#fff;overflow:hidden;padding-top:clamp(32px,4.5vw,64px);padding-bottom:clamp(32px,4.5vw,64px)}
@@ -776,6 +776,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
 
 @media (max-width:999px){
  .rd-bar ul{display:none}
+ .rd-bar .rd-mo{margin-left:auto}
  .rd-hero{grid-template-columns:minmax(0,1fr)}
  .rd-arch{max-width:520px;width:100%;aspect-ratio:5/5.6;justify-self:start}
  .rd-split{grid-template-columns:minmax(0,1fr);align-items:start}
@@ -889,11 +890,36 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
 .rd-cta::before{content:"";position:absolute;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;left:calc(var(--cx,.5) * 100% - 30vw);top:-30vw;background:radial-gradient(circle,rgba(232,184,74,.16),transparent 62%);pointer-events:none}
 .rd-cta .in{position:relative}
 
-@media (prefers-reduced-motion:reduce){
- .rd-arch img,.rd-ph img,.rd-topo{transform:none!important;animation:none!important}
- .rd-card,.rd-card.in:hover{transform:none!important;transition:none}
- .rd-go:hover .rd-ci svg{animation:none}
-}
+/* calm motion: the default when the device asks for reduced motion, and the reader's choice anywhere else.
+   Everything else that moves is switched off; sections and the opening only fade in, nothing travels, scales,
+   draws or follows the scroll. The Motion button in the top bar switches modes and remembers the choice. */
+@keyframes rdFadeOnly{from{opacity:0}to{opacity:1}}
+html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.js-calm .rv,.js-calm .rv.rv-l,.js-calm .rv.rv-s,.js-calm .rv.in{transform:none}
+.js-calm .rv{transition:opacity .7s ease var(--d,0s)!important}
+.js-calm .rv-mask{clip-path:none;transform:none;opacity:0;transition:opacity .7s ease var(--d,0s)!important}
+.js-calm .rv-mask.in{opacity:1}
+.js-calm .rd-h1 .ln>*{transform:none;animation:rdFadeOnly .8s .05s ease both!important}
+.js-calm .rd-h1 .ln:nth-child(2)>*{animation:rdFadeOnly .8s .15s ease both!important}
+.js-calm .rd-h1 .ln:nth-child(3)>*{animation:rdFadeOnly .8s .25s ease both!important}
+.js-calm .rd-bar{animation:rdFadeOnly .5s ease both!important}
+.js-calm .rd-intro{animation:rdFadeOnly .8s .4s ease both!important}
+.js-calm .rd-go{animation:rdFadeOnly .8s .5s ease both!important}
+.js-calm .rd-arch{clip-path:none;animation:rdFadeOnly .9s .15s ease both!important}
+.js-calm .rd-intro::before,.js-calm .rd-stats::before,.js-calm .rules li::before{transform:none}
+.js-calm .rd-arch img,.js-calm .rd-ph img,.js-calm .rd-topo{transform:none;scale:none}
+.js-calm .rd-card.in:hover,.js-calm .rd-n,.js-calm .thread li .tn,.js-calm .rd-act.in .rd-ci svg{transform:none}
+.js-calm .rd-parts li,.js-calm .pline li{opacity:1;transform:none}
+.js-calm .rd-pillars svg *{stroke-dashoffset:0}
+.js-calm .thread li.lit .tn{box-shadow:none}
+.rd-mo{display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;margin-left:4px;padding:0 16px 0 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.rd-mo svg{width:18px;height:18px;flex:none}
+.rd-mo:hover{border-color:var(--ink2)}
+.rd-mo[aria-pressed=true]{border-color:var(--cl);background:var(--tint);color:var(--cl)}
+.rd-mo .off{display:none}
+.rd-mo[aria-pressed=false] .on{display:none}
+.rd-mo[aria-pressed=false] .off{display:inline}
+@media (max-width:760px){.rd-mo{width:44px;padding:0;justify-content:center}.rd-mo .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
 @media print{.js-anim .rv,.js-anim .rv-mask,.js-anim .rd-parts li,.js-anim .pline li{opacity:1!important;transform:none!important;clip-path:none!important}}
 
 </style>
@@ -918,6 +944,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
     <li><a href="#work">Work</a></li>
     <li><a href="#experience">Experience</a></li>
    </ul>
+   <button type="button" class="rd-mo" aria-pressed="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="on" d="M3 9c2.2-3 4.3-3 6.5 0s4.3 3 6.5 0 3.6-2.4 5-1M3 15c2.2-3 4.3-3 6.5 0s4.3 3 6.5 0 3.6-2.4 5-1"/><path class="off" d="M3 12h18"/></svg><span class="lb">Motion</span></button>
    <a class="rd-pill" href="#contact">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
   <div class="rd-hero">
@@ -1594,8 +1621,12 @@ document.querySelectorAll('img[data-rd]').forEach(function(i){if(i.complete&&!i.
 <script>
 (function(){
   var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
-  if((mq&&mq.matches)||!('IntersectionObserver' in window)||!('requestAnimationFrame' in window))return;
-  var root=document.documentElement;root.classList.add('js-anim');
+  if(!('IntersectionObserver' in window)||!('requestAnimationFrame' in window))return;
+  var root=document.documentElement,pref=null;
+  try{pref=localStorage.getItem('rd-motion');}catch(x){}
+  function full(){return pref?pref==='on':!(mq&&mq.matches);}
+  root.classList.add('js-anim');if(!full())root.classList.add('js-calm');
+  function calm(){return root.classList.contains('js-calm');}
 
   function init(){
     /* 1. what settles in as it arrives: selector, classes, stagger step in seconds */
@@ -1642,7 +1673,7 @@ document.querySelectorAll('img[data-rd]').forEach(function(i){if(i.complete&&!i.
       list.forEach(countUp);
     }
     function countUp(el){
-      if(el.__cu)return;el.__cu=1;
+      if(el.__cu)return;el.__cu=1;if(calm())return;
       var tn=null,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);
       while(w.nextNode()){if(/\d/.test(w.currentNode.nodeValue)){tn=w.currentNode;break;}}
       if(!tn)return;
@@ -1664,7 +1695,9 @@ document.querySelectorAll('img[data-rd]').forEach(function(i){if(i.complete&&!i.
         cta=document.querySelector('.rd-cta'),ticking=false;
     function clamp(v){return v<0?0:v>1?1:v;}
     function frame(){
-      ticking=false;var vh=innerHeight||800,r,p;
+      ticking=false;var vh=innerHeight||800,r,p,still=calm();
+      if(still){if(archImg)archImg.style.removeProperty('--py');cards.forEach(function(img){img.style.removeProperty('--sp');});if(topo)topo.style.removeProperty('--ty');if(thread){thread.style.removeProperty('--tp');[].forEach.call(thread.children,function(li){li.classList.remove('lit');});}if(prog)prog.style.removeProperty('--cp');if(cta)cta.style.removeProperty('--cx');}
+      else{
       if(archImg){r=arch.getBoundingClientRect();if(r.bottom>0&&r.top<vh)archImg.style.setProperty('--py',(-r.top*0.07).toFixed(1));}
       cards.forEach(function(img){r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;img.style.setProperty('--sp',clamp((vh-r.top)/(vh*0.85)).toFixed(3));});
       if(thread){r=thread.getBoundingClientRect();var mid=vh*0.62;
@@ -1674,12 +1707,17 @@ document.querySelectorAll('img[data-rd]').forEach(function(i){if(i.complete&&!i.
         prog.style.setProperty('--cp',clamp((vh*0.35-a)/Math.max(1,z-a)).toFixed(4));}
       if(topo&&tryb){r=tryb.getBoundingClientRect();if(r.bottom>0&&r.top<vh)topo.style.setProperty('--ty',(r.top*0.22).toFixed(1));}
       if(cta){r=cta.getBoundingClientRect();if(r.bottom>0&&r.top<vh)cta.style.setProperty('--cx',(0.2+0.6*clamp((vh-r.top)/(vh+r.height))).toFixed(3));}
+      }
     }
     function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
     document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-th]'))requestAnimationFrame(frame);});
     frame();
-    if(mq&&mq.addEventListener)mq.addEventListener('change',function(ev){if(ev.matches){root.classList.remove('js-anim');}});
+    var btn=document.querySelector('.rd-mo');
+    function sync(){var on=!calm();if(btn){btn.setAttribute('aria-pressed',on?'true':'false');btn.title=on?'Motion is on. Turn it off':'Motion is calm. Turn full motion on';}}
+    if(btn){btn.hidden=false;btn.addEventListener('click',function(){var on=calm();root.classList.toggle('js-calm',!on);pref=on?'on':'off';try{localStorage.setItem('rd-motion',pref);}catch(x){}sync();frame();});}
+    if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(!pref){root.classList.toggle('js-calm',!full());sync();frame();}});
+    sync();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
