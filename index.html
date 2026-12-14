@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management system work</title>
+<meta name="claude:search" content="An interactive work record for Ardhiatma Aziz Nugraha, an organization development and strategic management specialist at an Indonesian listed mining group. A cobalt opening screen sets his real scope figures beside an invented mine, Site Alfa, drawn in Isotype pictograms of trucks, helmeted crews and coins that redraw as a reader drags the yellow numbers. Seven linked models follow, each opened by a large figure and worked on a sheet with a title block: KPI tree, process audit, job descriptions, manpower, workforce supply, incentive pay and engagement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..700;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+/* cobalt is the system as designed, yellow is what a reader can change, red is what an audit or a penalty takes away.
+   People and machines are drawn as Isotype pictograms: counted in blocks, never decorated.
+   Type steps: 13 / 14.5 / 18 / 21 / 24 / 30, then the display sizes. Space steps: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128. */
+:root{--paper:#fff;--ink:#14161b;--ink2:#565d6a;--line:#d7dbe5;--line2:#eceef4;--c:#2747b3;--c2:#1b3387;--cl:#2747b3;--on2:#cbd4f6;--y:#f4c234;--y2:#fff3c6;--yb:#d9a514;--r:#cf351f;--r2:#fde8e2;--yband:#f4c234;--yink:#14161b;--tyre:#101a4d;--sans:Jost,"Futura","Century Gothic","Avenir Next",Arial,sans-serif;--serif:Newsreader,"Iowan Old Style",Georgia,serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0c1020;--ink:#e8ebf3;--ink2:#a3aabb;--line:#2a3252;--line2:#1a2038;--c:#203b98;--c2:#16296c;--cl:#a3b5ff;--on2:#bcc7f0;--y2:#3a3213;--yb:#9c7a14;--r:#ff7d67;--r2:#3b1d18;--yband:#1e2a5c;--yink:#f2ecd6;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0c1020;--ink:#e8ebf3;--ink2:#a3aabb;--line:#2a3252;--line2:#1a2038;--c:#203b98;--c2:#16296c;--cl:#a3b5ff;--on2:#bcc7f0;--y2:#3a3213;--yb:#9c7a14;--r:#ff7d67;--r2:#3b1d18;--yband:#1e2a5c;--yink:#f2ecd6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.62 var(--serif);overflow-x:clip}
+h1,h2,h3,h4,h5{margin:0;font-family:var(--sans);font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0 0 .8em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cl);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- opening screen: masthead row, then the instrument row ---------- */
+.hero{position:relative;background:var(--c);color:#fff;overflow:hidden;padding-top:clamp(32px,4.5vw,64px);padding-bottom:clamp(32px,4.5vw,64px)}
+.hero :focus-visible,.keys :focus-visible,.foot :focus-visible{outline-color:var(--y)}
+.topo{position:absolute;top:0;left:0;width:100%;height:100%;color:#fff;opacity:.13;pointer-events:none}
+.hero>.in{position:relative}
+.hero h1{font-size:clamp(44px,6.6vw,88px);line-height:.95;font-weight:600;letter-spacing:-.032em}
+.mast2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;align-items:start;margin-top:24px}
+@media (max-width:860px){.mast2{grid-template-columns:minmax(0,1fr)}}
+.role{font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.4;color:var(--on2);margin:0}
+.reach{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;font-family:var(--sans);font-size:14.5px;font-weight:500}
+.reach a{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:5px}
+.claim{font-size:clamp(20px,2vw,24px);line-height:1.42;margin:0;max-width:24em}
+.inst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start;margin-top:clamp(32px,4vw,48px)}
+@media (max-width:980px){.inst{grid-template-columns:minmax(0,1fr)}}
+.lbox{background:var(--c2);padding:24px}
+.kick{font-family:var(--sans);font-size:14.5px;font-weight:500;line-height:1.4;color:var(--on2);margin:0 0 12px}
+.live{font-size:clamp(19px,1.7vw,21px);line-height:1.75;margin:0}
+.live .h{font-family:var(--sans);font-weight:600;font-size:.92em;color:#14161b;background:var(--y);padding:1px 6px 2px 8px;border-radius:4px;cursor:ew-resize;white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums}
+.live .h::after{content:"";display:inline-block;width:11px;height:9px;margin-left:5px;vertical-align:0;background:currentColor;opacity:.45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 5 4 1v2.4h4V1l4 4-4 4V6.6H4V9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 5 4 1v2.4h4V1l4 4-4 4V6.6H4V9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.live .h.tog{cursor:pointer}
+.live .h.tog::after{width:11px;height:10px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11'%3E%3Cpath d='M0 3h8.5V1L12 3.75 8.5 6.5v-2H0zM12 8.5H3.5v2L0 7.75 3.5 5v2H12z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 11'%3E%3Cpath d='M0 3h8.5V1L12 3.75 8.5 6.5v-2H0zM12 8.5H3.5v2L0 7.75 3.5 5v2H12z'/%3E%3C/svg%3E")}
+.live .h:hover,.live .h.drag{background:#ffd75a}
+.live .h:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.live a.o{font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-decoration-thickness:1.5px;text-underline-offset:5px;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.live a.o:hover{text-decoration-color:var(--y)}
+.live a.o.bad{background:#e0482f;padding:1px 6px 2px;border-radius:4px;text-decoration:none}
+.hint{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--on2);margin:16px 0 0}
+.hint kbd{font-family:var(--sans);font-size:12px;border:1px solid rgba(255,255,255,.45);border-radius:3px;padding:0 5px}
+.site{margin:0}
+.picto{border-top:1px solid rgba(255,255,255,.3)}
+.prow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.plab{margin:0;font-family:var(--sans);font-size:13px;line-height:1.3;color:var(--on2)}
+.plab b{display:block;font-size:30px;font-weight:500;color:#fff;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.gl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.gk{display:flex;gap:3px;align-items:flex-end}
+.g{display:block;flex:none;overflow:visible}
+.g.p{width:13px;height:24px;color:#fff;--hat:var(--y)}
+.g.me{color:var(--y);--hat:#fff}
+.g.ld{--hat:#fff}
+.g.gap{--f:none;--hf:none;--s:#fff;--sw:.9}
+.g.t{width:22px;height:13px;color:var(--y);--tf:var(--tyre)}
+.g.down{--f:none;--tf:none;--s:var(--y);--sw:1.3}
+.g.c{width:16px;height:16px;color:var(--y)}
+.gp{display:block;flex:none;overflow:hidden}
+.gaprow .plab b{color:var(--y)}
+.picto.anim .g{animation:gin .38s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(min(var(--i),220) * 4ms)}
+@keyframes gin{from{opacity:0;transform:translateY(7px)}}
+.leg{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--on2);margin:12px 0 0}
+@media (max-width:560px){.prow{grid-template-columns:minmax(0,1fr);gap:8px}.plab b{display:inline;margin-right:8px;font-size:24px}.lbox{padding:16px}}
+
+/* ---------- real scope, its own band ---------- */
+.keys{background:var(--c2);color:#fff;padding-top:24px;padding-bottom:24px}
+.scope{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;margin:0}
+.scope div{margin:0;border-left:1px solid rgba(255,255,255,.28);padding-left:16px}
+.scope dt{font-family:var(--sans);font-size:clamp(30px,3.3vw,44px);font-weight:500;line-height:1;color:var(--y);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.scope dd{margin:8px 0 0;font-family:var(--sans);font-size:14.5px;line-height:1.3;color:var(--on2)}
+.scope-n{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--on2);margin:16px 0 0;max-width:62em}
+@media (max-width:640px){.scope{grid-template-columns:minmax(0,1fr);gap:0}.scope div{display:flex;align-items:baseline;gap:12px;border-left:0;border-top:1px solid rgba(255,255,255,.2);padding:10px 0 8px}.scope dt{font-size:30px;min-width:3.4em}.scope dd{margin:0}}
+
+/* ---------- the chain ---------- */
+.chain{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.chain>.in{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.chain>.in::-webkit-scrollbar{display:none}
+.chain ol{list-style:none;margin:0;padding:0;display:flex;flex:none}
+.chain li{flex:none}
+.chain a{display:block;text-decoration:none;font-family:var(--sans);line-height:1.25;padding:12px 24px 9px 0;border-bottom:3px solid transparent;min-height:60px}
+.cname{display:block;font-size:14.5px;font-weight:600;white-space:nowrap}
+.cnum{display:inline-block;color:var(--cl);margin-right:8px;font-variant-numeric:tabular-nums}
+.snm{display:none}
+.chain small{display:block;font-size:13px;color:var(--ink2);margin-top:2px;white-space:nowrap}
+.chain small b{color:var(--cl);font-weight:600;font-variant-numeric:tabular-nums}
+.chain a:hover .cname{color:var(--cl)}
+.chain a.on{border-bottom-color:var(--c)}
+.chain .more{margin:0 0 0 auto;display:flex;align-items:center;gap:24px;padding-left:24px;font-family:var(--sans);font-size:14.5px;font-weight:500;white-space:nowrap}
+.chain .more a{min-height:0;padding:0;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+@media (max-width:900px){.lnm{display:none}.snm{display:inline}.chain small,.chain .more{display:none}.chain a{min-height:48px;padding:14px 20px 9px 0}.chain::after{content:"";position:absolute;top:0;right:0;bottom:1px;width:40px;background:linear-gradient(90deg,transparent,var(--paper));pointer-events:none}}
+
+/* ---------- entries ---------- */
+.entry{padding-top:clamp(64px,8vw,128px)}
+.open{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,5vw,80px);align-items:start}
+.entry.flip .open{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media (min-width:901px){.entry.flip .ofig{grid-column:1;grid-row:1}.entry.flip .otext{grid-column:2;grid-row:1}}
+@media (max-width:900px){.open,.entry.flip .open{grid-template-columns:minmax(0,1fr)}}
+.step{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14.5px;font-weight:500;color:var(--ink2);margin:0 0 16px}
+.step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums}
+.entry h2{font-size:clamp(32px,3.7vw,48px);line-height:1.04;letter-spacing:-.028em;max-width:15em}
+.when{font-family:var(--sans);font-size:14.5px;font-weight:500;color:var(--ink2);margin:16px 0 24px}
+.txt{max-width:35em}
+.txt p{margin:0 0 .9em}
+.txt a{color:var(--cl);text-underline-offset:3px}
+.ofig{margin:0;padding:clamp(24px,2.6vw,32px);font-family:var(--sans)}
+.ofig.fc{background:var(--c);color:#fff}
+.ofig.fy{background:var(--y);color:#14161b}
+.ofig.fw{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.big{font-size:clamp(56px,6.4vw,88px);line-height:.92;font-weight:500;letter-spacing:-.035em;margin:0;font-variant-numeric:tabular-nums}
+.big small{font-size:.36em;font-weight:500;letter-spacing:-.01em;margin-left:.28em;white-space:nowrap}
+.big .cur{font-size:.42em;font-weight:500;letter-spacing:0;margin-right:.18em;vertical-align:.62em}
+.big.money{font-size:clamp(52px,5.6vw,80px)}
+.cap{font-size:16px;line-height:1.45;margin:12px 0 24px;max-width:26em}
+.cv canvas{display:block;width:100%}
+.fc .dotf{color:#fff}
+.fw .dotf{color:var(--cl)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:24px 0 0}
+.facts div{margin:0;border-top:1px solid currentColor;padding-top:12px}
+.fc .facts div{border-top-color:rgba(255,255,255,.35)}
+.fw .facts div{border-top-color:var(--line)}
+.facts dt{font-size:30px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.facts dt.red{color:var(--r)}
+.facts dd{margin:4px 0 0;font-size:13px}
+.ofig .src{font-size:13px;line-height:1.5;margin-top:24px;opacity:.88}
+.fc .src,.fc .facts dd,.fc .cap{color:#e6ebff}
+
+/* production line, step 3 */
+.pline{list-style:none;margin:0;padding:0;counter-reset:pl}
+.pline li{counter-increment:pl;position:relative;padding:0 0 24px 48px}
+.pline li::before{content:counter(pl);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#14161b;color:var(--y);display:grid;place-items:center;font-weight:600;font-size:14.5px}
+.pline li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;border-left:2px solid #14161b}
+.pline li:last-child{padding-bottom:0}
+.pline li:last-child::after{display:none}
+.pline b{display:block;font-size:21px;font-weight:600;line-height:1.2;padding-top:3px}
+.pline span{display:block;font-size:14.5px;line-height:1.4;margin-top:4px}
+.pline .ins{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pline .ins i{font-style:normal;font-size:13px;font-weight:500;border:1.5px solid #14161b;padding:3px 10px;border-radius:999px}
+
+/* formula plate, step 4 */
+.fx{margin:0;border-top:1px solid rgba(255,255,255,.35)}
+.fx div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.fx span{font-size:13px;color:#e6ebff}
+.fx b{grid-row:span 2;align-self:center;font-size:30px;font-weight:500;line-height:1;color:var(--y);font-variant-numeric:tabular-nums;text-align:right}
+.fx code{font-family:var(--sans);font-size:14.5px;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* range strip, step 5 */
+.rg{position:relative;height:48px;margin:8px 0 0;border-bottom:2px solid var(--ink)}
+.rg-b{position:absolute;bottom:0;height:32px;background:var(--c)}
+.rg-m{position:absolute;bottom:-6px;width:2px;height:44px;background:var(--y);margin-left:-1px}
+.rg-t{position:absolute;bottom:-6px;width:3px;height:54px;background:var(--ink);margin-left:-3px}
+.rg-l{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.4;margin-top:12px;color:var(--ink2)}
+.rg-l b{color:var(--ink);font-weight:600}
+.rg-l span:last-child{text-align:right}
+
+/* ---------- worksheets ---------- */
+.sheet{margin-top:clamp(32px,4vw,48px);border:1px solid var(--line);border-top:3px solid var(--ink);background:var(--paper)}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.sh h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.tb{display:flex;flex-wrap:wrap;margin:0;border:1px solid var(--line);font-family:var(--sans)}
+.tb div{padding:6px 12px;border-left:1px solid var(--line);margin:0}
+.tb div:first-child{border-left:0}
+.tb dt{font-size:13px;color:var(--ink2);line-height:1.25}
+.tb dd{margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.25}
+.tb .iv dd{color:var(--r)}
+.sb{padding:24px}
+@media (max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-family:var(--sans)}
+.chips>b{font-size:13px;font-weight:600;color:var(--ink2);margin-right:4px}
+.chip{font:500 14.5px/1.2 var(--sans);min-height:40px;padding:9px 16px;border:1.5px solid var(--cl);background:transparent;color:var(--cl);border-radius:999px;cursor:pointer;text-align:left}
+.chip:hover{background:color-mix(in srgb,var(--cl) 9%,transparent)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip.rs{border-color:transparent;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;padding-left:8px;padding-right:8px}
+.insight{font-family:var(--serif);font-size:18px;line-height:1.55;margin:0 0 24px;min-height:3.1em;max-width:46em}
+.insight b{font-family:var(--sans);font-weight:600;font-size:.94em;color:var(--cl);font-variant-numeric:tabular-nums}
+.insight.loss b{color:var(--r)}
+.ctl{display:grid;gap:16px 24px;align-items:end;font-family:var(--sans);font-size:13px}
+.ctl>div{margin:0;min-width:0}
+.ctl label{display:block;color:var(--ink2);font-weight:500;margin-bottom:8px;line-height:1.3}
+.ctl output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.c1{grid-template-columns:minmax(0,1fr)}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.c9{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media (max-width:1100px){.c9{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.c5{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.c2{grid-template-columns:minmax(0,1fr)}}
+input[type=number],select{font:500 16px/1.2 var(--sans);min-height:44px;padding:8px 10px;border:1px solid var(--yb);background:var(--y2);color:var(--ink);border-radius:4px;font-variant-numeric:tabular-nums;width:100%}
+select{max-width:100%}
+.jdpick select{width:auto;min-width:240px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--y);border:2px solid var(--ink)}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--y);border:2px solid var(--ink)}
+.grp{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:0 0 12px}
+.note{font-family:var(--sans);font-size:13px;color:var(--ink2);margin:16px 0 0;line-height:1.55;max-width:64em}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px}
+.ctlrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin:0 0 24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.ctlrow{grid-template-columns:minmax(0,1fr)}}
+
+/* derivation tables */
+details.dd{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+details.dd summary{font-family:var(--sans);font-size:14.5px;font-weight:500;cursor:pointer;color:var(--ink2);min-height:32px;padding-top:4px}
+details.dd summary b{color:var(--ink);font-weight:600}
+.deriv{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px;margin-top:12px}
+.deriv th{text-align:left;font-size:13px;font-weight:500;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:0 12px 8px 0}
+.deriv td{border-bottom:1px solid var(--line2);padding:8px 12px 8px 0;vertical-align:top}
+.deriv td:first-child{color:var(--ink2);width:24px;font-variant-numeric:tabular-nums}
+.deriv .f{color:var(--ink2);font-size:13px}
+.deriv td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.deriv tr.out td{border-top:2px solid var(--ink);border-bottom:none;padding-top:12px}
+.deriv tr.out td:last-child{font-size:21px;color:var(--cl)}
+
+/* KPI tree */
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-family:var(--sans)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:500 14.5px/1.2 var(--sans);min-height:40px;padding:8px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:12px;padding-left:16px;border-left:1.5px solid var(--line)}
+.tree li{margin:0}
+.nd{display:grid;grid-template-columns:24px minmax(132px,1.05fr) minmax(0,1.6fr) auto;gap:4px 16px;align-items:baseline;padding:8px 8px 8px 0;border-bottom:1px solid var(--line2);font-family:var(--sans);font-size:14.5px}
+.nd .tg{border:0;background:none;color:var(--ink2);cursor:pointer;font-size:13px;padding:0;width:24px;min-height:24px;text-align:left}
+.nd .nm{font-weight:500}
+.nd.l0 .nm{font-size:18px;font-weight:600}
+.nd.l1 .nm,.nd.l2 .nm{font-weight:600}
+.nd .kp{font-family:var(--serif);font-size:16px;line-height:1.4}
+.nd .kp i{color:var(--ink2)}
+.nd .tv{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.nd .ps{display:inline-block;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--cl);border:1px solid currentColor;padding:0 4px;margin-left:8px;vertical-align:1px;border-radius:3px}
+.nd .st{font:500 13px/1.2 var(--sans);padding:4px 10px;border-radius:999px;white-space:nowrap;border:1.5px solid currentColor;background:transparent;cursor:default}
+.nd .st.live{color:var(--cl)}
+.nd .st.vague{color:var(--r)}
+.nd .st.none{color:var(--ink2);border-style:dashed}
+.nd button.st{cursor:pointer;min-height:32px}
+.nd.flag{background:var(--r2)}
+.cov{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink2)}
+.cov .bar{display:inline-flex;width:88px;height:8px;background:var(--line2);border:1px solid var(--line)}
+.cov .bar i{display:block;height:100%}
+.cov .bar i.a{background:var(--c)}
+.cov .bar i.b{background:var(--r);opacity:.7}
+.legend{font-family:var(--sans);font-size:13px;color:var(--ink2);margin-top:12px}
+@media (max-width:620px){.nd{grid-template-columns:24px minmax(0,1fr) auto}.nd .kp{grid-column:2/-1;grid-row:2}.tree ul{margin-left:4px;padding-left:12px}.nd .tv{white-space:normal;max-width:8.5em}}
+
+/* business process: redline markup */
+.anat{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px;min-width:780px}
+.anat th{text-align:left;font-size:13px;font-weight:500;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:0 12px 8px 0;white-space:nowrap}
+.anat td{border-bottom:1px solid var(--line2);padding:12px 12px 12px 0;vertical-align:top}
+.anat td.lv{color:var(--ink2);font-variant-numeric:tabular-nums;width:32px}
+.anat td.pr{font-family:var(--serif);font-size:16px}
+.anat tr.l2 td.pr{padding-left:12px}.anat tr.l3 td.pr{padding-left:24px}
+.anat td.ph b{display:inline-grid;place-items:center;width:24px;height:24px;font-size:13px;border:1.5px solid var(--ink);border-radius:50%;font-weight:600}
+.anat td.fte{font-variant-numeric:tabular-nums;text-align:right}
+.anat td:last-child{min-width:220px}
+.rl{position:relative;display:inline-block;color:var(--r);font-weight:600}
+.rl::after{content:"";position:absolute;top:-5px;bottom:-5px;left:-9px;right:-9px;border:1.6px solid var(--r);border-radius:50%;transform:rotate(-2deg);pointer-events:none}
+.anat tr.ghost td{color:var(--ink2);border-bottom:1px dashed var(--line)}
+.anat tr.ghost td.pr{font-style:italic}
+.fd{display:block;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.35;color:var(--r);margin:0 0 4px;padding-left:14px;text-indent:-14px}
+.fd::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--r);margin-right:7px;vertical-align:2px}
+.audit{display:grid;grid-template-columns:minmax(0,8fr) minmax(260px,4fr);gap:24px 32px;align-items:start}
+@media (max-width:980px){.audit{grid-template-columns:minmax(0,1fr)}}
+.bpt{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px;min-width:620px}
+.bpt th{text-align:left;font-size:13px;font-weight:500;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:0 12px 8px 0;white-space:nowrap}
+.bpt td{border-bottom:1px solid var(--line2);padding:10px 12px 10px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bpt td:first-child{white-space:normal;min-width:150px;padding-left:12px}
+.bpt th:first-child{padding-left:12px}
+.bpt tbody tr{cursor:pointer}
+.bpt tbody tr:hover td{background:var(--line2)}
+.bpt tbody tr[aria-selected=true] td{background:var(--line2)}
+.bpt tbody tr[aria-selected=true] td:first-child{box-shadow:inset 4px 0 0 var(--c)}
+.bpt td:nth-child(n+2),.bpt th:nth-child(n+2){text-align:right}
+.bpt tr.moved td:last-child .pill{outline:2px solid var(--r);outline-offset:2px}
+.mbar{display:inline-block;width:44px;height:8px;background:var(--line2);border:1px solid var(--line);vertical-align:middle;margin-right:8px}
+.mbar i{display:block;height:100%;background:var(--c)}
+@media (max-width:760px){.mbar{display:none}.bpt{min-width:520px}}
+.pill{font-size:13px;font-weight:500;padding:3px 10px;border:1.5px solid currentColor;white-space:nowrap;border-radius:999px}
+.pill.Lengkap{color:var(--cl)}.pill.Hampirlengkap{color:var(--ink)}.pill.Sebagian,.pill.Minim,.pill.AwalDraft{color:var(--r)}
+.wts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;font-family:var(--sans);font-size:13px;margin:0 0 24px}
+.wts div{margin:0}
+.wts label{display:block;color:var(--ink2);font-weight:600;margin-bottom:4px}
+@media (max-width:640px){.wts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.subg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;font-family:var(--sans);font-size:13px;border-top:3px solid var(--c);padding-top:12px}
+.subg span{color:var(--ink2)}
+.subg b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.subg .w{color:var(--ink2);text-align:right}
+.subg hr{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+
+/* job description */
+.jd{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);padding:24px 24px 16px;box-shadow:0 24px 48px -32px rgba(20,22,27,.45)}
+.jd h4{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.jd .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:16px 0 8px;font-family:var(--sans);font-size:14.5px}
+@media (max-width:560px){.jd .meta{grid-template-columns:minmax(0,1fr)}}
+.jd .meta div span{display:block;color:var(--ink2);font-size:13px}
+.jd .meta div b{font-weight:600}
+.jd h5{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink2);margin:24px 0 4px}
+.jd ul{list-style:none;margin:0;padding:0}
+.jd li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line2);font-size:16px;line-height:1.45}
+.jd li.gap{color:var(--r);font-style:italic}
+.tag{flex:none;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--cl);text-decoration:none;border:1.5px solid currentColor;padding:2px 8px;border-radius:999px;white-space:nowrap;font-style:normal}
+.tag:hover{background:color-mix(in srgb,var(--cl) 10%,transparent)}
+.tag.w{color:var(--r)}
+.jd .sign{margin-top:16px;font-family:var(--sans);font-size:14.5px;font-weight:500;padding:12px 16px;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--cl)}
+.jd .sign.no{background:var(--r2);color:var(--r)}
+
+/* manpower org chart */
+.org{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+@media (max-width:640px){.org{grid-template-columns:minmax(0,1fr)}}
+.dept h5{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:0 0 8px}
+.dept h5 span{color:var(--ink2);font-weight:500}
+.sshg{position:relative;border:1.5px solid var(--ink);padding:24px 8px 8px;margin:0 0 12px}
+.sshg>em{position:absolute;top:6px;left:8px;font-style:normal;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--ink2)}
+.pods{display:flex;flex-wrap:wrap;gap:8px}
+.pod{border:1.5px solid var(--cl);padding:4px 6px 6px;width:72px;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--cl)}
+.pod.rel{border-style:dashed;color:var(--ink2);border-color:var(--ink2)}
+.dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.dept.pl .dots i{background:var(--yb)}
+.adm{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.adm i{width:12px;height:12px;border:1.5px solid var(--ink2)}
+.orgkey{font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px}
+.orgkey i{display:inline-block;vertical-align:-1px;margin-right:8px}
+
+/* workforce */
+.chartbox{min-width:0}
+.chartbox h4{font-size:14.5px;font-weight:600;margin-bottom:8px}
+.chartbox canvas{width:100%;display:block}
+.lg{font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.lg i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:3px}
+.startv{font-family:var(--sans);font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 24px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.startv span{color:var(--ink2)}
+.startv b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+
+/* incentive */
+.stp{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:32px 0 16px;display:flex;align-items:center;gap:12px}
+.stp:first-of-type{margin-top:8px}
+.stp i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);font-size:13px}
+.wfall{margin-top:24px;border-top:2px solid var(--ink);padding-top:8px;font-family:var(--sans)}
+.wf-r{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) minmax(104px,auto);gap:12px;align-items:center;padding:6px 0;font-size:14.5px}
+.wf-n{color:var(--ink2)}
+.wf-t{position:relative;height:20px;background:var(--line2)}
+.wf-t i{position:absolute;top:0;bottom:0}
+.wf-t i.base{background:var(--c)}
+.wf-t i.cut{background:var(--r)}
+.wf-t i.add{background:var(--y)}
+.wf-t i.tot{background:var(--ink)}
+.wf-r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wf-r.cut b{color:var(--r)}
+.wf-r.zero b{color:var(--ink2);font-weight:500}
+@media (max-width:560px){.wf-r{grid-template-columns:minmax(0,1fr) auto}.wf-t{grid-column:1/-1;grid-row:2}}
+.pool{margin-top:24px;background:var(--c);color:#fff;padding:24px;font-family:var(--sans);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}
+.pool div{line-height:1.3}
+.pool b{display:block;font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--y);letter-spacing:-.01em;margin-bottom:4px}
+.pool span{font-size:13px;color:#e6ebff}
+
+/* averaging trap */
+.trapw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start}
+@media (max-width:900px){.trapw{grid-template-columns:minmax(0,1fr)}}
+.trap{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px}
+.trap th{text-align:left;font-size:13px;font-weight:500;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:0 12px 8px 0}
+.trap td{border-bottom:1px solid var(--line2);padding:8px 12px 8px 0;font-variant-numeric:tabular-nums}
+.trap td:nth-child(n+2),.trap th:nth-child(n+2){text-align:right}
+.trap input{width:80px;text-align:right}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px;font-family:var(--sans)}
+.vs div{margin:0;border-top:2px solid currentColor;padding-top:12px}
+.vs b{display:block;font-size:40px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.vs span{display:block;font-size:13px;color:var(--ink2);margin-top:8px}
+.vs .wrong{color:var(--r)}.vs .right{color:var(--cl)}
+.mk-a{position:relative;height:208px;display:flex;align-items:stretch;gap:3px;border-bottom:2px solid var(--ink)}
+.mk-c{position:relative;background:var(--line2);min-width:4px}
+.mk-c i{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--c) 34%,var(--paper))}
+.mk-l{position:absolute;left:0;right:0;border-top:2.5px solid var(--ink);pointer-events:none;color:var(--ink)}
+.mk-l.avg{border-top:2px dashed var(--r)}
+.mk-l em{position:absolute;right:0;bottom:4px;font:600 13px/1.2 var(--sans);font-style:normal;background:var(--paper);padding:2px 6px}
+.mk-l.avg em{color:var(--r);bottom:auto;top:4px}
+.mk-n{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--ink2);margin:8px 0 0}
+
+@media (max-width:820px){.anat{min-width:0}.anat thead{display:none}.anat tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.anat tr.ghost{border-bottom:1px dashed var(--line)}.anat td{display:block;position:relative;border:0;padding:4px 0 4px 8.5em;min-height:1.6em}.anat td::before{content:attr(data-l);position:absolute;left:0;top:5px;width:8em;color:var(--ink2);font-family:var(--sans);font-size:13px;font-style:normal;font-weight:500;line-height:1.4}.anat td:empty{display:none}.anat tr.l2 td.pr,.anat tr.l3 td.pr{padding-left:8.5em}.anat td.fte{text-align:left}.anat td:last-child{min-width:0}.anat td.pr{font-weight:600}}
+@media (max-width:760px){.bpt th:nth-child(2),.bpt td:nth-child(2){display:none}}
+.pool b small{font-size:15px;font-weight:500;color:#e6ebff;letter-spacing:0}
+@media (max-width:900px){.pool{grid-template-columns:minmax(0,1fr)}.pool b{font-size:28px}}
+/* ---------- how I work ---------- */
+#approach{background:var(--yband);color:var(--yink);margin-top:clamp(64px,8vw,128px);padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
+#approach h2{font-size:clamp(32px,3.7vw,48px);line-height:1.04;letter-spacing:-.028em}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;list-style:none;margin:32px 0 0;padding:0}
+@media (max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules li{font-size:18px;line-height:1.55;border-top:2px solid currentColor;padding-top:16px}
+.rules li b{display:block;font-family:var(--sans);font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+.rules a{color:inherit;font-family:var(--sans);font-weight:600;font-size:14.5px;text-underline-offset:3px}
+
+/* ---------- credentials ---------- */
+#credentials{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
+#credentials h2{font-size:clamp(32px,3.7vw,48px);line-height:1.04;letter-spacing:-.028em}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 64px;margin-top:32px}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cgrid h3{font-size:14.5px;font-weight:600;margin:0 0 4px}
+.ct{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:32px}
+.ct th{text-align:left;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:8px 16px 8px 0}
+.ct td{border-bottom:1px solid var(--line2);padding:10px 16px 10px 0;vertical-align:top;line-height:1.45}
+.ct td:last-child,.ct th:last-child{padding-right:0;text-align:right;white-space:nowrap;font-family:var(--sans);font-size:14.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ct td.who{font-family:var(--sans);font-size:14.5px;color:var(--ink2)}
+.edu{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;border-top:2px solid var(--ink);padding-top:16px;font-size:18px;margin:0}
+.edu b{font-family:var(--sans);font-weight:600}
+
+/* ---------- footer ---------- */
+.foot{position:relative;overflow:hidden;background:var(--c);color:#fff;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
+.foot .topo{opacity:.12}
+.foot>.in{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+.foot h2{font-size:clamp(32px,4.6vw,60px);font-weight:600;line-height:.98;letter-spacing:-.03em}
+.foot p{font-family:var(--sans);font-size:14.5px;margin:16px 0 0;color:#e2e8ff}
+.foot .reach{margin:0;font-size:16px}
+@media (max-width:900px) and (min-width:561px){.split .c1{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="sp" viewBox="0 0 12 22"><path style="fill:var(--hf,var(--hat,currentColor));stroke:var(--s,none);stroke-width:var(--sw,0)" d="M2.6 5.4a3.4 3.4 0 0 1 6.8 0z"/><rect style="fill:var(--hf,var(--hat,currentColor));stroke:var(--s,none);stroke-width:var(--sw,0)" x="1.4" y="4.9" width="9.2" height="1.3" rx=".65"/><circle style="fill:var(--f,currentColor);stroke:var(--s,none);stroke-width:var(--sw,0)" cx="6" cy="8.1" r="2.15"/><path style="fill:var(--f,currentColor);stroke:var(--s,none);stroke-width:var(--sw,0)" d="M2.2 11.6q0-1.4 1.5-1.4h4.6q1.5 0 1.5 1.4l-.2 4.9H8.2l-.15 5.1H6.6l-.3-4.5h-.6l-.3 4.5H3.95L3.8 16.5H2.4z"/></symbol>
+  <symbol id="st" viewBox="0 0 36 20"><path style="fill:var(--f,currentColor);stroke:var(--s,none);stroke-width:var(--sw,0)" d="M1 4.2 26.5 1.6l5 .6-.4 2.6-4.3.2-2.6 6.9H4.4z"/><path style="fill:var(--f,currentColor);stroke:var(--s,none);stroke-width:var(--sw,0)" d="M25.2 5.6h4.4l3.6 3.9v3.5h-8z"/><rect style="fill:var(--f,currentColor);stroke:var(--s,none);stroke-width:var(--sw,0)" x="2.2" y="11.6" width="32.4" height="2.2"/><circle style="fill:var(--tf,#101a4d);stroke:var(--s,none);stroke-width:var(--sw,0)" cx="8.4" cy="15.6" r="3.9"/><circle style="fill:var(--tf,#101a4d);stroke:var(--s,none);stroke-width:var(--sw,0)" cx="28.2" cy="15.6" r="3.9"/></symbol>
+  <symbol id="sc" viewBox="0 0 16 16"><circle style="fill:currentColor" cx="8" cy="8" r="7.4"/><circle cx="8" cy="8" r="4.6" fill="none" stroke="rgba(16,26,77,.35)" stroke-width="1.3"/></symbol>
+  <symbol id="topo" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1901.5 560.0C1899 585 1893 611 1884 636C1875 660 1863 685 1847 708C1831 731 1811 754 1788 775C1764 796 1737 815 1706 832C1675 849 1640 864 1604 875C1568 887 1528 896 1490 904C1453 911 1413 915 1376 920C1340 925 1304 928 1269 932C1234 937 1200 941 1166 947C1131 953 1097 960 1060 966C1023 972 985 979 944 983C904 988 861 991 818 991C776 991 731 988 690 981C649 975 607 964 570 951C534 938 499 921 469 903C439 885 412 864 388 843C364 822 343 800 325 777C307 755 291 731 278 707C265 684 255 659 249 634C243 610 241 585 244 560C247 535 255 510 266 487C278 464 296 441 315 420C334 398 358 379 382 360C405 341 431 323 457 306C483 289 508 272 535 256C562 239 589 223 619 208C648 192 679 177 712 164C746 151 782 140 820 131C858 123 899 118 939 115C979 113 1020 114 1060 117C1100 121 1139 127 1176 134C1214 141 1249 150 1285 158C1321 167 1355 176 1390 184C1425 193 1461 201 1497 211C1533 221 1571 231 1606 243C1642 255 1679 269 1712 285C1744 302 1776 320 1801 341C1827 361 1848 385 1864 408C1880 432 1890 458 1897 483C1903 508 1904 535 1902 560Z"/><path d="M1822.3 560.0C1822 583 1819 606 1812 629C1806 652 1797 675 1783 696C1769 718 1752 739 1731 758C1709 777 1682 795 1653 810C1624 825 1590 837 1557 848C1523 858 1486 866 1452 873C1417 879 1382 884 1349 889C1316 894 1284 898 1252 904C1221 909 1191 916 1158 922C1126 929 1094 937 1059 943C1025 950 988 957 950 961C912 965 871 968 831 967C792 966 750 962 712 955C674 948 636 937 602 925C568 912 536 897 507 880C478 864 451 845 427 826C404 807 382 786 364 765C346 744 331 722 320 699C309 677 301 653 298 630C296 607 298 583 305 560C312 537 325 515 340 494C354 473 374 453 394 435C414 416 437 399 458 382C479 365 501 350 522 334C543 317 564 301 586 285C608 269 630 253 656 237C681 222 708 206 738 194C769 181 802 170 837 161C872 153 910 148 947 145C984 143 1023 144 1061 146C1098 148 1135 153 1171 158C1206 163 1241 170 1276 177C1310 183 1345 190 1379 198C1413 206 1448 214 1482 224C1516 234 1551 244 1583 257C1615 270 1647 285 1673 302C1700 319 1725 338 1744 358C1764 378 1779 400 1791 422C1803 445 1811 468 1816 491C1821 514 1823 537 1822 560Z"/><path d="M1745.2 560.0C1746 581 1746 602 1742 622C1737 643 1731 664 1719 684C1707 703 1692 723 1672 740C1652 757 1627 774 1600 787C1573 801 1542 812 1511 821C1481 831 1448 838 1417 845C1386 852 1356 857 1326 863C1296 869 1268 875 1240 881C1211 888 1183 895 1153 902C1122 909 1092 917 1059 923C1026 929 991 935 955 938C920 940 882 941 846 939C809 937 772 932 737 925C702 917 668 907 637 896C605 884 575 871 547 856C519 841 493 825 470 807C447 790 426 771 409 752C392 732 378 711 369 690C360 669 355 646 356 624C357 603 363 581 373 560C383 539 398 519 414 501C430 482 451 465 469 449C488 433 507 418 525 403C544 387 561 373 578 357C595 342 611 326 630 311C648 295 667 279 689 264C711 249 736 234 763 222C791 210 822 200 854 192C886 184 921 179 956 176C990 173 1026 173 1061 173C1096 174 1131 177 1165 181C1200 184 1233 189 1267 194C1301 199 1334 205 1367 213C1400 220 1434 229 1465 239C1496 249 1527 261 1554 275C1581 289 1606 305 1627 322C1648 339 1666 358 1681 377C1696 397 1707 417 1716 437C1725 457 1731 478 1736 498C1741 519 1744 539 1745 560Z"/><path d="M1672.0 560.0C1674 578 1676 597 1673 616C1670 635 1665 654 1655 671C1645 689 1630 707 1612 722C1594 738 1571 752 1548 765C1524 777 1496 787 1469 797C1443 806 1414 813 1387 821C1360 828 1334 835 1307 842C1281 849 1256 856 1229 863C1202 870 1176 878 1147 885C1119 891 1089 898 1058 902C1027 907 994 911 961 911C929 912 895 911 862 908C829 905 796 899 765 892C733 885 703 876 673 865C644 855 616 843 590 830C564 817 538 803 517 787C495 771 474 754 459 736C444 718 432 698 425 679C419 659 417 638 421 618C424 599 433 578 444 560C455 542 471 524 487 508C502 491 520 477 536 462C552 447 568 434 583 420C598 406 611 392 625 377C639 363 651 348 667 333C683 318 700 303 720 289C740 275 763 262 788 251C813 240 842 230 872 222C901 215 933 210 965 206C996 203 1029 201 1062 201C1095 200 1127 201 1160 203C1193 205 1226 208 1258 213C1290 217 1323 223 1353 230C1384 238 1415 247 1442 258C1469 269 1495 283 1518 297C1540 312 1559 328 1575 345C1591 362 1603 380 1614 397C1625 415 1633 433 1641 451C1648 469 1655 487 1660 505C1665 523 1670 542 1672 560Z"/><path d="M1603.3 560.0C1606 576 1609 593 1607 610C1605 626 1600 643 1591 659C1582 675 1569 691 1553 705C1538 719 1518 732 1497 743C1477 755 1454 765 1431 774C1408 783 1385 791 1361 800C1338 808 1315 816 1292 823C1268 831 1244 839 1219 846C1195 853 1169 860 1142 866C1115 871 1086 876 1057 879C1029 882 998 883 969 882C939 881 909 879 880 874C850 870 822 865 793 858C765 851 738 843 711 834C685 825 658 815 634 804C610 792 586 780 566 766C546 752 528 736 515 719C502 703 492 685 488 667C484 649 485 630 489 612C494 594 504 576 515 560C525 544 540 528 554 514C567 499 582 486 595 473C607 460 619 447 631 434C642 421 652 408 664 394C676 381 687 367 701 353C716 340 731 326 750 313C769 301 790 289 813 279C836 269 862 260 889 253C916 246 945 241 973 237C1002 233 1032 230 1063 228C1093 226 1124 226 1154 227C1185 228 1217 230 1247 234C1277 238 1308 244 1335 252C1363 260 1390 270 1414 282C1437 294 1458 308 1476 322C1493 337 1507 353 1519 369C1531 385 1540 401 1549 417C1557 433 1563 449 1570 465C1577 481 1583 496 1589 512C1594 528 1600 544 1603 560Z"/><path d="M1538.9 560.0C1542 574 1544 589 1542 604C1541 618 1536 633 1529 647C1521 661 1510 675 1496 688C1483 700 1467 712 1450 723C1434 734 1415 744 1396 754C1377 763 1358 772 1338 781C1318 790 1298 798 1276 806C1255 814 1233 822 1209 828C1186 835 1161 841 1135 844C1110 848 1083 851 1057 852C1030 853 1003 852 977 849C950 847 924 844 898 839C873 835 848 829 823 823C798 817 773 810 750 803C726 795 702 786 680 776C658 766 637 755 619 743C602 730 586 716 575 701C564 686 557 670 555 654C552 638 554 621 559 605C563 590 573 574 582 560C591 546 603 532 613 519C623 507 634 495 644 483C653 470 662 459 671 446C681 434 689 422 699 409C710 397 720 384 734 372C747 360 762 348 780 337C797 327 817 317 838 308C859 299 883 291 907 285C931 278 956 272 982 267C1008 263 1036 259 1063 256C1091 254 1120 252 1148 253C1177 253 1206 255 1234 260C1261 264 1289 270 1313 279C1338 287 1361 298 1380 310C1399 322 1416 336 1430 350C1443 364 1454 379 1463 393C1472 408 1479 422 1486 436C1493 450 1499 464 1505 477C1512 491 1519 504 1524 518C1530 532 1536 546 1539 560Z"/><path d="M1478.3 560.0C1481 572 1482 585 1481 598C1479 611 1475 624 1468 636C1462 648 1453 660 1443 671C1432 683 1420 694 1406 704C1393 715 1379 725 1364 734C1349 744 1333 754 1315 763C1298 772 1280 780 1260 788C1241 795 1219 802 1197 808C1175 813 1152 817 1128 819C1105 821 1080 822 1056 821C1032 820 1008 818 985 815C962 812 940 808 917 803C895 799 873 794 852 789C830 783 808 778 788 771C767 764 745 757 726 749C708 740 689 730 674 719C659 708 647 695 638 682C629 669 624 655 623 641C621 627 623 613 626 599C630 586 637 572 643 560C649 548 658 536 665 524C672 513 679 502 686 491C693 480 699 469 707 457C715 446 723 435 733 424C742 413 753 402 766 391C779 381 794 371 810 362C827 353 845 344 864 337C883 329 903 322 924 316C946 309 968 303 991 299C1015 294 1039 289 1064 287C1089 284 1115 282 1141 283C1167 283 1193 285 1218 290C1242 294 1266 301 1287 310C1308 318 1327 329 1343 341C1359 352 1371 365 1382 378C1393 391 1401 404 1409 417C1416 429 1422 442 1429 454C1435 466 1441 477 1447 489C1453 500 1460 512 1465 524C1470 535 1476 548 1478 560Z"/><path d="M1420.8 560.0C1423 571 1423 582 1422 592C1420 603 1416 614 1411 625C1406 635 1399 646 1392 656C1384 666 1375 677 1365 687C1355 696 1344 706 1332 716C1320 725 1307 735 1291 743C1276 752 1260 760 1242 767C1224 773 1204 779 1183 782C1163 786 1141 788 1120 789C1098 790 1076 789 1055 787C1034 785 1014 782 994 779C974 776 955 772 936 768C917 764 899 760 880 755C862 751 843 746 825 740C807 734 789 728 773 721C757 713 742 704 730 695C718 685 708 674 701 663C694 652 691 640 689 628C687 616 688 604 689 593C691 582 695 571 698 560C702 549 706 539 711 529C715 518 719 508 724 498C730 488 735 478 742 468C749 458 757 448 767 438C776 429 787 420 800 411C812 403 827 394 841 387C856 379 872 372 889 366C906 359 924 353 942 347C961 341 980 335 1000 331C1021 326 1043 322 1065 319C1087 317 1110 315 1133 316C1155 317 1178 320 1199 325C1220 329 1240 336 1258 344C1275 352 1290 363 1303 373C1316 383 1326 395 1335 406C1345 417 1351 428 1358 439C1365 449 1371 459 1377 470C1383 480 1389 489 1394 499C1400 509 1406 519 1411 529C1415 539 1419 549 1421 560Z"/><path d="M1365.9 560.0C1367 569 1367 578 1365 587C1364 596 1361 605 1357 614C1354 624 1349 633 1344 642C1338 651 1332 660 1325 669C1318 678 1309 688 1299 697C1289 705 1278 714 1264 722C1251 729 1236 736 1219 741C1203 747 1185 751 1166 753C1148 756 1129 756 1110 756C1091 756 1073 754 1055 752C1037 750 1020 746 1003 743C986 740 970 737 955 733C939 730 923 727 907 723C892 719 876 715 862 710C847 705 832 699 820 693C807 686 795 679 786 671C776 663 768 653 763 644C757 635 753 625 751 616C748 607 748 597 747 588C747 578 748 569 749 560C750 551 751 542 754 533C756 524 758 515 763 506C767 497 772 488 779 479C785 470 793 462 803 454C812 446 823 439 835 432C847 425 860 419 873 412C886 406 900 400 915 395C929 389 944 384 960 378C976 373 992 368 1010 364C1028 360 1046 356 1065 355C1084 353 1104 352 1123 353C1142 355 1162 358 1179 362C1196 367 1213 374 1227 381C1241 388 1253 397 1264 405C1275 414 1283 424 1291 433C1299 441 1305 450 1312 459C1318 467 1324 476 1330 484C1335 492 1341 500 1346 508C1351 517 1356 525 1359 534C1362 542 1365 551 1366 560Z"/><path d="M1313.0 560.0C1313 567 1313 575 1312 582C1310 590 1309 597 1306 605C1304 612 1301 620 1298 628C1294 636 1290 644 1284 652C1279 660 1272 668 1264 676C1255 683 1245 691 1234 697C1222 703 1208 708 1194 712C1180 716 1163 719 1148 720C1132 721 1115 721 1100 721C1084 720 1069 718 1054 716C1039 714 1025 711 1012 708C998 706 985 703 972 700C959 697 946 695 934 691C921 688 909 684 897 680C886 676 875 671 865 666C855 660 846 654 839 648C831 641 825 634 820 627C815 620 811 612 808 605C805 598 803 590 801 583C799 575 797 568 796 560C796 552 795 545 797 537C798 529 800 521 803 513C807 506 812 498 819 491C825 484 833 477 842 471C851 465 861 459 872 453C882 448 894 443 905 438C916 433 928 429 940 424C952 419 965 415 978 410C991 406 1005 402 1020 399C1035 396 1050 393 1066 392C1082 391 1098 391 1113 393C1129 394 1144 397 1158 401C1172 405 1185 411 1196 417C1208 423 1218 430 1227 437C1235 443 1243 450 1250 457C1257 464 1263 471 1269 477C1275 484 1281 491 1286 497C1291 504 1296 511 1300 517C1303 524 1307 531 1309 538C1311 545 1313 553 1313 560Z"/><path d="M1261.6 560.0C1262 566 1261 571 1260 577C1259 583 1258 589 1257 595C1255 601 1254 607 1251 614C1249 620 1246 627 1242 634C1237 640 1232 647 1225 653C1218 659 1209 664 1199 669C1189 673 1177 677 1166 680C1154 683 1140 684 1128 685C1115 685 1102 685 1090 684C1077 683 1065 682 1053 680C1042 678 1031 676 1020 675C1009 673 999 671 989 668C979 666 969 664 959 661C950 658 940 655 932 652C923 648 915 644 908 640C901 636 894 631 889 626C883 621 878 616 873 611C869 606 865 600 861 595C857 589 854 584 851 578C848 572 846 566 844 560C843 554 842 547 843 541C843 535 845 528 849 522C852 516 857 510 863 504C869 499 877 494 885 489C892 484 901 480 910 476C919 472 928 468 938 464C947 461 956 457 966 453C976 450 986 446 997 443C1007 440 1019 437 1030 435C1042 433 1054 431 1067 431C1079 431 1092 431 1103 433C1115 434 1127 437 1138 440C1148 443 1158 448 1167 452C1176 456 1184 461 1191 466C1199 471 1205 476 1211 480C1218 485 1223 490 1229 495C1234 500 1239 505 1243 510C1247 515 1251 521 1254 526C1257 532 1259 537 1260 543C1261 549 1262 554 1262 560Z"/><path d="M1211.1 560.0C1211 564 1210 568 1210 573C1209 577 1209 581 1208 586C1207 590 1206 595 1204 600C1202 604 1200 609 1196 614C1192 619 1188 624 1182 628C1176 632 1169 636 1162 639C1154 642 1145 644 1136 646C1127 647 1117 648 1107 649C1098 649 1088 649 1079 648C1070 647 1061 646 1053 645C1044 644 1036 643 1028 642C1020 640 1013 639 1005 637C998 636 991 634 984 632C977 629 971 627 965 624C959 622 953 619 948 616C943 613 939 609 934 606C930 603 926 599 922 596C918 592 915 589 911 585C908 581 904 577 901 573C898 569 896 565 894 560C893 555 892 551 893 546C894 541 896 536 899 532C902 527 907 523 912 519C917 515 923 512 929 508C936 505 943 502 949 499C956 496 963 493 970 491C977 488 985 485 992 483C1000 481 1007 478 1015 476C1023 474 1032 472 1041 471C1049 470 1058 470 1067 470C1076 470 1085 470 1094 472C1102 473 1110 475 1118 477C1126 479 1133 482 1139 485C1146 487 1152 490 1158 493C1164 496 1170 499 1175 503C1180 506 1185 509 1189 513C1193 516 1197 520 1200 523C1203 527 1206 531 1207 535C1209 539 1210 543 1211 548C1211 552 1211 556 1211 560Z"/><path d="M1160.5 560.0C1160 563 1160 565 1159 568C1159 570 1158 573 1157 576C1157 579 1156 582 1154 585C1153 588 1151 591 1148 593C1145 596 1141 599 1137 601C1133 604 1128 606 1123 608C1117 609 1111 611 1106 611C1100 612 1093 613 1087 613C1081 613 1075 613 1069 613C1063 613 1058 612 1052 612C1047 611 1041 610 1036 610C1031 609 1026 608 1021 607C1016 606 1012 605 1008 603C1004 602 1000 600 996 598C992 597 989 595 986 593C983 591 980 589 977 588C974 586 971 584 968 582C966 580 963 578 960 575C958 573 955 571 953 568C951 566 949 563 949 560C948 557 948 554 949 551C950 548 951 545 954 542C956 540 960 537 963 535C967 532 971 530 976 528C980 526 985 524 989 522C994 521 999 519 1004 517C1008 516 1013 514 1018 513C1024 512 1029 510 1034 509C1040 508 1045 508 1051 507C1056 507 1062 507 1068 507C1074 507 1079 508 1084 508C1090 509 1095 510 1100 511C1105 513 1109 514 1114 515C1118 517 1123 518 1127 519C1131 521 1135 523 1138 524C1142 526 1145 528 1148 530C1151 532 1153 535 1155 537C1157 540 1159 542 1159 545C1160 547 1161 550 1161 552C1161 555 1161 557 1160 560Z"/></g></symbol>
+ </defs>
+</svg>
+
+<header class="hero band" id="top">
+ <svg class="topo" aria-hidden="true" focusable="false"><use href="#topo"/></svg>
+ <div class="in">
+  <h1>Ardhiatma Aziz Nugraha</h1>
+  <div class="mast2">
+   <div>
+    <p class="role">Organization development and strategic management office, Jakarta</p>
+    <p class="reach"><a href="mailto:ardhiatmaazizn2@gmail.com">ardhiatmaazizn2@gmail.com</a><a href="https://linkedin.com/in/ardhiatmaaziz">linkedin.com/in/ardhiatmaaziz</a></p>
+   </div>
+   <p class="claim">I build the management system a group runs on, then I build the instrument that checks whether it is being followed.</p>
+  </div>
+  <div class="inst">
+   <div class="lbox">
+    <p class="kick">Site Alfa, an invented mine, run through every model on this page</p>
+    <p class="live" id="live">A site running <span class="h" data-h="units"></span> units on a <span class="h tog" data-h="roster"></span> roster at <span class="h" data-h="pa"></span> physical availability needs <a class="o" href="#manpower" data-o="op"></a> operators and <a class="o" href="#manpower" data-o="me"></a> mechanics, led by <a class="o" href="#manpower" data-o="gl"></a> group leaders and <a class="o" href="#manpower" data-o="ssh"></a> sub-section heads.
+     If overburden lands at <span class="h" data-h="ob"></span> of plan, the monthly incentive pool is <a class="o" href="#incentive" data-o="pool"></a><span id="cl"></span>.
+     At <span class="h" data-h="exit"></span> annual exits and no hiring, the site is <a class="o" href="#workforce" data-o="short"></a> short within <span class="h" data-h="years"></span>.</p>
+    <p class="hint">Drag a yellow number sideways, or tab to it and press <kbd>&larr;</kbd> <kbd>&rarr;</kbd>. The roster switches on click. Each underlined number links to the model that produced it. Try overburden at 90% and then 89%.</p>
+   </div>
+   <figure class="site">
+    <div class="picto anim" id="picto" aria-hidden="true"></div>
+    <figcaption class="leg" id="picto-n"></figcaption>
+   </figure>
+  </div>
+ </div>
+</header>
+
+<section class="keys band" aria-label="Scope of the real work"><div class="in">
+ <dl class="scope">
+  <div><dt>7</dt><dd>entities</dd></div>
+  <div><dt>1,253</dt><dd>employees</dd></div>
+  <div><dt>606</dt><dd>positions mapped</dd></div>
+  <div><dt>50</dt><dd>process documents</dd></div>
+  <div><dt>84</dt><dd>jobs graded</dd></div>
+ </dl>
+ <p class="scope-n">Actual scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP), counted from the company workbooks: the employee list of 31 August 2026, the position list, the business process monitor and the Mercer IPE upload.</p>
+</div></section>
+
+<nav class="chain band" id="chain" aria-label="The chain of models">
+ <div class="in">
+  <ol>
+   <li><a href="#kpi-tree"><span class="cname"><span class="cnum">1</span>KPI tree</span><small>sets the targets</small></a></li>
+   <li><a href="#business-process"><span class="cname"><span class="cnum">2</span><span class="lnm">Business process</span><span class="snm">Process</span></span><small>defines the work</small></a></li>
+   <li><a href="#roles"><span class="cname"><span class="cnum">3</span>Roles</span><small>assigns it to positions</small></a></li>
+   <li><a href="#manpower"><span class="cname"><span class="cnum">4</span>Manpower</span><small id="rail-mp"></small></a></li>
+   <li><a href="#workforce"><span class="cname"><span class="cnum">5</span><span class="lnm">Workforce supply</span><span class="snm">Supply</span></span><small id="rail-wf"></small></a></li>
+   <li><a href="#incentive"><span class="cname"><span class="cnum">6</span>Incentive</span><small id="rail-in"></small></a></li>
+   <li><a href="#engagement"><span class="cname"><span class="cnum">7</span>Engagement</span><small>listens back</small></a></li>
+  </ol>
+  <p class="more"><a href="#approach">How I work</a><a href="#credentials">Credentials</a></p>
+ </div>
+</nav>
+
+<main>
+<article class="entry band" id="kpi-tree"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>1</b>sets the targets</p>
+   <h2>One KPI tree for six companies, and the workbook that checks it</h2>
+   <p class="when">Strategic Management Office Specialist, Sep 2026 to now</p>
+   <div class="txt">
+    <p>Six companies in the group wrote KPIs in six shapes. Nothing linked a corporate objective to the target a section carried, and nobody could say how much of the group was covered.</p>
+    <p>I set one KPI tree standard on Balanced Scorecard logic, cascaded from corporate to section, and built the workbook that audits it. The tree below is invented. The two views are the ones I work in: cascade view reads top-down for alignment, monitor view reads bottom-up for coverage.</p>
+   </div>
+  </div>
+  <figure class="ofig fc">
+   <p class="big">52<small>of 84</small></p>
+   <p class="cap">sections in the group carry a KPI tree, 61.9%</p>
+   <div class="cv"><canvas id="k-real" class="dotf" role="img" aria-label="84 squares, one for each section, 52 of them filled"></canvas></div>
+   <dl class="facts"><div><dt>6</dt><dd>companies</dd></div><div><dt>30</dt><dd>divisions</dd></div></dl>
+   <figcaption class="src">Real coverage at work, counted from Monitoring Progress KPI Tree.xlsx, sheet Dashboard, rows 18 to 24.</figcaption>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh1">
+  <header class="sh"><h3 id="sh1">KPI tree, Site Alfa</h3><dl class="tb"><div class="iv"><dt>Site</dt><dd>invented</dd></div><div><dt>Monitoring logic</dt><dd>real</dd></div></dl></header>
+  <div class="sb">
+   <div class="tbar">
+    <div class="seg" role="group" aria-label="View"><button type="button" id="kv-c" aria-pressed="true">Cascade view</button><button type="button" id="kv-m" aria-pressed="false">Monitor view</button></div>
+    <button type="button" class="chip" id="k-miss">Show what manual review misses</button>
+    <button type="button" class="chip rs" id="k-reset">Reset</button>
+   </div>
+   <p class="insight" id="k-ins" aria-live="polite"></p>
+   <div class="scroll"><ul class="tree" id="ktree"></ul></div>
+   <div class="legend" id="k-leg"></div>
+  </div>
+ </section>
+</div></article>
+
+<article class="entry flip band" id="business-process"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>2</b>defines the work</p>
+   <h2>Fifty business process documents, and an audit that reads all of them</h2>
+   <p class="when">Organization Development Specialist, Mar 2024 to Aug 2026</p>
+   <div class="txt">
+    <p>Process documents existed across the SBUs in different shapes. Nobody could say which ones were complete, which sections had no process at all, or which processes had no SOP standing behind them.</p>
+    <p>I wrote 50 documents with the process owners across six SBUs, then built a workbook that scores every one of them against a published rule set: nine subcriteria, three aspects, six status bands. Because the rules were published before anything was scored, an owner who disagreed with a finding argued with a rule instead of with me.</p>
+   </div>
+  </div>
+  <figure class="ofig fw">
+   <p class="big">1,847</p>
+   <p class="cap">process rows cycle-checked for plan, do and evaluate</p>
+   <div class="cv"><canvas id="bp-real" class="dotf" role="img" aria-label="1,847 small squares, one for each process row checked"></canvas></div>
+   <dl class="facts"><div><dt class="red">24,900</dt><dd>findings logged</dd></div><div><dt>78</dt><dd>sections</dd></div></dl>
+   <figcaption class="src">Real figures counted from Monitoring Progress Bispro.xlsx, sheets Data, Rincian Siklus P-D-E and Daftar Temuan. Rule set from its sheet Parameter &amp; Aturan.</figcaption>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh2a">
+  <header class="sh"><h3 id="sh2a">Anatomy of a finding</h3><dl class="tb"><div class="iv"><dt>Process excerpt</dt><dd>invented</dd></div><div><dt>Rule codes</dt><dd>real</dd></div></dl></header>
+  <div class="sb">
+   <p class="insight">Eight rows of a hauling process as the audit sees them. Six of the nine rules fire. Each one is a reason the job descriptions in step 3 cannot be signed yet.</p>
+   <div class="scroll"><table class="anat">
+    <thead><tr><th>Level</th><th>Process</th><th>Phase</th><th>Output</th><th>Responsible</th><th>Accountable</th><th>FTE</th><th>Audit markup</th></tr></thead>
+    <tbody>
+     <tr class="l1"><td class="lv">L1</td><td class="pr">Hauling management</td><td class="ph"></td><td></td><td></td><td>Section Head</td><td class="fte"></td><td></td></tr>
+     <tr class="l2"><td class="lv">L2</td><td class="pr">Plan hauling</td><td class="ph"><b>P</b></td><td>Monthly hauling plan</td><td>Planner</td><td>Section Head</td><td class="fte">0.3</td><td></td></tr>
+     <tr class="l3"><td class="lv">L3</td><td class="pr">Set daily haul target</td><td class="ph"><b>P</b></td><td>Daily target sheet</td><td>Planner</td><td>Sub-section Head</td><td class="fte">0.3</td><td></td></tr>
+     <tr class="l2"><td class="lv">L2</td><td class="pr">Execute hauling</td><td class="ph"><b>D</b></td><td><span class="rl">Haul coal</span></td><td>Group Leader</td><td>Sub-section Head</td><td class="fte"><span class="rl">1.0</span></td><td><span class="fd">1a output is a verb</span><span class="fd">3b 1.0 &ne; 0.5 + 0 + 0.1</span></td></tr>
+     <tr class="l3"><td class="lv">L3</td><td class="pr">Dispatch trucks</td><td class="ph"><b>D</b></td><td>Dispatch log</td><td>Group Leader</td><td><span class="rl">Group Leader, Sub-section Head</span></td><td class="fte">0.5</td><td><span class="fd">2a two Accountables</span></td></tr>
+     <tr class="l3"><td class="lv">L3</td><td class="pr">Haul coal to stockpile</td><td class="ph"><b>D</b></td><td>Tonnage ticket</td><td>Operator</td><td>Group Leader</td><td class="fte"><span class="rl">&mdash;</span></td><td><span class="fd">3a FTE empty at deepest row</span></td></tr>
+     <tr class="l3"><td class="lv">L3</td><td class="pr">Record cycle time</td><td class="ph"><b>D</b></td><td><span class="rl">Tonnage ticket</span></td><td>Group Leader</td><td>Group Leader</td><td class="fte">0.1</td><td><span class="fd">1b output repeats the row above</span></td></tr>
+     <tr class="ghost"><td class="lv">L2</td><td class="pr">no evaluate step</td><td class="ph"><b>E</b></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class="fte"></td><td><span class="fd">1c plan and do exist, evaluate does not</span></td></tr>
+    </tbody>
+   </table></div>
+   <p class="note">Rule 1d, SOP mapping, needs the section's SOP register and is checked across files, not inside one. Rule 2c checks that every position in the section has its own RACI column.</p>
+  </div>
+ </section>
+ <section class="sheet" aria-labelledby="sh2b">
+  <header class="sh"><h3 id="sh2b">Conformance audit across eight sections</h3><dl class="tb"><div class="iv"><dt>Entities</dt><dd>invented</dd></div><div><dt>Rule set and bands</dt><dd>real</dd></div></dl></header>
+  <div class="sb">
+   <div class="chips"><b>Try</b>
+    <button type="button" class="chip" data-bp="raci">Judge RACI only</button>
+    <button type="button" class="chip" data-bp="nofte">Switch off the FTE checks</button>
+    <button type="button" class="chip" data-bp="sop2">Weight SOP mapping double</button>
+    <button type="button" class="chip rs" data-bp="reset">Reset weights</button>
+   </div>
+   <p class="insight" id="bp-ins" aria-live="polite"></p>
+   <div class="wts" id="bp-w"></div>
+   <div class="audit">
+    <div class="scroll"><table class="bpt" id="bp-t">
+     <thead><tr><th>Entity, section</th><th>Processes</th><th>Mapping</th><th>RACI</th><th>FTE</th><th>Conformance</th><th>Status</th></tr></thead>
+     <tbody></tbody>
+    </table></div>
+    <div id="bp-d"></div>
+   </div>
+   <p class="note">Bands from the workbook's Parameter sheet: Lengkap from 0.90, Hampir lengkap from 0.75, Sebagian from 0.50, Minim from 0.25, Awal/Draft from 0.01. Conformance is the plain mean of the three aspects. A weight of zero switches a subcriterion off, as the live workbook allows. Click a row for its nine subcriteria.</p>
+  </div>
+ </section>
+</div></article>
+
+<article class="entry band" id="roles"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>3</b>assigns it to positions</p>
+   <h2>Job descriptions assembled from the system, not written from scratch</h2>
+   <p class="when">Organization Development Specialist</p>
+   <div class="txt">
+    <p>Every job description, competency model and SOP used to start from a blank page, so the same position in two companies could end up with two different documents.</p>
+    <p>I built a production line instead of a prompt. A fixed input schema carries the approved structure, the position list, the level ladder and the process map. One template governs each output, and a human review gate sits before release. What matters is provenance: every line of a job description says which part of the system it came from, so when a KPI or a RACI assignment changes upstream, the reviewer knows which documents it touches.</p>
+   </div>
+  </div>
+  <figure class="ofig fy" aria-label="The production line for job descriptions">
+   <ol class="pline">
+    <li><b>Fixed input schema</b><span class="ins"><i>approved structure</i><i>position list</i><i>level ladder</i><i>process map</i></span></li>
+    <li><b>One template per output</b><span>job description, competency model, SOP</span></li>
+    <li><b>Human review gate</b><span>before anything is released</span></li>
+    <li><b>Released with provenance</b><span>every line names the part of the system it came from</span></li>
+   </ol>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh3">
+  <header class="sh"><h3 id="sh3">Job description assembler</h3><dl class="tb"><div class="iv"><dt>Positions</dt><dd>invented</dd></div><div><dt>Linked to</dt><dd>steps 1, 2, 4 and 6</dd></div></dl></header>
+  <div class="sb">
+   <div class="chips"><b>Try</b>
+    <button type="button" class="chip" data-jd="gl">A job description that cannot be signed</button>
+    <button type="button" class="chip" data-jd="pl">A gap the system catches</button>
+    <button type="button" class="chip" data-jd="op">An operator, sized by model 1</button>
+   </div>
+   <div class="split">
+    <div>
+     <div class="ctl jdpick" style="margin-bottom:16px"><div><label for="jd-pos">Position</label><select id="jd-pos"></select></div></div>
+     <p class="insight" id="jd-ins" aria-live="polite"></p>
+     <p class="note">Each tag links to the step that supplied the line. Change a span in step 4 and the leadership lines here change with it.</p>
+    </div>
+    <div class="jd" id="jd-card"></div>
+   </div>
+  </div>
+ </section>
+</div></article>
+
+<article class="entry flip band" id="manpower"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>4</b>sizes each position</p>
+   <h2>Sizing direct labor from the fleet, not from last year</h2>
+   <p class="when">Organization Development Specialist</p>
+   <div class="txt">
+    <p>Operator and mechanic headcount used to be argued from the previous year's number. I wrote three models that replaced the argument: operators from fleet and roster, mechanics from the downtime the fleet generates, and supervisors from span of control. They run below on Site Alfa, linked, with the formulas and coefficients from the workbook.</p>
+    <p>The models pull against each other, which is why they belong together. Lower availability means fewer machines to crew and more machines to fix.</p>
+   </div>
+  </div>
+  <figure class="ofig fc">
+   <p class="big" id="mp-big"></p>
+   <p class="cap">on Site Alfa, each layer computed from the one before it</p>
+   <div class="fx" id="mp-fig"></div>
+   <figcaption class="src">Formulas read from MPP DIRECT LABOR MA.xlsx, sheets Ratio Operator, Formula MPP Mech needs 2026, Populasi Unit 2026 and REF.</figcaption>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh4">
+  <header class="sh"><h3 id="sh4">Site Alfa manpower</h3><dl class="tb"><div class="iv"><dt>Fleet</dt><dd>invented</dd></div><div><dt>Formula chain</dt><dd>real</dd></div></dl></header>
+  <div class="sb">
+   <div class="chips"><b>Try</b>
+    <button type="button" class="chip" data-mp="pa75">Availability 85% to 75%</button>
+    <button type="button" class="chip" data-mp="r12">Roster 16:2 to 12:2</button>
+    <button type="button" class="chip" data-mp="sp6">Span 10 to 6 per leader</button>
+    <button type="button" class="chip" data-mp="x2">Double the fleet</button>
+    <button type="button" class="chip rs" data-mp="reset">Reset</button>
+   </div>
+   <p class="insight" id="mp-ins" aria-live="polite"></p>
+   <div class="ctlrow">
+    <div>
+     <p class="grp">Fleet and roster</p>
+     <div class="ctl c3">
+      <div><label for="c-small">Units 0&ndash;300 HP</label><input type="number" id="c-small" data-bind="small" min="0" max="300"></div>
+      <div><label for="c-med">Units 300&ndash;600 HP</label><input type="number" id="c-med" data-bind="med" min="0" max="200"></div>
+      <div><label for="c-big">Units 600 HP up</label><input type="number" id="c-big" data-bind="big" min="0" max="100"></div>
+      <div><label for="c-roster">Roster</label><select id="c-roster" data-bind="roster"><option value="84">12:2 (84 days)</option><option value="112">16:2 (112 days)</option></select></div>
+      <div><label for="c-shift">Shifts per day</label><input type="number" id="c-shift" data-bind="shift" min="1" max="3"></div>
+      <div><label for="c-pa">Physical availability <output data-show="pa" data-fmt="pct0"></output></label><input type="range" id="c-pa" data-bind="pa" data-scale="100" min="60" max="98"></div>
+     </div>
+    </div>
+    <div>
+     <p class="grp">Span of control</p>
+     <div class="ctl c2">
+      <div><label for="c-sf">Operators per group leader <output data-show="spanFore"></output></label><input type="range" id="c-sf" data-bind="spanFore" min="6" max="12"></div>
+      <div><label for="c-rel">Relief <output data-show="relief" data-fmt="pct0"></output></label><input type="range" id="c-rel" data-bind="relief" data-scale="100" min="15" max="25"></div>
+      <div><label for="c-ss">Group leaders per sub-section head <output data-show="spanSup"></output></label><input type="range" id="c-ss" data-bind="spanSup" min="4" max="8"></div>
+      <div><label for="c-adm">Admin ratio 1 : <output data-show="adminRatio"></output></label><input type="range" id="c-adm" data-bind="adminRatio" min="35" max="60"></div>
+     </div>
+    </div>
+   </div>
+   <div>
+     <div class="org" id="org" aria-label="Organization chart drawn from the span model"></div>
+     <div class="orgkey"><span><i style="width:8px;height:8px;border-radius:50%;background:var(--ink)"></i>operator</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--yb)"></i>mechanic</span><span><i style="width:15px;height:10px;border:1.5px solid var(--cl)"></i>group leader</span><span><i style="width:15px;height:10px;border:1.5px dashed var(--ink2)"></i>relief group leader, no fixed crew</span><span><i style="width:15px;height:10px;border:1.5px solid var(--ink)"></i>sub-section head</span></div>
+   </div>
+   <details class="dd"><summary>Model 1, operators: <b id="d1-s"></b>, all 17 steps</summary>
+    <div class="scroll"><table class="deriv" id="d1"><thead><tr><th></th><th>Step</th><th>Formula</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">National holidays fixed at 5 days and allowance at 2% of active days, as in the source sheet. Off days follow a 13:1 pattern. The result rounds up because half an operator cannot hold a shift.</p>
+   </details>
+   <details class="dd"><summary>Model 2, mechanics: <b id="d2-s"></b>, fleet and man-hour chains</summary>
+    <div class="twin">
+     <div class="scroll"><table class="deriv" id="d2a"><thead><tr><th></th><th>Fleet and availability</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+     <div class="scroll"><table class="deriv" id="d2b"><thead><tr><th></th><th>Mechanic man-hours</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="scroll"><table class="deriv" id="d2o"><tbody></tbody></table></div>
+    <p class="note">Mechanics required equals the downtime hours the fleet generates in a year divided by the effective hours one mechanic supplies. Non-productive time per day is fixed at 174 minutes: rest 60, waiting for parts, tools, facility and transport 13.5 each, instruction 30, reporting 30.</p>
+   </details>
+   <details class="dd"><summary>Model 3, supervision: <b id="d3-s"></b>, span formulas per section</summary>
+    <div class="scroll"><table class="deriv" id="d3"><thead><tr><th></th><th>Layer</th><th>Formula</th><th>Heads</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Spans sit at the midpoint of each published range: 6 to 12 operators per group leader, 4 to 8 group leaders per sub-section head, relief 15% to 25% for leave, absence and training. The admin ratio follows APQC's 2023 HR benchmarking, roughly one administrator per 35 to 50 employees in energy and natural resources.</p>
+   </details>
+  </div>
+ </section>
+</div></article>
+
+<article class="entry band" id="workforce"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>5</b>projects who is left</p>
+   <h2>Workforce planning that reports a range, not a number</h2>
+   <p class="when">Designed and prototyped</p>
+   <div class="txt">
+    <p>A consolidated manpower plan could not be traced back to the position it came from, and it assumed that whoever is here now will still be here in three years.</p>
+    <p>My system forecasts internal supply with a Markov chain, tests a proposed structure with HR ratio analysis and projects headcount with Monte Carlo, so the plan carries its own uncertainty and drills from the group view down to a single position. The full version runs as its own dashboard on placeholder entities: <a href="https://claude.ai/artifact/PWTPxE6zDbeHrFVpNjvNc7">WorkForce Planning System</a>. The reduced version below starts from the Site Alfa structure that step 4 just computed.</p>
+   </div>
+  </div>
+  <figure class="ofig fw">
+   <p class="big" id="wf-big"></p>
+   <p class="cap" id="wf-cap"></p>
+   <div id="wf-range"></div>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh5">
+  <header class="sh"><h3 id="sh5">Site Alfa supply, Markov then Monte Carlo</h3><dl class="tb"><div><dt>Starting headcount</dt><dd>from step 4</dd></div><div><dt>External hiring</dt><dd>none</dd></div></dl></header>
+  <div class="sb">
+   <div class="chips"><b>Try</b>
+    <button type="button" class="chip" data-wf="ex15">Exits 9% to 15%</button>
+    <button type="button" class="chip" data-wf="noprom">Freeze promotions</button>
+    <button type="button" class="chip" data-wf="y8">Look eight years out</button>
+    <button type="button" class="chip rs" data-wf="reset">Reset</button>
+   </div>
+   <p class="insight" id="wf-ins" aria-live="polite"></p>
+   <div class="startv" id="wf-start"></div>
+   <div class="split">
+    <div class="ctl c1">
+     <div><label for="c-exit">Annual exit rate <output data-show="exit" data-fmt="pct0"></output></label><input type="range" id="c-exit" data-bind="exit" data-scale="100" min="0" max="30"></div>
+     <div><label for="c-prom">Annual promotion rate <output data-show="prom" data-fmt="pct0"></output></label><input type="range" id="c-prom" data-bind="prom" data-scale="100" min="0" max="20"></div>
+     <div><label for="c-vol">Exit-rate volatility <output data-show="vol" data-fmt="pp"></output></label><input type="range" id="c-vol" data-bind="vol" data-scale="100" min="0" max="10"></div>
+     <div><label for="c-yrs">Horizon <output data-show="years" data-fmt="yr"></output></label><input type="range" id="c-yrs" data-bind="years" min="1" max="8"></div>
+    </div>
+    <div class="twin">
+     <div class="chartbox"><h4>Internal supply by level</h4><canvas id="wf-c1" role="img" aria-label="Projected internal supply by level"></canvas><div class="lg" id="wf-l1"></div></div>
+     <div class="chartbox"><h4>Monte Carlo, total at horizon</h4><canvas id="wf-c2" role="img" aria-label="Distribution of total supply at horizon across 2,000 runs"></canvas><div class="lg" id="wf-l2"></div></div>
+    </div>
+   </div>
+   <div class="scroll"><table class="deriv" id="wf-t" style="margin-top:20px"><thead><tr><th></th><th>Level</th><th>Now</th><th>At horizon</th><th>To hold flat</th></tr></thead><tbody></tbody></table></div>
+   <p class="note">Each year a level keeps its stayers, loses its leavers and its promotions, and gains promotions from the level below. Monte Carlo draws the exit rate from a normal distribution around the set rate, 2,000 runs.</p>
+  </div>
+ </section>
+</div></article>
+
+<article class="entry flip band" id="incentive"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>6</b>pays on the targets</p>
+   <h2>An incentive that pays for output, not attendance</h2>
+   <p class="when">Designed and simulated</p>
+   <div class="txt">
+    <p>The old scheme rewarded showing up and said nothing about how much a crew moved, how safely, or at what fuel cost. I built a scheme that scores the project, then the person, then applies a killing-point matrix. It ships with a dummy dataset and a recorded walkthrough so an operator can recompute his own number, because a bonus nobody can recompute is read as a favour.</p>
+    <p>Below is the scheme's real arithmetic: project weights, weights for five functions, a 90% gate per KPI, the day-without-accident ladder and the penalty matrix, applied to Site Alfa's headcount.</p>
+   </div>
+  </div>
+  <figure class="ofig fy">
+   <p class="big money" id="in-big"></p>
+   <p class="cap" id="in-cap"></p>
+   <div class="cv"><canvas id="in-cliff" role="img" aria-label="Monthly incentive pool on Site Alfa against overburden achievement, other KPIs held"></canvas></div>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh6">
+  <header class="sh"><h3 id="sh6">Mining incentive, Site Alfa</h3><dl class="tb"><div class="iv"><dt>Month</dt><dd>invented</dd></div><div><dt>Weights, gates, penalties</dt><dd>real</dd></div></dl></header>
+  <div class="sb">
+   <div class="chips"><b>Try</b>
+    <button type="button" class="chip" data-in="cliff">Overburden 90% to 89%</button>
+    <button type="button" class="chip" data-in="sp1">One SP1 warning letter</button>
+    <button type="button" class="chip" data-in="tyre">Tyre failure elsewhere on site</button>
+    <button type="button" class="chip" data-in="hz">No hazard report this month</button>
+    <button type="button" class="chip rs" data-in="reset">Reset</button>
+   </div>
+   <p class="insight" id="in-ins" aria-live="polite"></p>
+   <p class="stp"><i>1</i>Project performance sets the basic rate</p>
+   <div class="ctl c5" id="in-proj"></div>
+   <div class="scroll"><table class="deriv" id="in-t1"><thead><tr><th></th><th>Project KPI</th><th>Portion</th><th>Achievement</th><th>Performance</th></tr></thead><tbody></tbody></table></div>
+   <p class="stp"><i>2</i>Each function weights the KPIs differently</p>
+   <div class="ctl c4">
+    <div><label for="c-fn">Function</label><select id="c-fn" data-bind="fn"></select></div>
+    <div><label for="c-ip">Individual performance score <output data-show="ip" data-fmt="pct0"></output></label><input type="range" id="c-ip" data-bind="ip" data-scale="100" min="60" max="120"></div>
+    <div><label for="c-lti">Zero LTI and fatality</label><select id="c-lti" data-bind="lti"><option value="1">Achieved</option><option value="0">Incident</option></select></div>
+    <div><label for="c-dwa">Days without accident</label><input type="number" id="c-dwa" data-bind="dwa" min="0" max="900"></div>
+   </div>
+   <div class="scroll"><table class="deriv" id="in-t2"><thead><tr><th></th><th>KPI for this function</th><th>Weight</th><th>Achievement</th><th>Payout</th></tr></thead><tbody></tbody></table></div>
+   <p class="stp"><i>3</i>Three penalty groups, applied in turn</p>
+   <div class="ctl c9">
+    <div><label for="c-pa1">Absence</label><input type="number" id="c-pa1" data-bind="pen.a" min="0" max="10"></div>
+    <div><label for="c-plw">Leave without pay</label><input type="number" id="c-plw" data-bind="pen.lw" min="0" max="10"></div>
+    <div><label for="c-pp1">Late, no permission</label><input type="number" id="c-pp1" data-bind="pen.p1" min="0" max="10"></div>
+    <div><label for="c-pp2">Late, with permission</label><input type="number" id="c-pp2" data-bind="pen.p2" min="0" max="10"></div>
+    <div><label for="c-plo">Late back from off</label><input type="number" id="c-plo" data-bind="pen.lo" min="0" max="10"></div>
+    <div><label for="c-psp">Warning letter</label><select id="c-psp" data-bind="pen.sp"><option value="0">none</option><option value="0.5">SP1</option><option value="0.75">SP2</option><option value="1">SP3</option></select></div>
+    <div><label for="c-phz">Hazard reports</label><input type="number" id="c-phz" data-bind="pen.hz" min="0" max="10"></div>
+    <div><label for="c-pbb">BBS observations</label><input type="number" id="c-pbb" data-bind="pen.bbs" min="0" max="10"></div>
+    <div><label for="c-pty">Tyre failure under 3,000 h</label><select id="c-pty" data-bind="pen.ty"><option value="0">none</option><option value="0.1">another unit</option><option value="1">this operator's unit</option></select></div>
+   </div>
+   <div class="scroll"><table class="deriv" id="in-t3"><tbody></tbody></table></div>
+   <div class="wfall" id="in-wf" aria-label="From MIS before penalties to take-home pay"></div>
+   <div class="pool" id="in-pool"></div>
+   <p class="note">Within the discipline group only the highest killing point counts. Hazard and BBS observations, then tyre failure, each multiply what is left. Days-without-accident pay sits outside all three. Physical availability is scored against a plan of 85%, so it moves with step 4. Attendance is held at 100% here; absences act through the killing points. The individual score is the operator's own scorecard, equally weighted. The pool assumes a clean month at 100% individual performance for every operator and mechanic.</p>
+   <p class="note">Weights and gates from MIS-MMM_SkemaBaru_v0.6.6_DUMMY.xlsx, sheet Review; penalty matrix from Parameters - Nonstaff; penalty order from Summary_MIS column Z and Manpower columns BS, BU and CE; DWA added after penalties in Total Bonus columns J to L. The workbook already carries dummy data.</p>
+  </div>
+ </section>
+</div></article>
+
+<article class="entry band" id="engagement"><div class="in">
+ <div class="open">
+  <div class="otext">
+   <p class="step"><b><span class="vh">Step </span>7</b>listens back</p>
+   <h2>An engagement survey scored department by department</h2>
+   <p class="when">People Development Specialist, continued as OD Specialist</p>
+   <div class="txt">
+    <p>I ran the group engagement survey on a combined Gallup and Willis Towers Watson framework and scored every department against a fixed index target, so each department below target got its own top-three problem list, an owner and a monthly follow-up.</p>
+    <p>One finding sat in the reporting rather than the result. The workbook's total response rate averaged the department percentages instead of dividing all responses by all staff. With departments ranging from 4 to 88 people, that understated the real rate, 58%, by three points. The toy below shows why the two numbers split.</p>
+   </div>
+  </div>
+  <figure class="ofig fc">
+   <p class="big">400<small>of 688</small></p>
+   <p class="cap">staff past one year replied, 58.1%. The sheet's own total read 55.0%.</p>
+   <div class="cv"><canvas id="tr-real" class="dotf" role="img" aria-label="688 dots, one for each eligible employee, 400 of them filled"></canvas></div>
+   <dl class="facts"><div><dt>26</dt><dd>departments scored</dd></div><div><dt>439</dt><dd>responses in all</dd></div></dl>
+   <figcaption class="src">Real figures counted from the 2024&ndash;2025 survey workbook, sheet RESULT: 400 &divide; 688 = 58.1%; the sheet's own total, 55.0%, is the mean of 25 department rates.</figcaption>
+  </figure>
+ </div>
+ <section class="sheet" aria-labelledby="sh7">
+  <header class="sh"><h3 id="sh7">The averaging trap</h3><dl class="tb"><div class="iv"><dt>Departments</dt><dd>three, invented</dd></div></dl></header>
+  <div class="sb">
+   <div class="chips"><b>Try</b>
+    <button type="button" class="chip" data-tr="catch">Two small teams reply in full</button>
+    <button type="button" class="chip" data-tr="big">The big team slips 10 points</button>
+    <button type="button" class="chip rs" data-tr="reset">Reset</button>
+   </div>
+   <p class="insight" id="tr-ins" aria-live="polite"></p>
+   <div class="trapw">
+    <div>
+     <div class="scroll"><table class="trap" id="tr-t"><thead><tr><th>Department</th><th>Staff</th><th>Replied</th><th>Rate</th></tr></thead><tbody></tbody></table></div>
+     <div class="vs">
+      <div class="wrong"><b id="tr-avg"></b><span>average of department rates</span></div>
+      <div class="right"><b id="tr-pool"></b><span>all replies &divide; all staff</span></div>
+     </div>
+    </div>
+    <div>
+     <div id="tr-viz"></div>
+     <p class="mk-n">Each column is as wide as its department and filled to its response rate. The solid line is the honest rate; the dashed one counts every department once.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+</div></article>
+</main>
+
+<section id="approach" class="band"><div class="in">
+ <h2>How I work</h2>
+ <ul class="rules">
+  <li><b>Publish the rules before scoring anything.</b>The business process audit printed its nine subcriteria and six bands on a sheet every owner could read, so a finding could be disputed against a rule. <a href="#business-process">Step 2</a></li>
+  <li><b>Size people from the work, not from last year.</b>Operators come from fleet, roster and availability; mechanics from the downtime the fleet generates; supervisors from span of control. A request built that way can be argued with figures. <a href="#manpower">Step 4</a></li>
+  <li><b>Report a range, and say which way it can break.</b>A single headcount number hides the exit rate it depends on. Two thousand runs show how wide the band is. <a href="#workforce">Step 5</a></li>
+  <li><b>Let the person affected recompute the number.</b>The incentive ships with a walkthrough so an operator can rebuild his own figure. A reported total has to pass the same test, and step 7 shows one that did not. <a href="#incentive">Step 6</a>, <a href="#engagement">step 7</a></li>
+ </ul>
+</div></section>
+
+<section id="credentials" class="band"><div class="in">
+ <h2>Credentials</h2>
+ <div class="cgrid">
+  <section>
+   <h3>Competency certification, BNSP</h3>
+   <div class="scroll"><table class="ct">
+    <thead><tr><th scope="col">Scheme</th><th scope="col">Assessed by</th><th scope="col">Date</th></tr></thead>
+    <tbody>
+     <tr><td>Manajer Pengembangan Organisasi, Organizational Development Manager</td><td class="who">LSP MSDM Indonesia</td><td>Nov 2026</td></tr>
+     <tr><td>Supervisor Sumber Daya Manusia, Human Resource Supervisor</td><td class="who">LSP MSDM Indonesia</td><td>Mar 2025</td></tr>
+    </tbody>
+   </table></div>
+   <h3>Also on the record</h3>
+   <div class="scroll"><table class="ct">
+    <tbody>
+     <tr><td>84 jobs evaluated with Mercer IPE, putting every entity on one leveling ladder</td><td>Mercer IPE</td></tr>
+     <tr><td>HRIS migration for roughly 1,250 employees across 7 entities, reconciled against validated manual records</td><td>Darwinbox</td></tr>
+     <tr><td>Certificate of appreciation from the President Director for the PROPER team that earned a Green rating for 2022&ndash;2023</td><td>Jun 2024</td></tr>
+     <tr><td>Internal auditor for ISO 9001, 14001 and 45001; auditee in an ISO IMS audit closed with zero findings</td><td>Internal audit</td></tr>
+    </tbody>
+   </table></div>
+  </section>
+  <section>
+   <h3>Management system training</h3>
+   <div class="scroll"><table class="ct">
+    <thead><tr><th scope="col">Course</th><th scope="col">Provider</th><th scope="col">Date</th></tr></thead>
+    <tbody>
+     <tr><td>Internal audit, ISO 19011:2018</td><td class="who">Solusi Mutu</td><td>May 2024</td></tr>
+     <tr><td>Information security awareness, ISO 27001:2022</td><td class="who">Solusi Mutu</td><td>May 2024</td></tr>
+     <tr><td>Risk management, SNI ISO 31000</td><td class="who">BSN</td><td>Mar 2024</td></tr>
+     <tr><td>Occupational health and safety, SNI ISO 45001:2018</td><td class="who">BSN</td><td>Mar 2024</td></tr>
+     <tr><td>Quality management, SNI ISO 9001:2015</td><td class="who">BSN</td><td>Mar 2024</td></tr>
+     <tr><td>Environmental management, ISO 14001:2015</td><td class="who">Patrari Jaya Utama</td><td>Jun 2023</td></tr>
+    </tbody>
+   </table></div>
+  </section>
+  <p class="edu"><b>Bachelor of Engineering, Industrial Engineering</b><span>Diponegoro University, 2022. Cum laude, GPA 3.66 of 4.00.</span></p>
+ </div>
+</div></section>
+
+<footer class="foot band">
+ <svg class="topo" aria-hidden="true" focusable="false"><use href="#topo"/></svg>
+ <div class="in">
+  <div>
+   <h2>Ardhiatma Aziz Nugraha</h2>
+   <p>Site Alfa and every entity in its models are invented.</p>
+  </div>
+  <p class="reach"><a href="mailto:ardhiatmaazizn2@gmail.com">ardhiatmaazizn2@gmail.com</a><a href="https://linkedin.com/in/ardhiatmaaziz">LinkedIn</a></p>
+ </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var C=function(x){return Math.ceil(x-1e-9);};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+var nf=function(v,d){d=d||0;return Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});};
+var pc=function(v,d){return nf(v*100,d===undefined?1:d)+'%';};
+var rp=function(v){return 'Rp '+nf(Math.round(v));};
+var rpm=function(v){return Math.abs(v)>=1e6?'Rp '+nf(v/1e6,1)+' million':rp(v);};
+var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
+var clone=function(o){return JSON.parse(JSON.stringify(o));};
+
+/* ================= shared state ================= */
+var DEF={small:24,med:6,big:2,roster:112,leave:14,train:3,shift:2,pa:0.85,oh:20,thmp:10,
+  spanFore:10,relief:0.20,spanSup:6,adminRatio:45,
+  kpi:{ob:0.90,coal:0.98,dig:1.08,trk:1.04,fuel:0.92},fn:0,ip:1.00,lti:1,dwa:216,paPlan:0.85,
+  pen:{a:0,lw:0,p1:0,p2:0,lo:0,sp:0,hz:1,bbs:1,ty:0},
+  exit:0.09,prom:0.06,vol:0.03,years:3,
+  bpw:{'1a':1,'1b':1,'1c':1,'1d':1,'2a':1,'2b':1,'2c':1,'3a':1,'3b':1},
+  jd:'gl',kview:'c',kfix:{},kflag:false,
+  tr:[{n:'Operations',s:88,r:60},{n:'Legal',s:5,r:1},{n:'Internal Audit',s:4,r:1}]};
+var S=clone(DEF);
+function getp(o,path){return path.split('.').reduce(function(a,k){return a[k];},o);}
+function setp(o,path,v){var k=path.split('.'),x=o;for(var i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=v;}
+
+/* ================= model 1: operators (Ratio Operator) ================= */
+function opModel(st){
+  var d1=365,d2=5,d3=d1-d2,d4=d3*0.02,d5=d3-d4,R=st.roster,L=st.leave,T=st.train;
+  var d8=d5/(R+L),d10=L*d8,d11=(R*d8)/13,d12=d5-d10-d11-T,fr=d5/d12,u=st.small+st.med+st.big;
+  var raw=u*st.pa*st.shift*fr;
+  return {v:C(raw),raw:raw,fr:fr,rows:[
+    [1,'Total days in a year','365',nf(d1)],[2,'National holidays','fixed',nf(d2)],[3,'Active days','1 &minus; 2',nf(d3)],
+    [4,'Allowance','3 &times; 2%',nf(d4,1)],[5,'Working days available','3 &minus; 4',nf(d5,1)],[6,'Duty period (roster)','input',nf(R)],
+    [7,'Site leave','input',nf(L)],[8,'Leave cycles per year','5 &divide; (6 + 7)',nf(d8,2)],[9,'Training and induction','input',nf(T)],
+    [10,'Leave days per year','7 &times; 8',nf(d10,1)],[11,'Off days, 13:1 pattern','(6 &times; 8) &divide; 13',nf(d11,1)],
+    [12,'Effective working days','5 &minus; 10 &minus; 11 &minus; 9',nf(d12,1)],[13,'Shifts per day','input',nf(st.shift)],
+    [14,'Physical availability','input',pc(st.pa)],[15,'Relief factor per shift','5 &divide; 12',nf(fr,4)],[16,'Units in fleet','sum of classes',nf(u)]]};
+}
+/* ================= model 2: mechanics (Formula MPP Mech needs) ================= */
+function meModel(st){
+  var s=st.small,m=st.med,b=st.big,qty=s+m+b,tuw=s+2*m+3*b;
+  var act=360,oth=act*0.02,avail=act-oth,cyc=st.roster+st.leave,per=avail/cyc,duty=st.roster*per,lv=st.leave*per,off=duty/13,tr=7;
+  var loss=5+oth+lv+off+tr,TDm=365-loss,fx=174/60,EM=st.thmp-fx,MH=TDm*EM;
+  var Hf=1+loss/act,Eqf=qty?(tuw/qty)*0.5:0,TE=tuw*Hf*Eqf,MOHH=act*st.oh;
+  var raw=MH>0?TE*MOHH*(1-st.pa)/MH:0;
+  return {v:C(raw),raw:raw,te:TE,mohh:MOHH,mh:MH,A:[
+    [1,'Units by class',s+' / '+m+' / '+b],[2,'Total units, TUA',nf(qty)],[3,'Weighted units, TUW: 1&times;S + 2&times;M + 3&times;B',nf(tuw)],
+    [4,'Holiday factor Hf: 1 + loss days &divide; active days',nf(Hf,4)],[5,'Equipment factor Eqf: (TUW &divide; TUA) &times; 0.5',nf(Eqf,4)],
+    [6,'Equivalent fleet TE: TUW &times; Hf &times; Eqf',nf(TE,1)],[7,'Machine on-hand hours: 360 &times; '+st.oh+' h',nf(MOHH)],[8,'Downtime share: 1 &minus; PA',pc(1-st.pa)]],
+   B:[[1,'Sick, permit, absent: 2% of active days',nf(oth,1)],[2,'Leave days: site leave &times; cycles',nf(lv,1)],[3,'Off days, 13:1',nf(off,1)],
+    [4,'Training days, fixed',nf(tr)],[5,'Total loss days, with 5 holidays',nf(loss,1)],[6,'Effective working days TDm',nf(TDm,1)],
+    [7,'Non-productive time f(x), 174 minutes',nf(fx,2)+' h'],[8,'Effective hours EM: '+st.thmp+' h &minus; f(x)',nf(EM,2)+' h'],[9,'Man-hours per mechanic MH: TDm &times; EM',nf(MH)]]};
+}
+/* ================= model 3: span of control (REF, MPP RECAP) ================= */
+function spModel(op,me,st){
+  function sec(mem){var base=C(mem/st.spanFore),gl=C(base*(1+st.relief)),ssh=C(gl/st.spanSup);return {mem:mem,base:base,gl:gl,rel:gl-base,ssh:ssh};}
+  var P=sec(op),M=sec(me),sub=op+me+P.gl+M.gl+P.ssh+M.ssh,admin=C(sub/st.adminRatio);
+  return {P:P,M:M,gl:P.gl+M.gl,ssh:P.ssh+M.ssh,admin:admin,sub:sub,total:sub+admin};
+}
+/* ================= incentive (Review, Parameters, Summary_MIS, Total Bonus) ================= */
+var PROJ=[{k:'ob',n:'Overburden',p:0.22},{k:'coal',n:'Coal',p:0.22},{k:'dig',n:'OB digger productivity',p:0.20},{k:'trk',n:'OB truck productivity',p:0.19},{k:'fuel',n:'Fuel ratio',p:0.17}];
+var FN=['Digger and truck operator','Operator support','Asset tradesman 1 & 2','Asset tradesman 3','Support'];
+var W={ob:[.15,.20,.20,.20,.20],coal:[.10,.10,.10,.10,.10],dig:[0,.20,.15,.15,.20],trk:[0,.15,.05,.05,.10],fuel:[.10,.10,.10,.10,.10],att:[0,0,.10,.10,.10],pa:[.10,.10,.20,.20,.10],lti:[.10,.10,.10,.10,.10],ind:[.45,.05,0,0,0]};
+var KN={ob:'Overburden',coal:'Coal',dig:'OB digger productivity',trk:'OB truck productivity',fuel:'Fuel ratio',att:'Attendance',pa:'Physical availability vs plan',lti:'Zero LTI and fatality',ind:'Individual performance score'};
+var KO=['ob','coal','dig','trk','fuel','att','pa','lti','ind'];
+var DWA=[[120,600000],[90,400000],[60,250000],[30,100000],[0,0]];
+function projPerf(st){var f=0;PROJ.forEach(function(x){f+=st.kpi[x.k]*x.p;});return Math.round(f*1e9)/1e9;}
+function basicRate(f){return f<=0.85?0:(f<1?1200000:2500000);}
+function misOf(st,fi,clean){
+  var b=basicRate(projPerf(st)),a={ob:st.kpi.ob,coal:st.kpi.coal,dig:st.kpi.dig,trk:st.kpi.trk,fuel:st.kpi.fuel,att:1,pa:st.pa/st.paPlan,lti:st.lti,ind:clean?1:st.ip};
+  var rows=[],t=0;
+  KO.forEach(function(k){var w=W[k][fi];if(!w)return;var ok=a[k]>=0.9-1e-9,p=ok?w*a[k]*b:0;t+=p;rows.push({k:k,w:w,a:a[k],ok:ok,p:p});});
+  return {b:b,rows:rows,v:t};
+}
+function dwaPay(d){for(var i=0;i<DWA.length;i++)if(d>=DWA[i][0])return DWA[i][1];return 0;}
+function penOf(st){
+  var p=st.pen,c=[];
+  if(p.a>=2)c.push(['Absence, twice or more',1]);else if(p.a>=1)c.push(['Absence, once',.5]);
+  if(p.lw>=3)c.push(['Leave without pay, three times or more',1]);else if(p.lw>=1)c.push(['Leave without pay',.5]);
+  if(p.p1>=3)c.push(['Late without permission, three times or more',1]);else if(p.p1>=1)c.push(['Late without permission',.5]);
+  if(p.p2>=3)c.push(['Late with permission, three times or more',1]);
+  if(p.lo>=2)c.push(['Late back from off, two days or more',1]);else if(p.lo>=1)c.push(['Late back from off, one day',.5]);
+  if(p.sp>0)c.push(['Warning letter SP'+({'0.5':1,'0.75':2,'1':3})[String(p.sp)],p.sp]);
+  var w=c.reduce(function(m,x){return x[1]>m[1]?x:m;},['none',0]);
+  var X=(p.hz<1||p.bbs<1)?1:0,Xl=p.hz<1&&p.bbs<1?'No hazard report and no BBS':p.hz<1?'No hazard report this month':p.bbs<1?'No BBS observation this month':'';
+  var Y=Number(p.ty),Yl=Y>=1?"Tyre failure on this operator's unit":Y>0?'Tyre failure elsewhere on site':'';
+  return {list:c,W:w[1],Wl:w[0],X:X,Xl:Xl,Y:Y,Yl:Yl};
+}
+function takeHome(st,fi){var m=misOf(st,fi,false),P=penOf(st),J=Math.round(m.v*(1-P.W)*(1-P.X))*(1-P.Y),D=dwaPay(st.dwa);return {m:m,P:P,J:J,D:D,total:Math.round(J+D)};}
+function poolOf(st,op,me){
+  var mo=misOf(st,0,true).v,mm=misOf(st,2,true).v,ty=Number(st.pen.ty)>0;
+  var mis=ty?(Math.max(0,op-1)*mo+me*mm)*0.9:op*mo+me*mm;
+  return {mo:mo,mm:mm,mis:mis,dwa:(op+me)*dwaPay(st.dwa),ty:ty};
+}
+/* ================= workforce ================= */
+function markov(start,exit,prom,years){var n=start.slice(),path=[n.slice()];for(var y=0;y<years;y++){var nx=[0,0,0];for(var i=0;i<3;i++){var p=i<2?prom:0,stay=Math.max(0,1-exit-p);nx[i]+=n[i]*stay;if(i<2)nx[i+1]+=n[i]*p;}n=nx;path.push(n.slice());}return path;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){var u=0,v=0;while(u===0)u=r();while(v===0)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+var sum=function(a){return a.reduce(function(x,y){return x+y;},0);};
+
+function compute(st){
+  var op=opModel(st),me=meModel(st),sp=spModel(op.v,me.v,st),pl=poolOf(st,op.v,me.v);
+  var st2=clone(st);st2.kpi.ob=Math.round(st.kpi.ob*100-1)/100;var pl2=poolOf(st2,op.v,me.v);
+  var start=[op.v+me.v,sp.gl,sp.ssh],path=markov(start,st.exit,st.prom,st.years),t0=sum(start),tH=sum(path[path.length-1]);
+  return {op:op,me:me,sp:sp,pool:pl,cliff:pl.mis-pl2.mis,start:start,path:path,t0:t0,tH:tH,short:Math.round(t0-tH),th:takeHome(st,st.fn)};
+}
+
+/* ================= scenarios ================= */
+var SC={};
+function snap(){var st=clone(S);return {st:st,R:compute(st)};}
+function press(sec,key){qa('[data-'+sec+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-'+sec)===key&&key!=='reset'));});}
+function clearScn(sec){if(sec){delete SC[sec];press(sec,'');}else{Object.keys(SC).forEach(function(k){press(k,'');});SC={};}}
+var RESETKEYS={mp:['small','med','big','roster','shift','pa','spanFore','relief','spanSup','adminRatio'],wf:['exit','prom','vol','years'],in:['kpi','pen','fn','ip','lti','dwa'],bp:['bpw'],tr:['tr']};
+function resetSec(sec){RESETKEYS[sec].forEach(function(k){S[k]=clone(DEF[k]);});if(sec==='mp')MIX=[DEF.small,DEF.med,DEF.big];}
+var SCN={
+ mp:{pa75:function(){S.pa=0.75;},r12:function(){S.roster=84;},sp6:function(){S.spanFore=6;},x2:function(){S.small*=2;S.med*=2;S.big*=2;}},
+ wf:{ex15:function(){S.exit=0.15;},noprom:function(){S.prom=0;},y8:function(){S.years=8;}},
+ in:{cliff:function(){S.kpi.ob=0.89;},sp1:function(){S.pen.sp=0.5;},tyre:function(){S.pen.ty=0.1;},hz:function(){S.pen.hz=0;}},
+ bp:{raci:function(){['1a','1b','1c','1d','3a','3b'].forEach(function(k){S.bpw[k]=0;});},nofte:function(){S.bpw['3a']=0;S.bpw['3b']=0;},sop2:function(){S.bpw['1d']=2;}},
+ tr:{catch:function(){S.tr[1].r=S.tr[1].s;S.tr[2].r=S.tr[2].s;},big:function(){var d=S.tr[0];d.r=Math.max(0,Math.round(d.s*(d.r/d.s-0.10)));}}
+};
+function runScn(sec,key){
+  if(key==='reset'){resetSec(sec);clearScn(sec);}
+  else{resetSec(sec);SC[sec]={key:key,before:snap()};SCN[sec][key]();press(sec,key);}
+  if(sec==='bp')renderBP();else if(sec==='tr')renderTrap();
+  renderAll();
+}
+qa('.chip[data-mp],.chip[data-wf],.chip[data-in],.chip[data-bp],.chip[data-tr]').forEach(function(b){
+  var sec=['mp','wf','in','bp','tr'].filter(function(s){return b.hasAttribute('data-'+s);})[0];
+  b.setAttribute('type','button');
+  b.addEventListener('click',function(){runScn(sec,b.getAttribute('data-'+sec));});
+});
+var arrow=function(a,b){return '<b>'+a+'</b> &rarr; <b>'+b+'</b>';};
+
+/* ================= hero ================= */
+/* the fleet mix is held while the unit count is dragged, so 64 units by drag equals 'double the fleet' */
+var MIX=[DEF.small,DEF.med,DEF.big];
+function setUnits(u){var t=MIX[0]+MIX[1]+MIX[2];if(!t){MIX=[DEF.small,DEF.med,DEF.big];t=MIX[0]+MIX[1]+MIX[2];}var s=Math.round(u*MIX[0]/t),m=Math.round(u*MIX[1]/t);if(s+m>u)m=Math.max(0,u-s);S.small=s;S.med=m;S.big=Math.max(0,u-s-m);}
+var HANDLES={
+ units:{label:'Units in the fleet',get:function(){return S.small+S.med+S.big;},set:setUnits,min:8,max:160,fmt:function(v){return nf(v);}},
+ pa:{label:'Physical availability',get:function(){return Math.round(S.pa*100);},set:function(v){S.pa=v/100;},min:60,max:98,fmt:function(v){return v+'%';}},
+ ob:{label:'Overburden achievement against plan',get:function(){return Math.round(S.kpi.ob*100);},set:function(v){S.kpi.ob=v/100;},min:80,max:115,fmt:function(v){return v+'%';}},
+ exit:{label:'Annual exit rate',get:function(){return Math.round(S.exit*100);},set:function(v){S.exit=v/100;},min:0,max:30,fmt:function(v){return v+'%';}},
+ years:{label:'Planning horizon in years',get:function(){return S.years;},set:function(v){S.years=v;},min:1,max:8,fmt:function(v){return v+(v===1?' year':' years');}},
+ roster:{toggle:true,get:function(){return S.roster;},fmt:function(v){return v===112?'16:2':'12:2';}}
+};
+qa('#live .h').forEach(function(el){
+  var H=HANDLES[el.dataset.h];el.tabIndex=0;
+  var change=function(v){v=clamp(v,H.min,H.max);if(v!==H.get()){H.set(v);clearScn();renderAll();}};
+  if(H.toggle){el.setAttribute('role','button');el.setAttribute('aria-label','Roster pattern, press to switch between 16:2 and 12:2');
+    var tg=function(){S.roster=S.roster===112?84:112;clearScn();renderAll();};
+    el.addEventListener('click',tg);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});return;}
+  el.setAttribute('role','slider');el.setAttribute('aria-valuemin',H.min);el.setAttribute('aria-valuemax',H.max);el.setAttribute('aria-label',H.label);
+  var sx=0,sv=0,on=false;
+  el.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sv=H.get();try{el.setPointerCapture(e.pointerId);}catch(_){}el.classList.add('drag');e.preventDefault();});
+  el.addEventListener('pointermove',function(e){if(on)change(sv+Math.round((e.clientX-sx)/7));});
+  var end=function(){on=false;el.classList.remove('drag');};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
+  el.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(!d)return;e.preventDefault();change(H.get()+d);});
+});
+function renderHero(R){
+  qa('#live .h').forEach(function(el){var H=HANDLES[el.dataset.h],v=H.get();el.textContent=H.fmt(v);if(!H.toggle){el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',H.fmt(v));}});
+  var O={op:nf(R.op.v),me:nf(R.me.v),gl:nf(R.sp.gl),ssh:nf(R.sp.ssh),pool:rpm(R.pool.mis),cliff:rpm(R.cliff),short:nf(Math.max(0,R.short))+(R.short===1?' person':' people')};
+  qa('#live .o').forEach(function(el){el.textContent=O[el.dataset.o];});
+  $('cl').innerHTML=R.cliff>=1?', and one point less overburden costs the site <a class="o'+(R.cliff>=1e6?' bad':'')+'" href="#incentive">'+rpm(R.cliff)+'</a>':(S.kpi.ob<0.9?', with overburden earning nothing because it sits under its 90% gate':'');
+  $('rail-mp').innerHTML='<b>'+nf(R.op.v+R.me.v)+'</b> frontline, <b>'+nf(R.sp.gl+R.sp.ssh)+'</b> leads';
+  $('rail-wf').innerHTML='<b>'+nf(Math.max(0,R.short))+'</b> short in '+S.years+(S.years===1?' year':' years');
+  $('rail-in').innerHTML='<b>'+rpm(R.pool.mis)+'</b> a month';
+  renderPicto(R);
+}
+
+/* ================= opening pictograms (Isotype: one figure, one fixed quantity, counted in blocks of ten) ================= */
+var GW={p:13,t:22,c:16};
+function glyphs(sym,cls,n,st){
+  var out=[],full=Math.floor(n+1e-9),fr=n-full,i,k=cls.split(' ')[0];
+  for(i=0;i<full;i++)out.push('<svg class="g '+cls+'" style="--i:'+(st.i++)+'"><use href="#'+sym+'"/></svg>');
+  if(fr>0.04)out.push('<span class="gp" style="width:'+(GW[k]*fr).toFixed(1)+'px"><svg class="g '+cls+'" style="--i:'+(st.i++)+'"><use href="#'+sym+'"/></svg></span>');
+  return out;
+}
+function blocks(items,per){var h='';for(var i=0;i<items.length;i+=per)h+='<span class="gk">'+items.slice(i,i+per).join('')+'</span>';return h;}
+function renderPicto(R){
+  var u=S.small+S.med+S.big,avail=Math.round(u*S.pa),down=u-avail;
+  var kt=u<=40?1:(u<=80?2:5),kp=Math.max(R.op.v,R.sp.total)<=130?1:(R.op.v<=260?2:5),pool=R.pool.mis,kc=pool<=150e6?5e6:(pool<=300e6?1e7:2.5e7);
+  var st={i:0},row=function(b,t,g,c){return '<div class="prow'+(c?' '+c:'')+'"><p class="plab"><b>'+b+'</b>'+t+'</p><div class="gl">'+g+'</div></div>';};
+  var trucks=glyphs('st','t',avail/kt,st).concat(glyphs('st','t down',down/kt,st)),ld=R.sp.gl+R.sp.ssh+R.sp.admin,sh=Math.max(0,R.short);
+  $('picto').innerHTML=row(nf(u),'units, '+nf(avail)+' available',blocks(trucks,10))
+   +row(nf(R.op.v),'operators',blocks(glyphs('sp','p',R.op.v/kp,st),10))
+   +row(nf(R.me.v),'mechanics',blocks(glyphs('sp','p me',R.me.v/kp,st),10))
+   +row(nf(ld),'leads and admin',blocks(glyphs('sp','p ld',ld/kp,st),10))
+   +row(pool>=1e6?'Rp '+nf(pool/1e6,1):rp(pool),(pool>=1e6?'million ':'')+'a month in incentive',blocks(glyphs('sc','c',pool/kc,st),10))
+   +row(nf(sh),(sh===1?'seat':'seats')+' to refill in '+S.years+(S.years===1?' year':' years'),blocks(glyphs('sp','p gap',sh/kp,st),10),'gaprow');
+  $('picto-n').textContent='One figure is '+(kp===1?'one person':kp+' people')+', one truck '+(kt===1?'one unit':kt+' units')+', one coin Rp '+nf(kc/1e6)+' million. Outlined trucks are down for repair; outlined figures are seats to refill.';
+}
+
+/* ================= real-figure dot fields ================= */
+function dotf(id,n,fill,cols,g,maxS,round){
+  var c=$(id);if(!c)return;
+  var W=c.parentNode.clientWidth||300;if(W<420)g=Math.max(1,g-1);
+  var s=Math.max(2,Math.min(maxS,Math.floor((W-(cols-1)*g)/cols))),w=cols*s+(cols-1)*g,rows=Math.ceil(n/cols),h=rows*(s+g)-g,dpr=Math.min(2,window.devicePixelRatio||1);
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.width=w+'px';c.style.height=h+'px';
+  var x=c.getContext('2d'),col=getComputedStyle(c).color;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.fillStyle=col;x.strokeStyle=col;x.lineWidth=1;
+  for(var i=0;i<n;i++){var cx=(i%cols)*(s+g),cy=Math.floor(i/cols)*(s+g);
+    if(round){x.beginPath();x.arc(cx+s/2,cy+s/2,i<fill?s/2:s/2-.6,0,6.2832);if(i<fill)x.fill();else{x.globalAlpha=.5;x.stroke();x.globalAlpha=1;}}
+    else if(i<fill)x.fillRect(cx,cy,s,s);else{x.globalAlpha=.55;x.strokeRect(cx+.5,cy+.5,s-1,s-1);x.globalAlpha=1;}}
+}
+function drawReal(){dotf('k-real',84,52,14,4,28,false);dotf('bp-real',1847,1847,50,2,8,false);dotf('tr-real',688,400,40,3,10,true);}
+
+/* ================= 01 KPI tree ================= */
+var TREE={id:'site',nm:'Site Alfa',kp:'EBITDA margin',tv:'&ge; 24%',ps:'F',ch:[
+ {id:'ops',nm:'Operations Directorate',kp:'Cash cost per tonne',tv:'&le; US$48',ps:'F',ch:[
+  {id:'min',nm:'Mining Department',kp:'Overburden removed',tv:'11.5 Mbcm',ps:'IP',ch:[
+   {id:'pa',nm:'Pit A',kp:'Overburden removed; digger productivity',tv:'6.2 Mbcm; 310 bcm/h',ps:'IP',st:'live'},
+   {id:'pb',nm:'Pit B',kp:'Overburden removed; truck productivity',tv:'5.3 Mbcm; 70 bcm/h/km',ps:'IP',st:'live'},
+   {id:'db',nm:'Drill and Blast',kp:'Powder factor',tv:'&le; 0.25 kg/bcm',ps:'IP',st:'none'}]},
+  {id:'hp',nm:'Hauling and Port Department',kp:'Coal delivered on specification',tv:'&ge; 98% of shipments',ps:'C',ch:[
+   {id:'hl',nm:'Hauling',kp:'Coal hauled; cycle time',tv:'1.45 Mt; &le; 95 min',ps:'C',st:'live'},
+   {id:'pt',nm:'Port',kp:'Vessel turnaround',tv:'&le; 36 h',ps:'C',st:'vague',vg:'Improve coordination with shipping agents'},
+   {id:'cp',nm:'Coal Processing Plant',kp:'Crusher availability',tv:'&ge; 90%',ps:'IP',st:'none'}]},
+  {id:'pl',nm:'Plant Department',kp:'Fleet physical availability',tv:'&ge; 85%',ps:'IP',ch:[
+   {id:'mt',nm:'Maintenance',kp:'Physical availability; MTBF',tv:'&ge; 85%; &ge; 120 h',ps:'IP',st:'live'},
+   {id:'ty',nm:'Tyre',kp:'Tyre life',tv:'&ge; 3,000 h',ps:'IP',st:'live'}]}]},
+ {id:'cs',nm:'Corporate Support Directorate',kp:'Overhead cost',tv:'&le; 9% of revenue',ps:'F',ch:[
+  {id:'fi',nm:'Finance Department',kp:'Month-end close',tv:'&le; working day 5',ps:'IP',ch:[
+   {id:'ac',nm:'Accounting',kp:'Books closed',tv:'&le; working day 5',ps:'IP',st:'live'},
+   {id:'tr',nm:'Treasury',kp:'Cash runway',tv:'&ge; 3 months',ps:'F',st:'vague',vg:'Maintain a healthy cash position'}]},
+  {id:'hc',nm:'HCGA Department',kp:'Critical roles with a ready successor',tv:'&ge; 70%',ps:'LG',ch:[
+   {id:'pd',nm:'People Development',kp:'Training plan delivered',tv:'&ge; 95%',ps:'LG',st:'live'},
+   {id:'od',nm:'Organization Development',kp:'Critical roles with a ready successor',tv:'&ge; 70%',ps:'LG',st:'none'},
+   {id:'ir',nm:'Industrial Relations',kp:'Grievances closed within 14 days',tv:'&ge; 90%',ps:'LG',st:'vague',vg:'Support harmonious industrial relations'}]}]}]};
+var PS={F:'Financial',C:'Customer',IP:'Internal process',LG:'Learning and growth'};
+var kOpen={site:1,ops:1,cs:1,min:1,hp:1,pl:1,fi:1,hc:1};
+function leaves(n){return n.ch?n.ch.reduce(function(a,c){return a.concat(leaves(c));},[]):[n];}
+function stOf(n){return S.kfix[n.id]?'live':n.st;}
+function covOf(n){var s=leaves(n),t=s.length,tr=0,lv=0;s.forEach(function(x){var q=stOf(x);if(q!=='none')tr++;if(q==='live')lv++;});return {t:t,tr:tr,lv:lv};}
+var STL={live:'live',vague:'no measurable target',none:'not submitted'};
+function nodeHTML(n,depth){
+  var mon=S.kview==='m',kids=!!n.ch,open=kOpen[n.id],h='<li><div class="nd l'+depth+(S.kflag&&stOf(n)==='vague'?' flag':'')+'">';
+  h+=kids?'<button type="button" class="tg" data-k="'+n.id+'" aria-expanded="'+(open?'true':'false')+'" aria-label="'+(open?'Collapse ':'Expand ')+n.nm+'">'+(open?'&#9662;':'&#9656;')+'</button>':'<span></span>';
+  h+='<span class="nm">'+n.nm+'</span>';
+  var q=kids?'live':stOf(n);
+  if(q==='live')h+='<span class="kp">'+n.kp+'<span class="ps" title="'+PS[n.ps]+'">'+n.ps+'</span></span>';
+  else if(q==='vague')h+='<span class="kp"><i>&ldquo;'+n.vg+'&rdquo;</i><span class="ps">'+n.ps+'</span></span>';
+  else h+='<span class="kp"><i>No KPI tree submitted</i></span>';
+  if(mon){
+    if(kids){var c=covOf(n);h+='<span class="cov"><span class="bar"><i class="a" style="width:'+(c.lv/c.t*100)+'%"></i><i class="b" style="width:'+((c.tr-c.lv)/c.t*100)+'%"></i></span>'+c.tr+'/'+c.t+' &middot; '+c.lv+' measurable</span>';}
+    else{var fixable=n.st!=='live';h+=(fixable?'<button type="button" data-fix="'+n.id+'"':'<span')+' class="st '+q+'"'+(fixable?' title="Click to mark as fixed, again to undo"':'')+'>'+STL[q]+(S.kfix[n.id]?' &middot; fixed':'')+(fixable?'</button>':'</span>');}
+  }else{h+='<span class="tv">'+(q==='live'?n.tv:(q==='vague'?'<span style="color:var(--r)">no target</span>':'&mdash;'))+'</span>';}
+  h+='</div>';
+  if(kids&&open)h+='<ul>'+n.ch.map(function(c){return nodeHTML(c,depth+1);}).join('')+'</ul>';
+  return h+'</li>';
+}
+function renderTree(){
+  $('ktree').innerHTML=nodeHTML(TREE,0);
+  $('kv-c').setAttribute('aria-pressed',String(S.kview==='c'));$('kv-m').setAttribute('aria-pressed',String(S.kview==='m'));
+  $('k-miss').setAttribute('aria-pressed',String(S.kflag));
+  var c=covOf(TREE),nf_=Object.keys(S.kfix).length,vg=leaves(TREE).filter(function(x){return stOf(x)==='vague';}).length,no=c.t-c.tr;
+  var t='Coverage reads <b>'+pc(c.tr/c.t,0)+'</b>: '+c.tr+' of '+c.t+' sections have submitted a KPI tree. Only <b>'+c.lv+'</b>, '+pc(c.lv/c.t,0)+', carry a target anyone can measure. '+vg+' read as intentions and '+no+' have nothing yet.';
+  if(S.kflag)t+=' The intentions are shaded. A reviewer reading for format passes all of them; the monitor fails them because there is no number to miss.';
+  if(nf_)t+=' You have fixed '+nf_+(nf_===1?' section':' sections')+'; the roll-up above each department moves with it.';
+  $('k-ins').innerHTML=t;
+  $('k-leg').innerHTML=S.kview==='m'?'<span>Bars: blue is measurable, red is submitted without a target, empty is not submitted. Click a flagged section to mark it fixed.</span>':'<span>Letters mark the Balanced Scorecard perspective: F financial, C customer, IP internal process, LG learning and growth.</span>';
+}
+$('ktree').addEventListener('click',function(e){
+  var t=e.target.closest('[data-k]'),f=e.target.closest('[data-fix]');
+  if(t){var k=t.getAttribute('data-k');kOpen[k]=!kOpen[k];renderTree();var b=document.querySelector('[data-k="'+k+'"]');if(b)b.focus();}
+  if(f){var id=f.getAttribute('data-fix');if(S.kfix[id])delete S.kfix[id];else S.kfix[id]=1;renderTree();var g=document.querySelector('[data-fix="'+id+'"]');if(g)g.focus();}
+});
+$('kv-c').addEventListener('click',function(){S.kview='c';S.kflag=false;renderTree();});
+$('kv-m').addEventListener('click',function(){S.kview='m';renderTree();});
+$('k-miss').addEventListener('click',function(){S.kview='m';S.kflag=!S.kflag;renderTree();});
+$('k-reset').addEventListener('click',function(){S.kview='c';S.kflag=false;S.kfix={};kOpen={site:1,ops:1,cs:1,min:1,hp:1,pl:1,fi:1,hc:1};renderTree();});
+
+/* ================= 02 business process audit ================= */
+var SUBS=[{k:'1a',g:'map',t:'Output filled and written as a noun'},{k:'1b',g:'map',t:'Output not repeated'},{k:'1c',g:'map',t:'Plan, do and evaluate cycle complete'},{k:'1d',g:'map',t:'SOP, INK and STD documents mapped'},
+ {k:'2a',g:'raci',t:'Exactly one Accountable'},{k:'2b',g:'raci',t:'Exactly one Responsible'},{k:'2c',g:'raci',t:'Every position has a RACI column'},
+ {k:'3a',g:'fte',t:'FTE filled at the deepest rows'},{k:'3b',g:'fte',t:'Parent FTE equals the sum of its children'}];
+var BANDS=[[0.90,'Lengkap'],[0.75,'Hampir lengkap'],[0.50,'Sebagian'],[0.25,'Minim'],[0.01,'Awal/Draft'],[0,'Belum ada']];
+var FILES=[
+ {e:'ALF',s:'Operations &middot; Hauling',p:46,on:46,ou:41,ph:28,pc:26,sd:9,sm:8,a1:45,r1:46,pos:11,pr:11,dr:30,df:30,pt:16,pm:15},
+ {e:'ALF',s:'Operations &middot; Plant',p:38,on:35,ou:30,ph:22,pc:17,sd:7,sm:4,a1:33,r1:36,pos:9,pr:7,dr:25,df:21,pt:13,pm:9},
+ {e:'ALF',s:'Supply Chain &middot; Procurement',p:31,on:31,ou:29,ph:19,pc:18,sd:12,sm:11,a1:31,r1:31,pos:8,pr:8,dr:21,df:21,pt:10,pm:10},
+ {e:'BRJ',s:'Finance &middot; Treasury',p:24,on:19,ou:14,ph:14,pc:7,sd:6,sm:2,a1:17,r1:20,pos:6,pr:4,dr:15,df:9,pt:9,pm:5},
+ {e:'BRJ',s:'HCGA &middot; People Development',p:29,on:26,ou:24,ph:17,pc:14,sd:8,sm:6,a1:26,r1:27,pos:7,pr:6,dr:19,df:17,pt:10,pm:8},
+ {e:'BRJ',s:'HSE &middot; Safety',p:35,on:34,ou:32,ph:21,pc:20,sd:10,sm:9,a1:34,r1:35,pos:9,pr:9,dr:23,df:23,pt:12,pm:11},
+ {e:'CDM',s:'Operations &middot; Port',p:18,on:11,ou:7,ph:10,pc:3,sd:5,sm:1,a1:9,r1:12,pos:5,pr:2,dr:12,df:4,pt:6,pm:2},
+ {e:'CDM',s:'Engineering &middot; Planning',p:27,on:22,ou:19,ph:16,pc:11,sd:7,sm:4,a1:21,r1:23,pos:7,pr:5,dr:18,df:13,pt:9,pm:6}];
+function ratios(f){return {'1a':f.on/f.p,'1b':f.on?f.ou/f.on:0,'1c':f.ph?f.pc/f.ph:0,'1d':f.sd?f.sm/f.sd:0,'2a':f.a1/f.p,'2b':f.r1/f.p,'2c':f.pos?f.pr/f.pos:0,'3a':f.dr?f.df/f.dr:0,'3b':f.pt?f.pm/f.pt:0};}
+function aspect(r,w,g){var n=0,d=0;SUBS.forEach(function(s){if(s.g!==g)return;n+=r[s.k]*w[s.k];d+=w[s.k];});return d>0?n/d:null;}
+function band(v){for(var i=0;i<BANDS.length;i++)if(v>=BANDS[i][0])return BANDS[i][1];return 'Belum ada';}
+function scoreBP(w){return FILES.map(function(f){var r=ratios(f),m=aspect(r,w,'map'),c=aspect(r,w,'raci'),t=aspect(r,w,'fte'),ps=[m,c,t].filter(function(x){return x!==null;}),cf=ps.length?sum(ps)/ps.length:0;return {f:f,r:r,map:m,raci:c,fte:t,conf:cf,status:band(cf)};});}
+var bpSel=6;
+function lc(t){return /^[A-Z]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);}
+function bcell(v){return v===null?'<span style="color:var(--ink2)">off</span>':'<span class="mbar"><i style="width:'+Math.round(v*100)+'%"></i></span>'+pc(v);}
+function renderBP(){
+  var rows=scoreBP(S.bpw),base=SC.bp?scoreBP(SC.bp.before.st.bpw):null;
+  $('bp-w').innerHTML=SUBS.map(function(s){return '<div><label for="w'+s.k+'">'+s.k+'</label><input type="number" id="w'+s.k+'" data-bind="bpw.'+s.k+'" min="0" max="5" step="1" value="'+S.bpw[s.k]+'" aria-label="Weight '+s.k+', '+s.t+'"></div>';}).join('');
+  $('bp-t').querySelector('tbody').innerHTML=rows.map(function(x,i){var mv=base&&base[i].status!==x.status;
+    return '<tr tabindex="0" data-i="'+i+'" aria-selected="'+(i===bpSel)+'"'+(mv?' class="moved"':'')+'><td style="text-align:left">'+x.f.e+' &middot; '+x.f.s+'</td><td>'+x.f.p+'</td><td>'+bcell(x.map)+'</td><td>'+bcell(x.raci)+'</td><td>'+bcell(x.fte)+'</td><td><b>'+pc(x.conf)+'</b></td><td><span class="pill '+x.status.replace(/[^A-Za-z]/g,'')+'">'+x.status+'</span></td></tr>';}).join('');
+  var x=rows[bpSel],h='<div class="subg"><span style="grid-column:1/-1;color:var(--ink);font-weight:600">'+x.f.e+' &middot; '+x.f.s+'</span>';
+  ['map','raci','fte'].forEach(function(g){SUBS.filter(function(s){return s.g===g;}).forEach(function(s){h+='<span>'+s.k+'&nbsp; '+s.t+'</span><b style="'+(S.bpw[s.k]?'':'opacity:.35')+'">'+pc(x.r[s.k])+'</b><span class="w">w '+S.bpw[s.k]+'</span>';});
+    h+='<span style="font-weight:600;color:var(--ink)">'+{map:'Process mapping',raci:'RACI',fte:'FTE'}[g]+'</span><b>'+(x[g]===null?'off':pc(x[g]))+'</b><span class="w"></span><hr>';});
+  $('bp-d').innerHTML=h+'<span style="font-weight:600;color:var(--ink)">Conformance</span><b style="color:var(--cl)">'+pc(x.conf)+'</b><span class="w">'+x.status+'</span></div>';
+  var full=rows.filter(function(r){return r.status==='Lengkap';}).length,ins;
+  if(base){var ch=rows.map(function(r,i){return base[i].status!==r.status?r.f.e+' '+r.f.s.replace(' &middot; ',' ')+' '+arrow(base[i].status,r.status):null;}).filter(Boolean);
+    ins=ch.length?ch.length+' of 8 sections change band. '+ch.join('; ')+'. The weights are a policy choice, which is why the workbook prints them.':'No section changes band. The rule set is stable against this choice.';}
+  else{var lo=rows.slice().sort(function(a,b){return a.conf-b.conf;})[0],weak=SUBS.slice().sort(function(a,b){return lo.r[a.k]-lo.r[b.k];}).slice(0,2);
+    ins='<b>'+full+'</b> of 8 sections reach Lengkap. The weakest, '+lo.f.e+' '+lo.f.s.replace(' &middot; ',' ')+' at <b>'+pc(lo.conf)+'</b>, fails first on '+weak[0].k+' ('+lc(weak[0].t)+', '+pc(lo.r[weak[0].k],0)+') and '+weak[1].k+' ('+lc(weak[1].t)+', '+pc(lo.r[weak[1].k],0)+').';}
+  $('bp-ins').innerHTML=ins;
+}
+$('bp-t').addEventListener('click',function(e){var tr=e.target.closest('tr[data-i]');if(tr){bpSel=Number(tr.dataset.i);renderBP();}});
+$('bp-t').addEventListener('keydown',function(e){var tr=e.target.closest('tr[data-i]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bpSel=Number(tr.dataset.i);renderBP();var n=document.querySelector('#bp-t tr[data-i="'+bpSel+'"]');if(n)n.focus();}});
+
+/* ================= 03 job description assembler ================= */
+var RACI=[{p:'Hauling management',R:[],A:['sh']},{p:'Plan hauling',R:['pl'],A:['sh']},{p:'Set daily haul target',R:['pl'],A:['ssh']},
+ {p:'Execute hauling',R:['gl'],A:['ssh'],f:['1a','3b']},{p:'Dispatch trucks',R:['gl'],A:['gl','ssh'],f:['2a']},
+ {p:'Haul coal to stockpile',R:['op'],A:['gl'],f:['3a']},{p:'Record cycle time',R:['gl'],A:['gl'],f:['1b']}];
+var FTXT={'1a':'1a &middot; the output of Execute hauling is a verb','1b':'1b &middot; the output of Record cycle time repeats another row','1c':'1c &middot; hauling has no evaluate step, so nothing says how this role reviews performance','2a':'2a &middot; Dispatch trucks has two Accountables','3a':'3a &middot; Haul coal to stockpile has no FTE','3b':'3b &middot; the FTE of Execute hauling does not equal its children'};
+var POS={sh:{t:'Hauling Section Head',lvl:'Section Head',to:'Hauling and Port Department Head',kpi:'tree',x:['1c']},
+ ssh:{t:'Hauling Sub-section Head',lvl:'Sub-section Head',to:'Hauling Section Head',kpi:'tree'},
+ gl:{t:'Hauling Group Leader',lvl:'Group Leader / Officer',to:'Hauling Sub-section Head',kpi:'tree'},
+ op:{t:'Dump Truck Operator',lvl:'Operator / Technician',to:'Hauling Group Leader',kpi:'mis'},
+ pl:{t:'Hauling Planner',lvl:'Officer',to:'Hauling Section Head',kpi:'none'}};
+var TAG={tree:['KPI tree','#kpi-tree'],raci:['process RACI','#business-process'],audit:['process audit','#business-process'],span:['span model','#manpower'],m1:['model 1','#manpower'],mis:['incentive scheme','#incentive'],str:['structure','#manpower'],lad:['level ladder','']};
+function tg(k,warn){var t=TAG[k];return t[1]?'<a class="tag'+(warn?' w':'')+'" href="'+t[1]+'">'+t[0]+'</a>':'<span class="tag">'+t[0]+'</span>';}
+function li(txt,k,gap){return '<li'+(gap?' class="gap"':'')+'><span>'+txt+'</span>'+tg(k,gap)+'</li>';}
+function renderJD(R){
+  var id=S.jd,P=POS[id],A=RACI.filter(function(r){return r.A.indexOf(id)>=0;}),Rr=RACI.filter(function(r){return r.R.indexOf(id)>=0;});
+  var fl={};A.concat(Rr).forEach(function(r){(r.f||[]).forEach(function(c){fl[c]=1;});});(P.x||[]).forEach(function(c){fl[c]=1;});
+  var lines=0,up=0,gaps=0,h='<h4>'+P.t+'</h4><div class="meta"><div><span>Section</span><b>Hauling, Site Alfa</b></div><div><span>Level</span><b>'+P.lvl+'</b></div><div><span>Reports to</span><b>'+P.to+'</b></div></div>';
+  var purpose=A.length?P.lvl+' for hauling, accountable for '+A.map(function(r){return r.p.toLowerCase();}).join(', ')+'.':P.lvl+' for hauling, responsible for '+Rr.map(function(r){return r.p.toLowerCase();}).join(', ')+'.';
+  h+='<h5>Purpose</h5><ul>'+li(purpose,'raci')+'</ul>';lines++;up++;
+  h+='<h5>Position in the structure</h5><ul>'+li('Reports to '+P.to,'str')+li('Level band: '+P.lvl,'lad')+'</ul>';lines+=2;up+=2;
+  if(A.length){h+='<h5>Accountable for</h5><ul>'+A.map(function(r){lines++;up++;return li(r.p,'raci');}).join('')+'</ul>';}
+  if(Rr.length){h+='<h5>Responsible for</h5><ul>'+Rr.map(function(r){lines++;up++;return li(r.p,'raci');}).join('')+'</ul>';}
+  h+='<h5>Key performance indicators</h5><ul>';
+  if(P.kpi==='tree'){h+=li('Coal hauled &ge; 1.45 Mt a year','tree')+li('Haul cycle time &le; 95 minutes','tree');lines+=2;up+=2;}
+  else if(P.kpi==='mis'){var m=misOf(S,0,true);m.rows.slice().sort(function(a,b){return b.w-a.w;}).forEach(function(r){h+=li(KN[r.k]+', '+Math.round(r.w*100)+'% of the incentive','mis');lines++;up++;});}
+  else{h+=li('No KPI in the tree for this position. The gap goes back to the Hauling section, not into this job description.','tree',true);lines++;gaps++;}
+  h+='</ul><h5>Leadership and sizing</h5><ul>';
+  if(id==='sh'){h+=li('Leads '+R.sp.P.ssh+' sub-section heads in production','span');lines++;up++;}
+  else if(id==='ssh'){h+=li('Leads up to '+S.spanSup+' group leaders, span 1 : '+S.spanSup,'span');lines++;up++;}
+  else if(id==='gl'){h+=li('Leads up to '+S.spanFore+' operators, span 1 : '+S.spanFore+', with '+Math.round(S.relief*100)+'% relief cover across the crew','span');lines++;up++;}
+  else if(id==='op'){h+=li('Site Alfa needs '+nf(R.op.v)+' of these seats at '+(S.roster===112?'16:2':'12:2')+' and '+Math.round(S.pa*100)+'% availability','m1');lines++;up++;}
+  else{h+=li('Individual contributor, no direct reports','str');lines++;up++;}
+  h+='</ul>';
+  var codes=Object.keys(fl).sort();
+  h+='<h5>Audit findings on processes this role owns</h5><ul>'+(codes.length?codes.map(function(c){return li(FTXT[c],'audit',true);}).join(''):li('None. Nothing in the audit blocks sign-off.','audit'))+'</ul>';
+  h+='<p class="sign'+(codes.length||gaps?' no':'')+'">'+(codes.length?'Cannot be signed yet: '+codes.length+' audit finding'+(codes.length>1?'s sit':' sits')+' on processes this role owns.':gaps?'Cannot be signed yet: the KPI section is empty.':'Ready for review.')+'</p>';
+  $('jd-card').innerHTML=h;
+  $('jd-ins').innerHTML='This job description has <b>'+lines+'</b> lines, and <b>'+up+'</b> of them trace to an upstream source.'+(gaps?' <b>'+gaps+'</b> is a gap the system caught instead of a sentence someone made up.':'')+(codes.length?' <b>'+codes.length+'</b> audit finding'+(codes.length>1?'s block':' blocks')+' sign-off until step 2 closes '+(codes.length>1?'them':'it')+'.':'');
+  $('jd-pos').value=id;
+  qa('[data-jd]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-jd')===id));});
+}
+$('jd-pos').innerHTML=Object.keys(POS).map(function(k){return '<option value="'+k+'">'+POS[k].t+'</option>';}).join('');
+$('jd-pos').addEventListener('change',function(){S.jd=this.value;renderAll();});
+qa('[data-jd]').forEach(function(b){b.addEventListener('click',function(){S.jd=b.getAttribute('data-jd');renderAll();});});
+
+/* ================= 04 manpower ================= */
+function renderMP(R){
+  var uu=S.small+S.med+S.big,spx=R.sp,fx=function(n,v,f){return '<div><span>'+n+'</span><b>'+nf(v)+'</b><code>'+f+'</code></div>';};
+  $('mp-big').innerHTML=nf(spx.total)+'<small>people</small>';
+  $('mp-fig').innerHTML=
+    fx('Operators',R.op.v,'&lceil;'+nf(uu)+' units &times; '+pc(S.pa,0)+' &times; '+S.shift+' shifts &times; '+nf(R.op.fr,4)+'&rceil;')
+   +fx('Mechanics',R.me.v,'&lceil;'+nf(R.me.te,1)+' &times; '+nf(R.me.mohh)+' h &times; '+pc(1-S.pa,0)+' &divide; '+nf(R.me.mh,1)+' h&rceil;')
+   +fx('Group leaders',spx.gl,'&lceil;&lceil;'+spx.P.mem+' &divide; '+S.spanFore+'&rceil; &times; '+nf(1+S.relief,2)+'&rceil; + &lceil;&lceil;'+spx.M.mem+' &divide; '+S.spanFore+'&rceil; &times; '+nf(1+S.relief,2)+'&rceil;')
+   +fx('Sub-section heads',spx.ssh,'&lceil;'+spx.P.gl+' &divide; '+S.spanSup+'&rceil; + &lceil;'+spx.M.gl+' &divide; '+S.spanSup+'&rceil;')
+   +fx('Administrators',spx.admin,'&lceil;'+nf(spx.sub)+' &divide; '+S.adminRatio+'&rceil;');
+  $('d1').querySelector('tbody').innerHTML=R.op.rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="f">'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')
+   +'<tr class="out"><td>17</td><td>Operators required</td><td class="f">16 &times; 14 &times; 13 &times; 15 = '+nf(R.op.raw,2)+', rounded up</td><td>'+nf(R.op.v)+'</td></tr>';
+  $('d1-s').textContent=nf(R.op.v);
+  var t2=function(a){return a.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>';}).join('');};
+  $('d2a').querySelector('tbody').innerHTML=t2(R.me.A);$('d2b').querySelector('tbody').innerHTML=t2(R.me.B);
+  $('d2o').querySelector('tbody').innerHTML='<tr class="out"><td></td><td>Mechanics required</td><td class="f">TE &times; MOHH &times; (1 &minus; PA) &divide; MH = '+nf(R.me.raw,2)+', rounded up</td><td>'+nf(R.me.v)+'</td></tr>';
+  $('d2-s').textContent=nf(R.me.v);
+  var sp=R.sp,rel=Math.round(S.relief*100),row=function(l,f,v){return '<tr><td></td><td>'+l+'</td><td class="f">'+f+'</td><td>'+v+'</td></tr>';};
+  $('d3').querySelector('tbody').innerHTML=
+    row('Production group leaders','CEILING(CEILING('+sp.P.mem+' &divide; '+S.spanFore+') &times; (1 + '+rel+'%))',nf(sp.P.gl))+
+    row('Production sub-section heads','CEILING('+sp.P.gl+' &divide; '+S.spanSup+')',nf(sp.P.ssh))+
+    row('Plant group leaders','CEILING(CEILING('+sp.M.mem+' &divide; '+S.spanFore+') &times; (1 + '+rel+'%))',nf(sp.M.gl))+
+    row('Plant sub-section heads','CEILING('+sp.M.gl+' &divide; '+S.spanSup+')',nf(sp.M.ssh))+
+    row('Administrators','CEILING('+sp.sub+' &divide; '+S.adminRatio+')',nf(sp.admin))+
+    '<tr class="out"><td></td><td>Site headcount</td><td class="f">operators, mechanics, leads and admin</td><td>'+nf(sp.total)+'</td></tr>';
+  $('d3-s').textContent=nf(sp.gl)+' group leaders, '+nf(sp.ssh)+' sub-section heads, '+nf(sp.admin)+' admin';
+  function dept(cls,title,unit,sec){
+    var pods=[],per=sec.base?Math.floor(sec.mem/sec.base):0,ex=sec.base?sec.mem%sec.base:0,i;
+    for(i=0;i<sec.base;i++)pods.push({n:per+(i<ex?1:0)});for(i=0;i<sec.rel;i++)pods.push({rel:1});
+    var h='<div class="dept '+cls+'"><h5>'+title+' <span>&middot; '+nf(sec.mem)+' '+unit+', '+sec.gl+' group leaders, '+sec.ssh+' sub-section head'+(sec.ssh===1?'':'s')+'</span></h5>';
+    for(var g=0;g<pods.length;g+=S.spanSup){h+='<div class="sshg"><em>Sub-section head</em><div class="pods">'+pods.slice(g,g+S.spanSup).map(function(p){return p.rel?'<div class="pod rel">relief</div>':'<div class="pod">GL &middot; '+p.n+'<div class="dots">'+new Array(p.n+1).join('<i></i>')+'</div></div>';}).join('')+'</div></div>';}
+    return h+'</div>';
+  }
+  $('org').innerHTML='<div>'+dept('pr','Production','operators',sp.P)+'</div><div>'+dept('pl','Plant','mechanics',sp.M)+'<div class="dept"><h5>Administration <span>&middot; '+sp.admin+'</span></h5><div class="adm">'+new Array(sp.admin+1).join('<i></i>')+'</div></div></div>';
+  var ins;
+  if(SC.mp){var B=SC.mp.before.R,k=SC.mp.key;
+    if(k==='pa75')ins='Availability 85% &rarr; 75%: operators '+arrow(B.op.v,R.op.v)+', mechanics '+arrow(B.me.v,R.me.v)+'. Fewer machines run, more wait in the workshop, and site headcount goes '+arrow(B.sp.total,R.sp.total)+'. The incentive in step 6 also loses its availability KPI, which falls under the 90% gate.';
+    else if(k==='r12')ins='Roster 16:2 &rarr; 12:2: operators '+arrow(B.op.v,R.op.v)+'. A shorter tour means more leave cycles a year, so more people are needed to keep the same seats filled.';
+    else if(k==='sp6')ins='Span 10 &rarr; 6 operators per leader: group leaders '+arrow(B.sp.gl,R.sp.gl)+', sub-section heads '+arrow(B.sp.ssh,R.sp.ssh)+', site headcount '+arrow(B.sp.total,R.sp.total)+', with no extra machine moving.';
+    else ins='Double the fleet: operators '+arrow(B.op.v,R.op.v)+', mechanics '+arrow(B.me.v,R.me.v)+', group leaders '+arrow(B.sp.gl,R.sp.gl)+'. Crews double; supervision grows more slowly because each ceiling is shared by more people.';}
+  else ins='Site Alfa needs <b>'+nf(R.op.v)+'</b> operators and <b>'+nf(R.me.v)+'</b> mechanics. With '+Math.round(S.relief*100)+'% relief cover, <b>'+nf(R.sp.gl)+'</b> group leaders and <b>'+nf(R.sp.ssh)+'</b> sub-section heads run them, plus <b>'+nf(R.sp.admin)+'</b> administrators: <b>'+nf(R.sp.total)+'</b> people in all. The dashed boxes are relief leaders, the cost of covering leave and training at every shift.';
+  $('mp-ins').innerHTML=ins;
+}
+
+/* ================= 05 workforce ================= */
+function sizeCanvas(c){var dpr=Math.min(2,window.devicePixelRatio||1),w=c.parentNode.clientWidth||560,h=Math.round(Math.min(280,Math.max(180,w*0.45)));c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.height=h+'px';var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {x:x,w:w,h:h};}
+var LV=['Frontline','Group leader','Sub-section head'];
+function renderWF(R){
+  var st=R.start;
+  $('wf-start').innerHTML=LV.map(function(n,i){return '<span>'+n+' <b>'+nf(st[i])+'</b></span>';}).join('')+'<span>from step 4</span>';
+  var g=sizeCanvas($('wf-c1')),x=g.x,w=g.w,h=g.h,pd={l:38,r:10,t:10,b:24},ink2=css('--ink2'),rule=css('--line2'),cols=[css('--cl'),css('--ink'),ink2],path=R.path;
+  x.clearRect(0,0,w,h);var mx=0;path.forEach(function(r){r.forEach(function(v){if(v>mx)mx=v;});});var sv=[5,10,20,25,50,100,200,250,500,1000].filter(function(z){return mx/z<=5;})[0]||1000;mx=Math.max(sv,Math.ceil(mx/sv)*sv);
+  var X=function(i){return pd.l+i*(w-pd.l-pd.r)/Math.max(1,path.length-1);},Y=function(v){return h-pd.b-v*(h-pd.t-pd.b)/mx;};
+  x.font='12px Jost, Arial, sans-serif';x.lineWidth=1;
+  for(var v=0;v<=mx+1e-9;v+=sv){var y=Y(v);x.strokeStyle=rule;x.beginPath();x.moveTo(pd.l,y);x.lineTo(w-pd.r,y);x.stroke();x.fillStyle=ink2;x.textAlign='right';x.fillText(nf(v),pd.l-6,y+3);}
+  x.textAlign='center';path.forEach(function(_,i){x.fillText('Y'+i,X(i),h-8);});
+  for(var L=0;L<3;L++){x.beginPath();x.strokeStyle=cols[L];x.lineWidth=L===0?2.2:1.6;path.forEach(function(r,i){if(i)x.lineTo(X(i),Y(r[L]));else x.moveTo(X(i),Y(r[L]));});x.stroke();x.fillStyle=cols[L];x.beginPath();x.arc(X(path.length-1),Y(path[path.length-1][L]),3,0,6.3);x.fill();}
+  $('wf-l1').innerHTML=LV.map(function(n,i){return '<span><i style="background:'+cols[i]+'"></i>'+n+'</span>';}).join('');
+  var r=rng(20261213),sims=[];for(var i=0;i<2000;i++){var e=clamp(S.exit+gauss(r)*S.vol,0,0.6);var p=markov(st,e,S.prom,S.years);sims.push(sum(p[p.length-1]));}
+  sims.sort(function(a,b){return a-b;});var q=function(z){return sims[Math.min(sims.length-1,Math.floor(z*sims.length))];},p10=q(.1),p50=q(.5),p90=q(.9);
+  var g2=sizeCanvas($('wf-c2')),y2=g2.x,w2=g2.w,h2=g2.h,mn=sims[0],mxs=sims[sims.length-1];if(mxs-mn<1)mxs=mn+1;
+  y2.clearRect(0,0,w2,h2);var NB=26,bins=new Array(NB).fill(0);sims.forEach(function(v){bins[Math.min(NB-1,Math.floor((v-mn)/(mxs-mn)*NB))]++;});
+  var top=Math.max.apply(null,bins),bw=(w2-pd.l-pd.r)/NB;y2.strokeStyle=rule;y2.beginPath();y2.moveTo(pd.l,h2-pd.b);y2.lineTo(w2-pd.r,h2-pd.b);y2.stroke();
+  y2.fillStyle=css('--cl');y2.globalAlpha=.8;bins.forEach(function(n,i){var bh=(h2-pd.t-pd.b-18)*n/top;y2.fillRect(pd.l+i*bw+1,h2-pd.b-bh,bw-2,bh);});y2.globalAlpha=1;
+  y2.font='12px Jost, Arial, sans-serif';y2.textAlign='center';
+  [[p10,'P10'],[p50,'P50'],[p90,'P90']].forEach(function(z){var xx=pd.l+(z[0]-mn)/(mxs-mn)*(w2-pd.l-pd.r);y2.strokeStyle=css('--ink');y2.setLineDash([3,3]);y2.beginPath();y2.moveTo(xx,pd.t+12);y2.lineTo(xx,h2-pd.b);y2.stroke();y2.setLineDash([]);y2.fillStyle=css('--ink');y2.fillText(z[1],xx,pd.t+8);});
+  y2.fillStyle=ink2;y2.textAlign='left';y2.fillText(nf(mn),pd.l,h2-8);y2.textAlign='right';y2.fillText(nf(mxs),w2-pd.r,h2-8);
+  $('wf-l2').innerHTML='<span>P10 '+nf(p10)+'</span><span>median '+nf(p50)+'</span><span>P90 '+nf(p90)+'</span><span>2,000 runs</span>';
+  var t0=R.t0,LL=function(v){return clamp(v/Math.max(1,t0)*100,0,100);};
+  $('wf-big').innerHTML=nf(Math.max(0,R.short))+'<small>'+(R.short===1?'seat':'seats')+'</small>';
+  $('wf-cap').innerHTML='to refill within '+S.years+(S.years===1?' year':' years')+' with no hiring, from '+nf(t0)+' people on Site Alfa today';
+  $('wf-range').innerHTML='<div class="rg" aria-hidden="true"><div class="rg-b" style="left:'+LL(p10).toFixed(2)+'%;width:'+Math.max(0.6,LL(p90)-LL(p10)).toFixed(2)+'%"></div><i class="rg-m" style="left:'+LL(p50).toFixed(2)+'%"></i><i class="rg-t" style="left:100%"></i></div><div class="rg-l"><span>0</span><span>8 runs in 10 end with <b>'+nf(p10)+'</b> to <b>'+nf(p90)+'</b> on site, median <b>'+nf(p50)+'</b></span><span><b>'+nf(t0)+'</b> today</span></div>';
+  var end=R.path[R.path.length-1],gl=function(v){v=Math.round(v)||0;return v>0?'<span style="color:var(--r)">'+nf(v)+' to hire</span>':v<0?'<span style="color:var(--cl)">'+nf(-v)+' surplus</span>':'<span style="color:var(--ink2)">holds</span>';};
+  $('wf-t').querySelector('tbody').innerHTML=LV.map(function(n,i){return '<tr><td></td><td>'+n+'</td><td>'+nf(st[i])+'</td><td>'+nf(Math.round(end[i]))+'</td><td>'+gl(st[i]-end[i])+'</td></tr>';}).join('')+'<tr class="out"><td></td><td>Total to recruit</td><td>'+nf(R.t0)+'</td><td>'+nf(Math.round(R.tH))+'</td><td>'+nf(Math.max(0,R.short))+'</td></tr>';
+  var ins;
+  if(SC.wf){var B=SC.wf.before.R,k=SC.wf.key;
+    if(k==='ex15')ins='Exits 9% &rarr; 15%: seats to refill in '+S.years+' years '+arrow(nf(B.short),nf(R.short))+'. The Monte Carlo band now runs from '+nf(p10)+' to '+nf(p90)+' people still on site.';
+    else if(k==='noprom'){var be=B.path[B.path.length-1],ae=R.path[R.path.length-1];ins='Freeze promotions: the total does not move, '+nf(R.short)+' seats either way, because a promotion moves a person instead of losing one. What moves is where the gap sits: group leaders end at '+arrow(nf(Math.round(be[1])),nf(Math.round(ae[1])))+' and sub-section heads at '+arrow(nf(Math.round(be[2])),nf(Math.round(ae[2])))+'. The shortfall climbs the ladder, where a seat takes longer to fill.';}
+    else ins='Eight years out: '+arrow(nf(B.short),nf(R.short))+' seats to refill with no hiring. P10 to P90 spans '+nf(p10)+' to '+nf(p90)+', a band wide enough that a single-number plan would hide it.';}
+  else ins='Starting from Site Alfa&rsquo;s <b>'+nf(R.t0)+'</b> people, '+Math.round(S.exit*100)+'% annual exits leave <b>'+nf(Math.round(R.tH))+'</b> after '+S.years+' '+(S.years===1?'year':'years')+': <b>'+nf(Math.max(0,R.short))+'</b> seats to refill. Across 2,000 runs the total lands between <b>'+nf(p10)+'</b> and <b>'+nf(p90)+'</b> eight times in ten.';
+  $('wf-ins').innerHTML=ins;
+}
+
+/* ================= 06 incentive ================= */
+function renderIN(R){
+  var f=projPerf(S),b=basicRate(f);
+  $('in-t1').querySelector('tbody').innerHTML=PROJ.map(function(x,i){var a=S.kpi[x.k];return '<tr><td>'+(i+1)+'</td><td>'+x.n+'</td><td class="f">'+x.p.toFixed(2)+'</td><td>'+pc(a)+'</td><td>'+(a*x.p).toFixed(4)+'</td></tr>';}).join('')
+   +'<tr class="out"><td></td><td>Project performance &rarr; basic rate '+rp(b)+'</td><td class="f">'+(b===0?'at or below 85%':b===1200000?'above 85%, below 100%':'100% and above')+'</td><td></td><td>'+pc(f)+'</td></tr>';
+  var T=R.th,m=T.m;
+  $('in-t2').querySelector('tbody').innerHTML=m.rows.map(function(r){return '<tr><td></td><td>'+KN[r.k]+'</td><td class="f">'+r.w.toFixed(2)+'</td><td>'+pc(r.a)+(r.ok?'':' <span style="color:var(--r)">below the 90% gate</span>')+'</td><td>'+rp(r.p)+'</td></tr>';}).join('')
+   +'<tr class="out"><td></td><td>MIS for '+FN[S.fn].toLowerCase()+'</td><td class="f">weight &times; achievement &times; basic rate</td><td></td><td>'+rp(m.v)+'</td></tr>';
+  var P=T.P,rw=function(l,f,v){return '<tr><td></td><td>'+l+'</td><td class="f">'+f+'</td><td>'+v+'</td></tr>';},h='';
+  h+=rw('MIS before penalties','step 2',rp(m.v));
+  h+=rw('Discipline group, highest only',P.list.length?P.list.map(function(x){return x[0]+(x===P.list.reduce(function(a,y){return y[1]>a[1]?y:a;},['',-1])?' (counts)':' (absorbed)');}).join('; '):'clean',pc(P.W,0)+' off');
+  h+=rw('Hazard report and BBS',P.Xl||'both submitted',pc(P.X,0)+' off');
+  h+=rw('Tyre failure under 3,000 h',P.Yl||'none on site',pc(P.Y,0)+' off');
+  h+=rw('MIS after penalties','ROUND(MIS &times; (1 &minus; W) &times; (1 &minus; X)) &times; (1 &minus; Y)',rp(T.J));
+  h+=rw('Days without accident',nf(S.dwa)+' days, outside the penalties','+ '+rp(T.D));
+  h+='<tr class="out"><td></td><td>Take-home incentive</td><td class="f">this employee, this month</td><td>'+rp(T.total)+'</td></tr>';
+  $('in-t3').querySelector('tbody').innerHTML=h;
+  var a0=m.v,b1=a0*(1-P.W),b2=b1*(1-P.X),b2r=Math.round(b2),mxw=Math.max(a0,T.total,1);
+  var seg=function(lab,from,to,cls,val){var l=Math.min(from,to)/mxw*100,wd=Math.abs(to-from)/mxw*100;return '<div class="wf-r '+cls+(wd<=0.05&&cls==='cut'?' zero':'')+'"><span class="wf-n">'+lab+'</span><span class="wf-t"><i class="'+cls+'" style="left:'+l.toFixed(2)+'%;width:'+(wd>0?Math.max(wd,0.5):0).toFixed(2)+'%"></i></span><b>'+val+'</b></div>';};
+  var cut=function(v){return v>0.5?'&minus; '+rp(v):'none';};
+  $('in-wf').innerHTML=seg('MIS before penalties',0,a0,'base',rp(a0))
+   +seg('Discipline, highest only',b1,a0,'cut',cut(a0-b1))
+   +seg('Hazard report and BBS',b2,b1,'cut',cut(b1-b2))
+   +seg('Tyre failure',T.J,b2r,'cut',cut(b2r-T.J))
+   +seg('Days without accident',T.J,T.J+T.D,'add','+ '+rp(T.D))
+   +seg('Take-home',0,T.total,'tot',rp(T.total));
+  /* opening figure: the pool against overburden, other KPIs held */
+  var xs=[],ys=[],o,s2;for(o=80;o<=115;o++){s2=clone(S);s2.kpi.ob=o/100;xs.push(o);ys.push(poolOf(s2,R.op.v,R.me.v).mis);}
+  var gi=xs.indexOf(90),gate=ys[gi]-ys[gi-1],bi=-1,br0=0,br1=0;
+  for(o=1;o<xs.length;o++){var sa=clone(S),sb=clone(S);sa.kpi.ob=xs[o-1]/100;sb.kpi.ob=xs[o]/100;var ra=basicRate(projPerf(sa)),rb=basicRate(projPerf(sb));if(ra!==rb){bi=o;br0=ra;br1=rb;break;}}
+  var cur=Math.round(S.kpi.ob*100);
+  $('in-big').innerHTML=R.pool.mis>=1e6?'<span class="cur">Rp</span>'+nf(R.pool.mis/1e6,1)+'<small>million a month</small>':rp(R.pool.mis)+'<small>a month</small>';
+  $('in-cap').innerHTML='MIS pool for Site Alfa with overburden at '+cur+'% of plan. Slipping under the 90% gate takes '+rpm(gate)+' off the pool'+(bi>0?'; at '+xs[bi]+'% overburden, project performance '+(br1>br0?(br1===2500000?'reaches 100%':'passes 85%'):'drops a band')+' and the basic rate goes from '+rp(br0)+' to '+rp(br1)+'.':'.');
+  var cv=$('in-cliff'),g=sizeCanvas(cv),cx=g.x,cw=g.w,ch=g.h,pd={l:40,r:10,t:24,b:28},ink=getComputedStyle(cv).color;
+  cx.clearRect(0,0,cw,ch);
+  var mxv=Math.max.apply(null,ys)/1e6,stp=mxv>400?100:(mxv>200?50:25),topv=Math.max(stp,Math.ceil(mxv/stp)*stp);
+  var X=function(v){return pd.l+(v-80)/35*(cw-pd.l-pd.r);},Y=function(v){return ch-pd.b-(v/1e6)/topv*(ch-pd.t-pd.b);};
+  cx.font='12px Jost, Arial, sans-serif';cx.lineWidth=1;cx.textBaseline='middle';
+  for(var tv=0;tv<=topv+1e-9;tv+=stp){var yy=Y(tv*1e6);cx.strokeStyle='rgba(20,22,27,.16)';cx.beginPath();cx.moveTo(pd.l,yy);cx.lineTo(cw-pd.r,yy);cx.stroke();cx.fillStyle=ink;cx.textAlign='right';cx.fillText(nf(tv),pd.l-7,yy);}
+  cx.textAlign='left';cx.fillText('Rp million',0,8);
+  cx.textAlign='center';cx.textBaseline='alphabetic';[80,90,100,110].forEach(function(v){cx.fillText(v+'%',X(v),ch-6);});
+  cx.setLineDash([4,4]);cx.strokeStyle=ink;cx.beginPath();cx.moveTo(X(90),pd.t);cx.lineTo(X(90),ch-pd.b);cx.stroke();cx.setLineDash([]);
+  cx.textAlign='left';cx.fillStyle=ink;cx.fillText('90% gate',X(90)+5,pd.t+6);
+  cx.strokeStyle=ink;cx.lineWidth=2.6;cx.lineJoin='round';cx.beginPath();
+  for(o=0;o<xs.length;o++){var px=X(xs[o]),py=Y(ys[o]);if(!o)cx.moveTo(px,py);else{cx.lineTo(px,Y(ys[o-1]));cx.lineTo(px,py);}}
+  cx.stroke();
+  if(gate>0){cx.fillStyle='#b8321c';cx.font='600 12px Jost, Arial, sans-serif';cx.textAlign='right';cx.fillText('−'+(cw<460?'Rp '+nf(gate/1e6,1)+' m':rpm(gate)),X(90)-8,Y(ys[gi-1])+18);}
+  if(bi>0){cx.fillStyle=ink;cx.font='12px Jost, Arial, sans-serif';cx.textAlign='left';cx.fillText('basic rate steps up',X(xs[bi])+7,(Y(ys[bi])+Y(ys[bi-1]))/2+4);}
+  if(cur>=80&&cur<=115){var qx=X(cur),qy=Y(ys[cur-80]);cx.beginPath();cx.arc(qx,qy,7,0,6.2832);cx.fillStyle='#2747b3';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#fff';cx.stroke();}
+  var pl=R.pool;
+  var rpb=function(v){return Math.abs(v)>=1e6?'Rp '+nf(v/1e6,1)+'<small> million</small>':rp(v);};
+  $('in-pool').innerHTML='<div><b>'+rpb(pl.mis)+'</b><span>MIS pool: '+nf(R.op.v)+' operators at '+rp(pl.mo)+' and '+nf(R.me.v)+' mechanics at '+rp(pl.mm)+(pl.ty?', after the site tyre penalty':'')+'</span></div><div><b>'+rpb(pl.dwa)+'</b><span>days-without-accident pay</span></div><div><b>'+rpb(pl.mis+pl.dwa)+'</b><span>monthly cost</span></div>';
+  var ins,c0;
+  if(SC.in){var B=SC.in.before.R,k=SC.in.key;
+    if(k==='cliff'){c0=B.th.m.v-R.th.m.v;ins='Overburden 90% &rarr; 89%: overburden drops under the 90% gate and pays nothing. A digger and truck operator loses <b>'+rp(c0)+'</b>, and the site pool falls <b>'+rpm(B.pool.mis-R.pool.mis)+'</b> on one point of production. Between 90% and 95% the same point is worth <b>'+rpm(R.cliff>0&&S.kpi.ob>=0.9?R.cliff:(function(){var s2=clone(S);s2.kpi.ob=0.95;var a=poolOf(s2,R.op.v,R.me.v).mis;s2.kpi.ob=0.94;return a-poolOf(s2,R.op.v,R.me.v).mis;})())+'</b>. Where the gates sit decides where crews push hardest.';}
+    else if(k==='sp1')ins='One SP1 letter: this employee&rsquo;s MIS halves, '+arrow(rp(B.th.J),rp(R.th.J))+'. Days-without-accident pay is untouched, so the month goes '+arrow(rp(B.th.total),rp(R.th.total))+'.';
+    else if(k==='tyre')ins='One tyre failure under 3,000 hours anywhere on site takes 10% off every other employee&rsquo;s MIS and all of it from the operator whose unit failed. The site pool falls <b>'+rpm(B.pool.mis-R.pool.mis)+'</b>, which turns tyre care into everyone&rsquo;s business.';
+    else ins='No hazard report this month: this employee&rsquo;s MIS goes to zero, '+arrow(rp(B.th.J),rp(R.th.J))+', while days-without-accident pay stays. Safety reporting is priced above any single discipline breach.';}
+  else ins='A '+FN[S.fn].toLowerCase()+' earns <b>'+rp(T.J)+'</b> in MIS this month and <b>'+rp(T.D)+'</b> for '+nf(S.dwa)+' days without accident. Across the site, <b>'+nf(R.op.v)+'</b> operators and <b>'+nf(R.me.v)+'</b> mechanics draw <b>'+rpm(R.pool.mis)+'</b> in MIS. One point less overburden would cost <b>'+rpm(R.cliff)+'</b>.';
+  $('in-ins').innerHTML=ins;$('in-ins').classList.toggle('loss',!!SC.in);
+}
+$('in-proj').innerHTML=PROJ.map(function(x){return '<div><label for="k-'+x.k+'">'+x.n+' <output data-show="kpi.'+x.k+'" data-fmt="pct0"></output></label><input type="range" id="k-'+x.k+'" data-bind="kpi.'+x.k+'" data-scale="100" min="60" max="120"></div>';}).join('');
+$('c-fn').innerHTML=FN.map(function(n,i){return '<option value="'+i+'">'+n+'</option>';}).join('');
+
+/* ================= 07 averaging trap ================= */
+function renderTrap(){
+  var rows=S.tr,rs=rows.map(function(d){return d.s?d.r/d.s:0;}),avg=sum(rs)/rs.length,pool=sum(rows.map(function(d){return d.r;}))/Math.max(1,sum(rows.map(function(d){return d.s;})));
+  $('tr-t').querySelector('tbody').innerHTML=rows.map(function(d,i){return '<tr><td>'+d.n+'</td><td><input type="number" min="1" max="999" value="'+d.s+'" data-tri="'+i+'" data-trf="s" aria-label="'+d.n+' staff"></td><td><input type="number" min="0" max="999" value="'+d.r+'" data-tri="'+i+'" data-trf="r" aria-label="'+d.n+' replied"></td><td>'+pc(rs[i])+'</td></tr>';}).join('');
+  $('tr-avg').textContent=pc(avg);$('tr-pool').textContent=pc(pool);
+  $('tr-viz').innerHTML='<div class="mk-a" role="img" aria-label="Columns sized by department staff and filled to each response rate">'+rows.map(function(d,i){return '<div class="mk-c" style="flex:'+Math.max(d.s,0.001)+' 1 0"><i style="height:'+(rs[i]*100).toFixed(1)+'%"></i></div>';}).join('')
+    +'<span class="mk-l hon" style="bottom:'+(pool*100).toFixed(1)+'%"><em>'+pc(pool)+' honest rate</em></span><span class="mk-l avg" style="bottom:'+(avg*100).toFixed(1)+'%"><em>'+pc(avg)+' average of rates</em></span></div>';
+  var gap=(pool-avg)*100,ins;
+  if(SC.tr&&SC.tr.key==='catch')ins='Nine people in two small teams reply in full. The average jumps to <b>'+pc(avg)+'</b>; the honest rate only reaches <b>'+pc(pool)+'</b>. Each department counts once in the average, so Legal&rsquo;s five people weigh as much as Operations&rsquo; eighty-eight.';
+  else if(SC.tr&&SC.tr.key==='big')ins='Operations slips ten points. The honest rate falls to <b>'+pc(pool)+'</b>, while the average barely notices at <b>'+pc(avg)+'</b>, because the largest department is only a third of it.';
+  else ins='Averaging department rates gives <b>'+pc(avg)+'</b>; dividing all replies by all staff gives <b>'+pc(pool)+'</b>, a gap of '+nf(Math.abs(gap),1)+' points. In the real survey the same mistake understated a 58% response rate as 55%.';
+  $('tr-ins').innerHTML=ins;
+}
+$('tr-t').addEventListener('input',function(e){var el=e.target;if(!el.dataset.tri)return;var v=Number(el.value);if(el.value===''||isNaN(v))return;var d=S.tr[Number(el.dataset.tri)];d[el.dataset.trf]=Math.max(0,Math.round(v));if(d.r>d.s)d.r=d.s;clearScn('tr');
+  var tb=$('tr-t').querySelector('tbody'),pos=el.selectionStart;renderTrap();var n=tb.querySelector('[data-tri="'+el.dataset.tri+'"][data-trf="'+el.dataset.trf+'"]');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(_){}}});
+
+/* ================= binding ================= */
+function sync(){
+  qa('[data-bind]').forEach(function(el){var sc=Number(el.dataset.scale||1),v=getp(S,el.dataset.bind),val=el.tagName==='SELECT'?String(v):String(Math.round(v*sc*1000)/1000);
+    if(el===document.activeElement&&el.type==='number')return;if(el.value!==val)el.value=val;});
+  qa('[data-show]').forEach(function(el){var v=getp(S,el.dataset.show),f=el.dataset.fmt;el.textContent=f==='pct0'?Math.round(v*100)+'%':f==='pp'?Math.round(v*100)+' pp':f==='yr'?v+' yr':v;});
+}
+document.addEventListener('input',function(e){var el=e.target;if(!el.dataset||!el.dataset.bind)return;if(el.value==='')return;var sc=Number(el.dataset.scale||1),v=Number(el.value);if(isNaN(v))return;
+  if(el.min!==''&&v<Number(el.min))return;if(el.max!==''&&v>Number(el.max))return;setp(S,el.dataset.bind,v/sc);
+  if(['small','med','big'].indexOf(el.dataset.bind)>=0&&S.small+S.med+S.big>0)MIX=[S.small,S.med,S.big];
+  var ent=el.closest('.entry'),map={manpower:'mp',workforce:'wf',incentive:'in','business-process':'bp'};if(ent&&map[ent.id])clearScn(map[ent.id]);
+  if(el.dataset.bind.indexOf('bpw.')===0){var id=el.id;renderBP();var n=$(id);if(n){n.focus();}return;}
+  renderAll();});
+
+function renderAll(){var R=compute(S);renderHero(R);renderMP(R);renderWF(R);renderIN(R);renderJD(R);sync();}
+function repaint(){renderAll();drawReal();}
+(function(){var hd=qa('.anat thead th').map(function(th){return th.textContent;});qa('.anat tbody tr').forEach(function(tr){Array.prototype.forEach.call(tr.cells,function(td,i){td.setAttribute('data-l',hd[i]||'');});});})();
+renderTree();renderBP();renderTrap();renderAll();drawReal();
+setTimeout(function(){$('picto').classList.remove('anim');},1900);
+var rt,lastW=window.innerWidth;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(window.innerWidth!==lastW){lastW=window.innerWidth;repaint();}},150);});
+if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',repaint);}
+var themeWatch=new MutationObserver(repaint);themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(repaint);
+
+/* ================= the chain follows the reader ================= */
+(function(){
+  var sc=document.querySelector('#chain .in'),map={};
+  qa('#chain a[href^="#"]').forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if(!('IntersectionObserver' in window))return;
+  var chainWatch=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];
+    qa('#chain a.on').forEach(function(x){if(x!==a)x.classList.remove('on');});
+    if(!a)return;a.classList.add('on');
+    if(sc.scrollWidth>sc.clientWidth){var ar=a.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(ar.left<sr.left||ar.right>sr.right)sc.scrollBy({left:ar.left-sr.left-16,behavior:'smooth'});}
+  });},{rootMargin:'-40% 0px -55% 0px'});
+  qa('main .entry,#approach,#credentials').forEach(function(s){chainWatch.observe(s);});
+})();
+})();
+</script>
+
+</body>
+</html>
