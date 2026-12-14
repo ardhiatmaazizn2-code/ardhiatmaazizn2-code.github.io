@@ -956,6 +956,19 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
 :root[data-theme=dark] .outc{border-left-color:var(--cl)}
 :root[data-theme=dark] .outc-l{color:var(--cl)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .outc{border-left-color:var(--cl)}:root:not([data-theme=light]) .outc-l{color:var(--cl)}}
+/* unit charts: one square per unit, grouped and labelled */
+.units{display:grid;gap:12px;margin:22px 0 0;color:var(--cl)}
+.fc .units{color:#fff}
+.units .ur{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 16px;align-items:start}
+.units.uc .ur{grid-template-columns:minmax(0,6.5em) minmax(0,1fr)}
+.units .ul{font-family:var(--sans);font-size:13px;line-height:1.35;color:var(--ink2)}
+.units .ul b{display:block;font-weight:600;color:var(--ink)}
+.fc .units .ul{color:var(--on2)}
+.fc .units .ul b{color:#fff}
+.units .us{display:flex;flex-wrap:wrap;gap:3px;padding-top:3px}
+.units.ub .us{max-width:179px}
+.units .us i{width:11px;height:11px;background:currentColor;flex:none}
+@media (max-width:520px){.units .ur,.units.uc .ur{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 </head>
@@ -1184,7 +1197,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   <figure class="ofig fw">
    <p class="big">78<small>sections</small></p>
    <p class="cap">In the group, on one business process standard, counted on 14 December 2026</p>
-   <div class="cv"><canvas id="bp-real" class="dotf" role="img" aria-label="78 filled squares, one for each section on the standard"></canvas></div>
+   <div class="units ub" role="img" aria-label="78 sections by company. Mitrabara Adiperdana Tbk, 39 sections in 12 divisions; Malinau Hijau Lestari, 18 sections in 5 divisions; Mitra Solar Radians, 7 sections in 5 divisions; Mitra Muda Makmur, 6 sections in 2 divisions; Mitradelta Bahari Pratama, 6 sections in 2 divisions; Mitrajasa Sentosa Cemerlang, 2 sections in 1 division."><div class="ur"><span class="ul"><b>Mitrabara Adiperdana Tbk</b>39 sections, 12 divisions</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Malinau Hijau Lestari</b>18 sections, 5 divisions</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Mitra Solar Radians</b>7 sections, 5 divisions</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Mitra Muda Makmur</b>6 sections, 2 divisions</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Mitradelta Bahari Pratama</b>6 sections, 2 divisions</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Mitrajasa Sentosa Cemerlang</b>2 sections, 1 division</span><span class="us"><i></i><i></i></span></div></div>
    <dl class="facts"><div><dt>6</dt><dd>Companies on the standard</dd></div><div><dt>27</dt><dd>Divisions in those companies</dd></div></dl>
    <figcaption class="src">Real: the group&rsquo;s business process monitoring of 14 December 2026; each square is one section. The audit below runs on the invented Site Alfa: the same 13 sections the KPI tree uses in step 3 and the same positions on the list in step 4.</figcaption>
   </figure>
@@ -1249,8 +1262,8 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   <figure class="ofig fc">
    <p class="big">6<small>companies</small></p>
    <p class="cap">On one KPI tree standard, from corporate down to every section</p>
-   <div class="cv"><canvas id="k-real" class="dotf" role="img" aria-label="78 filled squares, one for each section on the standard"></canvas></div>
-   <figcaption class="src">Real: six companies, 27 divisions and 78 sections on one standard, counted on 14 December 2026. Each square is one section.</figcaption>
+   <div class="units uc" role="img" aria-label="The KPI tree standard from the group down: 1 group, 6 companies, 27 divisions and 78 sections."><div class="ur"><span class="ul"><b>Group</b>1</span><span class="us"><i></i></span></div><div class="ur"><span class="ul"><b>Companies</b>6</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Divisions</b>27</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="ur"><span class="ul"><b>Sections</b>78</span><span class="us"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+   <figcaption class="src">Real: six companies, 27 divisions and 78 sections on one standard, counted on 14 December 2026. Each square is one unit at its level.</figcaption>
   </figure>
  </div>
  <section class="sheet" aria-labelledby="sh1">
@@ -2033,7 +2046,7 @@ function dotf(id,n,fill,cols,g,maxS,round){
     if(round){x.beginPath();x.arc(cx+s/2,cy+s/2,i<fill?s/2:s/2-.6,0,6.2832);if(i<fill)x.fill();else{x.globalAlpha=.5;x.stroke();x.globalAlpha=1;}}
     else if(i<fill)x.fillRect(cx,cy,s,s);else{x.globalAlpha=.55;x.strokeRect(cx+.5,cy+.5,s-1,s-1);x.globalAlpha=1;}}
 }
-function drawReal(){dotf('k-real',78,78,13,4,28,false);dotf('bp-real',78,78,13,4,28,false);dotf('tr-real',540,312,36,3,10,true);}
+function drawReal(){dotf('tr-real',540,312,36,3,10,true);}
 
 /* ================= 01 KPI tree ================= */
 var TREE={id:'site',nm:'Site Alfa',kp:'EBITDA margin',tv:'&ge; 27.8%',ps:'F',ch:[
