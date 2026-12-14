@@ -768,7 +768,11 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
 
 /* images that cannot load keep a quiet tinted frame */
 .rd-noimg img{visibility:hidden}
-.rd-noimg{background:linear-gradient(135deg,var(--tint),var(--line2))}
+/* where a photo cannot load (the claude.ai viewer blocks outside images), the frame shows drawn line work instead */
+.rd-arch.rd-noimg{background:repeating-radial-gradient(circle at 50% 112%,transparent 0 26px,color-mix(in srgb,var(--c) 22%,transparent) 26px 27.5px),radial-gradient(circle at 50% 112%,color-mix(in srgb,var(--c) 30%,transparent),transparent 62%),linear-gradient(170deg,var(--tint),var(--line2))}
+.rd-ph.rd-noimg{background:repeating-linear-gradient(135deg,transparent 0 15px,color-mix(in srgb,var(--c) 16%,transparent) 15px 16px),linear-gradient(135deg,var(--tint),var(--line2))}
+.rd-card:nth-child(2) .rd-ph.rd-noimg{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 13px,color-mix(in srgb,var(--c) 18%,transparent) 13px 14px),linear-gradient(135deg,var(--tint),var(--line2))}
+.rd-card:nth-child(3) .rd-ph.rd-noimg{background:repeating-linear-gradient(90deg,transparent 0 22px,color-mix(in srgb,var(--c) 15%,transparent) 22px 23px),repeating-linear-gradient(0deg,transparent 0 22px,color-mix(in srgb,var(--c) 15%,transparent) 22px 23px),linear-gradient(135deg,var(--tint),var(--line2))}
 
 @media (max-width:999px){
  .rd-bar ul{display:none}
@@ -793,6 +797,104 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
  .rd-act .rd-ci{grid-row:auto}
 }
 @media (prefers-reduced-motion:reduce){.rd-ci{transition:none}}
+
+/* ================= motion =================
+   One orchestrated opening (headline lines rise, the arch opens), then motion that follows the reader:
+   sections settle in as they arrive, line icons draw themselves, figures count up, photos settle,
+   the thread through the nine parts fills as you scroll, and the chain shows how far through the work you are.
+   Everything is off under prefers-reduced-motion, and nothing is hidden without JavaScript. */
+.js-anim .rv{opacity:0;transform:translate3d(0,30px,0);transition:opacity .8s cubic-bezier(.16,.84,.24,1) var(--d,0s),transform 1.05s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
+.js-anim .rv.rv-l{transform:translate3d(-36px,0,0)}
+.js-anim .rv.rv-s{transform:translate3d(0,24px,0) scale(.965)}
+.js-anim .rv.in{opacity:1;transform:none}
+.js-anim .rv-mask{clip-path:inset(0 0 100% 0);transform:translate3d(0,22px,0);transition:clip-path 1.05s cubic-bezier(.16,.84,.24,1) var(--d,0s),transform 1.05s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
+.js-anim .rv-mask.in{clip-path:inset(-.2em 0 -.2em 0);transform:none}
+
+/* opening: headline lines rise from behind a mask, the arch opens upward, the bar fades in */
+.rd-h1 .ln{display:block;overflow:hidden;padding:0 .04em .1em 0;margin-bottom:-.1em}
+.rd-h1 .ln>*{display:inline-block}
+.js-anim .rd-h1 .ln>*{transform:translate3d(0,108%,0);animation:rdLine 1.15s cubic-bezier(.16,.84,.24,1) forwards}
+.js-anim .rd-h1 .ln:nth-child(2)>*{animation-delay:.11s}
+.js-anim .rd-h1 .ln:nth-child(3)>*{animation-delay:.22s}
+@keyframes rdLine{to{transform:none}}
+.js-anim .rd-intro,.js-anim .rd-go{opacity:0;animation:rdFade .9s .55s cubic-bezier(.16,.84,.24,1) forwards}
+.js-anim .rd-go{animation-delay:.7s}
+.js-anim .rd-intro::before{transform:scaleX(0);transform-origin:left;animation:rdGrow .9s .5s cubic-bezier(.65,0,.35,1) forwards}
+.js-anim .rd-bar{opacity:0;animation:rdFade .8s .05s ease forwards}
+@keyframes rdFade{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes rdGrow{to{transform:scaleX(1)}}
+.js-anim .rd-arch{clip-path:inset(100% 0 0 0 round 999px 999px 28px 28px);animation:rdArch 1.4s .2s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes rdArch{to{clip-path:inset(0 0 0 0 round 999px 999px 28px 28px)}}
+.rd-arch img{transform:translate3d(0,calc(var(--py,0)*1px),0) scale(1.16);will-change:transform}
+.js-anim .rd-arch img{animation:rdSettle 2.2s .2s cubic-bezier(.16,.84,.24,1) both}
+@keyframes rdSettle{from{scale:1.18}to{scale:1}}
+.rd-go:hover .rd-ci svg{animation:rdBob .9s ease-in-out infinite}
+@keyframes rdBob{50%{transform:translate3d(0,4px,0)}}
+
+/* stats: the rule draws, numbers count up */
+.js-anim .rd-stats{border-top-color:transparent;position:relative}
+.js-anim .rd-stats::before{content:"";position:absolute;left:0;right:0;top:-1px;border-top:1px solid var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+.js-anim .rd-stats.in::before{transform:scaleX(1)}
+
+/* what I do: line icons draw themselves */
+.js-anim .rd-pillars svg *{stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) calc(var(--d,0s) + .2s)}
+.js-anim .rd-pillars li.in svg *{stroke-dashoffset:0}
+
+/* work cards: photos settle as the card scrolls in, cards lift under the pointer */
+.rd-ph{overflow:hidden}
+.rd-ph img{transform:scale(calc(1.16 - .16 * var(--sp,1)));transform-origin:50% 60%;will-change:transform}
+.rd-card{transition:transform .55s cubic-bezier(.16,.84,.24,1),box-shadow .55s cubic-bezier(.16,.84,.24,1),opacity .8s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
+.rd-card.in:hover{transform:translate3d(0,-6px,0);box-shadow:0 22px 44px -28px rgba(23,27,24,.45)}
+.js-anim .rd-parts li{opacity:0;transform:translate3d(0,10px,0);transition:opacity .6s ease,transform .7s cubic-bezier(.16,.84,.24,1)}
+.js-anim .rd-card.in .rd-parts li{opacity:1;transform:none}
+.js-anim .rd-card.in .rd-parts li:nth-child(1){transition-delay:.25s}
+.js-anim .rd-card.in .rd-parts li:nth-child(2){transition-delay:.35s}
+.js-anim .rd-card.in .rd-parts li:nth-child(3){transition-delay:.45s}
+.js-anim .rd-card.in .rd-parts li:nth-child(4){transition-delay:.55s}
+.js-anim .rd-n{transform:scale(0);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.js-anim .rd-card.in .rd-n{transform:scale(1);transition-delay:inherit}
+.rd-act .rd-ci svg{transition:transform 1.4s cubic-bezier(.65,0,.35,1) .3s}
+.js-anim .rd-act.in .rd-ci svg{transform:rotate(-360deg)}
+
+/* try it: contour lines drift behind the instrument */
+.rd-try{position:relative;overflow:hidden}
+.rd-try>.in{position:relative}
+.rd-topo{position:absolute;left:0;top:-18%;width:100%;height:136%;color:#fff;opacity:.09;pointer-events:none;transform:translate3d(0,calc(var(--ty,0)*1px),0);will-change:transform}
+
+/* the thread through nine parts fills as you read it */
+.thread{position:relative}
+.thread::after{content:"";position:absolute;left:15px;top:30px;width:2px;height:calc((100% - 60px) * var(--tp,0));background:var(--c);border-radius:2px;pointer-events:none}
+.thread .tn{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
+.js-anim .thread li .tn{transform:scale(.82)}
+.js-anim .thread li.lit .tn{transform:scale(1);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 16%,transparent)}
+
+/* the chain shows how far through the nine parts you are */
+.rd-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--c);transform:scaleX(var(--cp,0));transform-origin:left;pointer-events:none}
+:root[data-theme=dark] .rd-prog{background:var(--cl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rd-prog{background:var(--cl)}}
+
+/* strategic plan steps draw in order; how-I-work rules draw their top line */
+.js-anim .pline li{opacity:0;transform:translate3d(-14px,0,0);transition:opacity .6s ease,transform .8s cubic-bezier(.16,.84,.24,1)}
+.js-anim .ofig.in .pline li{opacity:1;transform:none}
+.js-anim .ofig.in .pline li:nth-child(2){transition-delay:.12s}
+.js-anim .ofig.in .pline li:nth-child(3){transition-delay:.24s}
+.js-anim .ofig.in .pline li:nth-child(4){transition-delay:.36s}
+.js-anim .ofig.in .pline li:nth-child(5){transition-delay:.48s}
+.js-anim .rules li{border-top-color:transparent;position:relative}
+.js-anim .rules li::before{content:"";position:absolute;left:0;right:0;top:-1px;border-top:1px solid var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.65,0,.35,1) var(--d,0s)}
+.js-anim .rules li.in::before{transform:scaleX(1)}
+
+/* contact band: a slow light follows the reader */
+.rd-cta{position:relative;overflow:hidden}
+.rd-cta::before{content:"";position:absolute;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;left:calc(var(--cx,.5) * 100% - 30vw);top:-30vw;background:radial-gradient(circle,rgba(232,184,74,.16),transparent 62%);pointer-events:none}
+.rd-cta .in{position:relative}
+
+@media (prefers-reduced-motion:reduce){
+ .rd-arch img,.rd-ph img,.rd-topo{transform:none!important;animation:none!important}
+ .rd-card,.rd-card.in:hover{transform:none!important;transition:none}
+ .rd-go:hover .rd-ci svg{animation:none}
+}
+@media print{.js-anim .rv,.js-anim .rv-mask,.js-anim .rd-parts li,.js-anim .pline li{opacity:1!important;transform:none!important;clip-path:none!important}}
 
 </style>
 </head>
@@ -820,7 +922,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
   </nav>
   <div class="rd-hero">
    <div>
-    <h1 class="rd-h1">From strategy<br> to structure<br> <em>to the job.</em></h1>
+    <h1 class="rd-h1"><span class="ln"><span>From strategy</span> </span><span class="ln"><span>to structure</span> </span><span class="ln"><em>to the job.</em></span></h1>
     <p class="rd-intro">I&rsquo;m <b>Ardhiatma Aziz Nugraha</b>, a business strategy, planning and organization development specialist in Jakarta. I build the management system a company runs on, then the instruments that check whether it is followed.</p>
     <a class="rd-go" href="#work"><span class="rd-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>See the work</a>
    </div>
@@ -895,7 +997,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
  <a class="rd-act" href="#performance-review"><span class="rd-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg></span><b>Act: PICA</b><span>Each missed KPI gets a cause, an action, an owner and a date, and next year&rsquo;s strategic plan opens with them. The cycle then starts again at step 1.</span></a>
  <p class="rd-scope">Scope at PT Mitrabara Adiperdana Tbk (IDX: MBAP): <b>7</b> entities and <b>1,253</b> employees, from the company employee list of 31 August 2026; the group publishes both kinds of figure in its annual report. Apart from these and the count of companies on one KPI tree standard, every number on this page is dummy data or an invented example, and each one is marked as such. The methods are the ones I built.</p>
 </div></section>
-<section class="rd-try band" id="try" aria-labelledby="try-h"><div class="in">
+<section class="rd-try band" id="try" aria-labelledby="try-h"><svg class="rd-topo" aria-hidden="true" focusable="false"><use href="#topo"/></svg><div class="in">
  <p class="rd-kick">Try it</p>
  <h2 id="try-h" class="rd-h2">Move one number and watch every model answer</h2>
   <div class="inst">
@@ -927,6 +1029,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
   </ol>
   <p class="more"><a href="#approach">How I work</a><a href="#credentials">Credentials</a></p>
  </div>
+<span class="rd-prog" aria-hidden="true"></span>
 </nav>
 <section class="band align" id="alignment" aria-labelledby="al-h"><div class="in">
  <div class="alhead">
@@ -1487,6 +1590,99 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
 <script>
 (function(){function bad(i){var f=i.closest('figure');if(f)f.classList.add('rd-noimg');}
 document.querySelectorAll('img[data-rd]').forEach(function(i){if(i.complete&&!i.naturalWidth)bad(i);else i.addEventListener('error',function(){bad(i);});});})();
+</script>
+<script>
+(function(){
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  if((mq&&mq.matches)||!('IntersectionObserver' in window)||!('requestAnimationFrame' in window))return;
+  var root=document.documentElement;root.classList.add('js-anim');
+
+  function init(){
+    /* 1. what settles in as it arrives: selector, classes, stagger step in seconds */
+    var groups=[
+      ['.rd-stats','rv',0],['.rd-stats li','rv',.12],
+      ['.rd-kick','rv',0],['.rd-h2','rv-mask',0],['.rd-split>p','rv',.15],['.rd-sechead .rd-more','rv',.1],
+      ['.rd-pillars li','rv',.14],['.rd-card','rv',.14],['.rd-act','rv',0],['.rd-scope','rv',0],
+      ['.rd-try .lbox','rv rv-l',0],['.rd-try .site','rv',.15],
+      ['.alhead h2','rv-mask',0],['.al-lede','rv',.1],['.align .tbar','rv',.1],
+      ['.entry .step','rv',0],['.entry h2','rv-mask',.05],['.entry .when','rv',.1],['.entry .txt>p','rv',.08],
+      ['.entry .ofig','rv rv-s',.1],['.entry .sheet','rv',0],
+      ['#approach h2','rv-mask',0],['.rules li','rv',.1],
+      ['#experience .rd-emp','rv',0],['.rd-roles li','rv',.08],
+      ['#credentials h2','rv-mask',0],['.cgrid>section','rv',.12],['.edu','rv',0],
+      ['.rd-cta h2','rv-mask',0],['.rd-cta p','rv',.15],['.rd-btns','rv',.25]
+    ];
+    groups.forEach(function(g){
+      var seen=new Map();
+      document.querySelectorAll(g[0]).forEach(function(el){
+        var p=el.parentElement,i=seen.get(p)||0;seen.set(p,i+1);
+        g[1].split(' ').forEach(function(c){el.classList.add(c);});
+        if(g[2])el.style.setProperty('--d',(Math.min(i,6)*g[2]).toFixed(2)+'s');
+      });
+    });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);reveal(el);});
+    },{rootMargin:'0px 0px -9% 0px',threshold:0});
+    document.querySelectorAll('.rv,.rv-mask').forEach(function(el){io.observe(el);});
+    /* anything that takes keyboard focus is shown at once */
+    document.addEventListener('focusin',function(e){
+      var t=e.target;while(t&&t.closest){var r=t.closest('.rv:not(.in),.rv-mask:not(.in)');if(!r)break;r.classList.add('in');reveal(r);t=r.parentElement;}
+    });
+
+    /* 2. line icons draw themselves */
+    document.querySelectorAll('.rd-pillars svg').forEach(function(svg){
+      svg.querySelectorAll('path,circle,rect').forEach(function(p){try{p.style.setProperty('--len',Math.ceil(p.getTotalLength())+1);}catch(x){}});
+    });
+
+    /* 3. figures that never change count up once */
+    var cu=[].slice.call(document.querySelectorAll('.rd-stats b,.ofig .big:not([id])'));
+    cu.forEach(function(el){el.setAttribute('data-cu','');});
+    function reveal(el){
+      var list=el.hasAttribute&&el.hasAttribute('data-cu')?[el]:[].slice.call(el.querySelectorAll?el.querySelectorAll('[data-cu]'):[]);
+      list.forEach(countUp);
+    }
+    function countUp(el){
+      if(el.__cu)return;el.__cu=1;
+      var tn=null,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);
+      while(w.nextNode()){if(/\d/.test(w.currentNode.nodeValue)){tn=w.currentNode;break;}}
+      if(!tn)return;
+      var txt=tn.nodeValue,m=txt.match(/\d[\d,]*/);if(!m)return;
+      var target=parseInt(m[0].replace(/,/g,''),10);if(!(target>1))return;
+      var pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length),comma=m[0].indexOf(',')>=0,t0=null,dur=Math.min(1600,700+target*0.6);
+      function fmt(v){var s=String(v);return comma?s.replace(/\B(?=(\d{3})+(?!\d))/g,','):s;}
+      function step(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);
+        tn.nodeValue=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step);else tn.nodeValue=txt;}
+      tn.nodeValue=pre+fmt(0)+post;requestAnimationFrame(step);
+    }
+
+    /* 4. motion tied to scrolling */
+    var arch=document.querySelector('.rd-arch'),archImg=arch&&arch.querySelector('img'),
+        cards=[].slice.call(document.querySelectorAll('.rd-ph img')),
+        thread=document.getElementById('thread'),prog=document.querySelector('.rd-prog'),
+        entries=[].slice.call(document.querySelectorAll('main .entry')),
+        tryb=document.getElementById('try'),topo=document.querySelector('.rd-topo'),
+        cta=document.querySelector('.rd-cta'),ticking=false;
+    function clamp(v){return v<0?0:v>1?1:v;}
+    function frame(){
+      ticking=false;var vh=innerHeight||800,r,p;
+      if(archImg){r=arch.getBoundingClientRect();if(r.bottom>0&&r.top<vh)archImg.style.setProperty('--py',(-r.top*0.07).toFixed(1));}
+      cards.forEach(function(img){r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;img.style.setProperty('--sp',clamp((vh-r.top)/(vh*0.85)).toFixed(3));});
+      if(thread){r=thread.getBoundingClientRect();var mid=vh*0.62;
+        thread.style.setProperty('--tp',clamp((mid-r.top-30)/Math.max(1,r.height-60)).toFixed(4));
+        [].forEach.call(thread.children,function(li){li.classList.toggle('lit',li.getBoundingClientRect().top+18<mid);});}
+      if(prog&&entries.length){var a=entries[0].getBoundingClientRect().top,z=entries[entries.length-1].getBoundingClientRect().bottom;
+        prog.style.setProperty('--cp',clamp((vh*0.35-a)/Math.max(1,z-a)).toFixed(4));}
+      if(topo&&tryb){r=tryb.getBoundingClientRect();if(r.bottom>0&&r.top<vh)topo.style.setProperty('--ty',(r.top*0.22).toFixed(1));}
+      if(cta){r=cta.getBoundingClientRect();if(r.bottom>0&&r.top<vh)cta.style.setProperty('--cx',(0.2+0.6*clamp((vh-r.top)/(vh+r.height))).toFixed(3));}
+    }
+    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+    addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-th]'))requestAnimationFrame(frame);});
+    frame();
+    if(mq&&mq.addEventListener)mq.addEventListener('change',function(ev){if(ev.matches){root.classList.remove('js-anim');}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 
 <script>
