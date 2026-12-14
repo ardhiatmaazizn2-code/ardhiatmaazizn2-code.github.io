@@ -1614,7 +1614,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <p class="when">Organization Development Specialist, continued in the Strategic Management Office</p>
    <div class="txt">
     <p>An earlier design covered operators only and priced their work on hour-meter rates. The scheme I built for PT Mitra Muda Makmur, the group&rsquo;s mining contractor, covers every non-staff position at a site, from operators and mechanics to helpers and administrators. It scores the project on five KPIs, weights the KPIs differently for each of five functions, and pays a KPI only past its gate. An award for days without accident comes on top; killing points for absence, lateness, warning letters, missing hazard reports and tire failure come off.</p>
-    <p>The company does not publish incentive rates or pay, so this step shows what the scheme covers and how far it has got.</p>
+    <p>Rates and pay are left out of this page, so this step shows what the scheme covers and how far it has got.</p>
    <p class="outc"><span class="outc-l">Status</span>September 2026: the calculation workbook, at version 0.6.6, has run one full month on dummy data built from the site&rsquo;s production plan, with all 57 required inputs filled. A fill-in guide and a recorded demo go with it.</p>
 </div>
   </div>
@@ -1638,7 +1638,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    </ol>
    <p class="stp"><i>1</i>What each function is scored on</p>
    <div class="scroll"><table class="covt"><thead><tr><th>Function</th><th>Positions</th><th>KPIs it is scored on</th></tr></thead><tbody><tr><td>Digger and truck operator</td><td data-label="Positions">2</td><td data-label="KPIs it is scored on">Overburden, coal, fuel ratio, physical availability, zero lost time injury and fatality, individual performance</td></tr><tr><td>Operator support</td><td data-label="Positions">8</td><td data-label="KPIs it is scored on">Overburden, coal, digger and truck productivity, fuel ratio, physical availability, zero lost time injury and fatality, individual performance</td></tr><tr><td>Asset tradesman 1 and 2</td><td data-label="Positions">3</td><td data-label="KPIs it is scored on">Overburden, coal, digger and truck productivity, fuel ratio, attendance, physical availability, zero lost time injury and fatality</td></tr><tr><td>Asset tradesman 3</td><td data-label="Positions">4</td><td data-label="KPIs it is scored on">The same KPIs as asset tradesman 1 and 2</td></tr><tr><td>Support</td><td data-label="Positions">25</td><td data-label="KPIs it is scored on">Overburden, coal, digger and truck productivity, fuel ratio, attendance, physical availability, zero lost time injury and fatality</td></tr><tr class="out"><td>Five functions</td><td data-label="Positions">42</td><td data-label="KPIs it is scored on">Five project KPIs, weighted by function, then killing points</td></tr></tbody></table></div>
-   <p class="note">Sources: my earlier operator incentive deck, and the incentive workbook, version 0.6.6 of September 2026, for everything else. Weights, gates, rates and pay are left out because the company does not publish them.</p>
+   <p class="note">Sources: my earlier operator incentive deck, and the incentive workbook, version 0.6.6 of September 2026, for everything else. Weights, gates, rates and pay are left out.</p>
   </div>
  </section>
 </div></article>
@@ -2389,7 +2389,7 @@ function renderThread(R){
     'The hauling group leader sits on the position list at the group leader level; the job description takes “Dispatch trucks” from the process RACI and its KPI from the tree.',
     'At '+pc(S.pa,0)+' availability, '+nf(u)+' units on a '+rost+' roster need '+L(nf(R.op.v))+' operators and '+L(nf(R.me.v))+' mechanics.',
     'At '+pc(S.exit,0)+' exits a year and no hiring, the site is '+L(nf(sh),sh>0)+' short within '+yrs+'.',
-    'Overburden is one of the five project KPIs the incentive scheme scores, and a KPI under its gate pays nothing. Rates and amounts stay inside the company.',
+    'Overburden is one of the five project KPIs the incentive scheme scores, and a KPI under its gate pays nothing. Rates and amounts are left out.',
     miss?'At '+L(pc(ob,0),true)+' of plan, overburden misses its target, so the monthly review asks for a PICA.':'At '+L(pc(ob,0))+' of plan, overburden is on target, so no PICA is due this month.',
     'If the Mining Department scores below the index target, it gets its own top-three problem list, an owner and a monthly follow-up.',
     miss?'The PICA names the cause, confirmed with the Pit A owner, the action, the owner and the date. Next year’s strategic plan opens with it.':'Nothing to close this month. Set overburden under 100% in the Site Alfa instrument above and watch the chain change.'],
