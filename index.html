@@ -699,7 +699,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
 /* ---------- the work: three phase cards and the act strip ---------- */
 .rd-cards{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto;gap:24px;margin-top:40px}
 .rd-card{display:grid;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.rd-card.rd-big{grid-row:span 2;grid-template-rows:minmax(240px,320px) auto}
+.rd-card.rd-big{grid-row:span 2;grid-template-rows:minmax(260px,1fr) auto}
 .rd-card:not(.rd-big){grid-template-columns:minmax(0,190px) minmax(0,1fr)}
 .rd-ph{margin:0;background:var(--line2);position:relative;min-height:180px}
 .rd-cbody{padding:28px 28px 20px}
@@ -777,7 +777,7 @@ h1,h2,h3,h4,h5{font-weight:700;letter-spacing:-.02em}
  .rd-split{grid-template-columns:minmax(0,1fr);align-items:start}
  .rd-split>p{padding-left:20px}
  .rd-cards{grid-template-columns:minmax(0,1fr)}
- .rd-card.rd-big{grid-row:auto}
+ .rd-card.rd-big{grid-row:auto;grid-template-rows:260px auto}
 }
 @media (max-width:760px){
  .rd-stats,.rd-pillars{grid-template-columns:minmax(0,1fr)}
