@@ -310,7 +310,7 @@ details.dd summary b{color:var(--ink);font-weight:600}
 .mbar i{display:block;height:100%;background:var(--c)}
 @media (max-width:760px){.mbar{display:none}.bpt{min-width:520px}}
 .pill{font-size:13px;font-weight:500;padding:3px 10px;border:1.5px solid currentColor;white-space:nowrap;border-radius:999px}
-.pill.Lengkap{color:var(--cl)}.pill.Hampirlengkap{color:var(--ink)}.pill.Sebagian,.pill.Minim,.pill.AwalDraft{color:var(--rt)}
+.pill.Complete{color:var(--cl)}.pill.Nearlycomplete{color:var(--ink)}.pill.Partial,.pill.Minimal,.pill.Earlydraft{color:var(--rt)}
 .wts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;font-family:var(--sans);font-size:13px;margin:0 0 24px}
 .wts div{margin:0}
 .wts label{display:block;color:var(--ink2);font-weight:600;margin-bottom:4px}
@@ -1144,7 +1144,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <p class="rd-phase">Plan<span>Steps 1 to 3</span></p>
     <h3 id="ph-plan">Set the Direction and the Work</h3>
     <ol class="rd-parts">
-    <li><a href="#strategic-plan"><span class="rd-n">1</span><b>Strategic Plan</b><span>Corporate KPIs worked back from what shareholders expect, approved at the Raker, the annual work meeting</span></a></li>
+    <li><a href="#strategic-plan"><span class="rd-n">1</span><b>Strategic Plan</b><span>Corporate KPIs worked back from what shareholders expect, approved at the annual planning meeting</span></a></li>
     <li><a href="#business-process"><span class="rd-n">2</span><b>Business Process</b><span>Every process document scored against a published rule set</span></a></li>
     <li><a href="#kpi-tree"><span class="rd-n">3</span><b>KPI Tree</b><span>One standard from corporate down to each person&rsquo;s IPPA, in <strong>6</strong> companies</span></a></li>
     </ol>
@@ -1169,7 +1169,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <p class="rd-phase">Check, Then Act<span>Steps 7 to 9</span></p>
     <h3 id="ph-check">Read the Results, Listen, Then Pay</h3>
     <ol class="rd-parts">
-    <li><a href="#performance-review"><span class="rd-n">7</span><b>Performance Review</b><span>A department&rsquo;s KPIs read each month against its Raker commitment</span></a></li>
+    <li><a href="#performance-review"><span class="rd-n">7</span><b>Performance Review</b><span>A department&rsquo;s KPIs read each month against what it committed in the annual plan</span></a></li>
     <li><a href="#engagement"><span class="rd-n">8</span><b>Engagement</b><span>Every department scored against one index target</span></a></li>
     <li><a href="#incentive"><span class="rd-n">9</span><b>Incentive</b><span>Pay on what each crew controls, not on hours alone</span></a></li>
     </ol>
@@ -1228,9 +1228,9 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <h2>Corporate KPIs Worked Back from What Shareholders Expect, Not Added Up from Below</h2>
    <p class="when">Strategic Management Office Specialist, Sep 2026 to now</p>
    <div class="txt">
-    <p>Each company in the group writes a strategic plan every year. It starts from an internal and external reading: PESTEL, Porter’s five forces, SWOT and TOWS, and a portfolio map across the business pillars. From there come a destination statement with three- and five-year milestones, a strategy map on the four Balanced Scorecard perspectives, the corporate KPIs, and strategic initiatives for the KPIs that are important and hard to reach. The plans are approved at the Raker, the group&rsquo;s annual work meeting, and next year&rsquo;s plan opens with this year&rsquo;s results and PICA.</p>
+    <p>Each company in the group writes a strategic plan every year. It starts from an internal and external reading: PESTEL, Porter’s five forces, SWOT and TOWS, and a portfolio map across the business pillars. From there come a destination statement with three- and five-year milestones, a strategy map on the four Balanced Scorecard perspectives, the corporate KPIs, and strategic initiatives for the KPIs that are important and hard to reach. The plans are approved at the group&rsquo;s annual planning meeting, and next year&rsquo;s plan opens with this year&rsquo;s results and PICA.</p>
     <p>My part is keeping the targets honest. A corporate KPI starts from the return shareholders expect, the long-term plan and the annual budget, then gets worked back into drivers that operations can move. Adding up the directors’ own commitments gives a safe, low number, so I use that sum only as a cross-check. I wrote the manual for the facilitators in the Strategic Management Office who run this, and before a plan cascades I test it in both directions: every destination must be carried by an objective, and every KPI must serve a destination.</p>
-   <p class="outc"><span class="outc-l">Status</span>December 2026: the 2027 strategic plans of all seven companies, and the group&rsquo;s own plan, have been through the Pra Raker, the review held before the Raker approves them.</p>
+   <p class="outc"><span class="outc-l">Status</span>December 2026: the 2027 strategic plans of all seven companies, and the group&rsquo;s own plan, have been through the pre-planning review, held before the annual planning meeting approves them.</p>
    <div class="bro2 ro"><div><b>Risk</b><p>A target worked back from what shareholders expect can sit well above what operations believe they can reach. If the drivers under it are not agreed with the people who own them, it comes back in step 7 as a missed KPI that nobody owns.</p></div><div><b>Opportunity</b><p>If every company keeps to the group template, the Board reads seven plans in one order, and the corporate KPIs become the top of every KPI tree in step 3.</p></div></div>
 </div>
   </div>
@@ -1346,7 +1346,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     </table></div>
     <div id="bp-d"></div>
    </div>
-   <p class="note">Band cut-offs here are dummy: Lengkap (complete) from 0.85, Hampir lengkap (nearly complete) from 0.70, Sebagian (partial) from 0.45, Minim (minimal) from 0.20, Awal/Draft (early draft) from 0.01, Belum ada (none) below that. Conformance is the plain mean of the three aspects. A weight of zero switches a subcriterion off, as the live workbook allows. Click a row for its nine subcriteria.</p>
+   <p class="note">The band names are the workbook&rsquo;s, in English; the cut-offs here are dummy: Complete from 0.85, Nearly complete from 0.70, Partial from 0.45, Minimal from 0.20, Early draft from 0.01, None below that. Conformance is the plain mean of the three aspects. A weight of zero switches a subcriterion off, as the live workbook allows. Click a row for its nine subcriteria.</p>
   </div>
  </section>
 </div></article>
@@ -1597,13 +1597,13 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
  <div class="open">
   <div class="otext">
    <p class="step"><b><span class="vh">Step </span>7</b>Reads the Results</p>
-   <h2>A Monthly Review That Counts What Was Promised at the Raker, Not What Is on the Dashboard</h2>
+   <h2>A Monthly Review That Counts What Was Promised in the Annual Plan, Not What Is on the Dashboard</h2>
    <p class="when">Strategic Management Office Specialist, Sep 2026 to now</p>
    <div class="txt">
-    <p>Before a department’s monthly review I read its Balanced Scorecard dashboard against what it committed at the Raker, with six checks. Do the KPI list and the targets still match the commitment? Is the monthly data complete? Do the month-to-date and year-to-date figures recompute from the monthly numbers? Does each figure have evidence behind it? Does every missed KPI have a PICA? Are the strategic initiatives complete?</p>
-    <p>The reading counts only the KPIs committed at the Raker. Otherwise a KPI that quietly leaves the dashboard makes the department look better than it is. A missed KPI needs a PICA with a cause the owner has confirmed, an action, an owner and a date, judged against ISO 9001 clause 10.2 on nonconformity and corrective action. So that this stays traceable when a new plan renumbers its objectives, I designed a system that keeps strategic objectives, KPIs and corporate risks linked from one plan to the next, and built a working prototype of it.</p>
+    <p>Before a department’s monthly review I read its Balanced Scorecard dashboard against what it committed in the annual plan, with six checks. Do the KPI list and the targets still match the commitment? Is the monthly data complete? Do the month-to-date and year-to-date figures recompute from the monthly numbers? Does each figure have evidence behind it? Does every missed KPI have a PICA? Are the strategic initiatives complete?</p>
+    <p>The reading counts only the KPIs committed in the annual plan. Otherwise a KPI that quietly leaves the dashboard makes the department look better than it is. A missed KPI needs a PICA with a cause the owner has confirmed, an action, an owner and a date, judged against ISO 9001 clause 10.2 on nonconformity and corrective action. So that this stays traceable when a new plan renumbers its objectives, I designed a system that keeps strategic objectives, KPIs and corporate risks linked from one plan to the next, and built a working prototype of it.</p>
    <p class="outc"><span class="outc-l">Status</span>Since August 2026 I run this reading before departments&rsquo; monthly reviews. The linking system is a proposal with a working prototype.</p>
-   <div class="bro2 ro"><div><b>Risk</b><p>The reading is only as good as the monthly data. A figure entered to match its target looks green unless someone recomputes it from the months behind it.</p></div><div><b>Opportunity</b><p>Every company is read against its own Raker commitment, so the Board can compare months and companies on one yardstick, and the open PICAs can become the next month&rsquo;s agenda.</p></div></div>
+   <div class="bro2 ro"><div><b>Risk</b><p>The reading is only as good as the monthly data. A figure entered to match its target looks green unless someone recomputes it from the months behind it.</p></div><div><b>Opportunity</b><p>Every company is read against its own annual plan, so the Board can compare months and companies on one yardstick, and the open PICAs can become the next month&rsquo;s agenda.</p></div></div>
 </div>
   </div>
   <figure class="ofig fw">
@@ -1611,7 +1611,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
    <dl class="facts f4"><div><dt>7</dt><dd>Companies</dd></div><div><dt>27</dt><dd>Divisions</dd></div><div><dt>42</dt><dd>Departments</dd></div><div><dt>78</dt><dd>Sections</dd></div></dl>
    <p class="cap f4n">Divisions, departments and sections belong to the six companies on the business process list of 14 December 2026, the list of steps 2 and 3. The seventh company, Ruby Selaras Dipa Dharma, comes to the Board but is not on that list.</p>
    <p class="cap vsh">The Monthly Cycle, with the Dates of the August 2026 Review</p>
-   <ol class="stages"><li><b>Pre-review</b><span>Each dashboard is read against the Raker commitment, with the six checks in the text</span><em>Before the meeting</em></li><li><b>Internal Review</b><span>Companies and support functions go through their month before the Board meeting</span><em>14&ndash;17 Sep</em></li><li><b>Board Review</b><span>Each of the seven companies presents its month to the Board</span><em>21 Sep</em></li><li><b>PICA</b><span>Every missed KPI needs a cause the owner confirms, an action, an owner and a date</span><em>Every month</em></li></ol>
+   <ol class="stages"><li><b>Pre-review</b><span>Each dashboard is read against what was committed in the annual plan, with the six checks in the text</span><em>Before the meeting</em></li><li><b>Internal Review</b><span>Companies and support functions go through their month before the Board meeting</span><em>14&ndash;17 Sep</em></li><li><b>Board Review</b><span>Each of the seven companies presents its month to the Board</span><em>21 Sep</em></li><li><b>PICA</b><span>Every missed KPI needs a cause the owner confirms, an action, an owner and a date</span><em>Every month</em></li></ol>
    <figcaption class="src">Real: the business process list of 14 December 2026, sheet Data, and the review of August 2026. The reading below runs on the invented Site Alfa.</figcaption>
   </figure>
  </div>
@@ -1624,13 +1624,13 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
     <button type="button" class="chip" data-pr="pica">File the missing PICAs</button>
     <button type="button" class="chip rs" data-pr="reset">Reset</button>
    </div>
-   <div class="prres"><p class="prb" id="pr-big"></p><div><p class="prc" id="pr-cap"></p><div class="prmini" id="pr-mini" aria-hidden="true"></div><div class="prkey"><span><i class="clean"></i>No finding</span><span><i class="flag"></i>One finding or more</span><span><i class="absent"></i>Committed, not on the dashboard</span><span><i class="extra"></i>On the dashboard, never committed</span></div><p class="mk-n">Each square is one KPI on the Raker list or the dashboard, in the order of the table below.</p></div></div>
+   <div class="prres"><p class="prb" id="pr-big"></p><div><p class="prc" id="pr-cap"></p><div class="prmini" id="pr-mini" aria-hidden="true"></div><div class="prkey"><span><i class="clean"></i>No finding</span><span><i class="flag"></i>One finding or more</span><span><i class="absent"></i>Committed, not on the dashboard</span><span><i class="extra"></i>On the dashboard, never committed</span></div><p class="mk-n">Each square is one KPI in the annual plan or on the dashboard, in the order of the table below.</p></div></div>
    <p class="insight" id="pr-ins" aria-live="polite"></p>
    <div class="scroll"><table class="prt" id="pr-t"><thead></thead><tbody></tbody></table></div>
    <p class="mk-n">In the month columns a dot means a figure is in, a middle dot means no figure, and a red 0 means a zero was typed in.</p>
    <h4 class="sub">PICA for the KPIs That Missed in September</h4>
    <div class="scroll"><table class="deriv picat" id="pr-p"><thead><tr><th>KPI</th><th>Problem</th><th>Root Cause, Confirmed by the Owner</th><th>Corrective Action</th><th>Owner</th><th>Due</th></tr></thead><tbody></tbody></table></div>
-   <p class="note">The sheet runs four of the six checks: the Raker list against the dashboard, data completeness, year to date recomputed with each KPI&rsquo;s own rule, and a PICA for every miss. It shows what the reading finds before the meeting, not how the department performed, so no achievement figure is printed. Every figure behind it is a dummy value.</p>
+   <p class="note">The sheet runs four of the six checks: the annual plan against the dashboard, data completeness, year to date recomputed with each KPI&rsquo;s own rule, and a PICA for every miss. It shows what the reading finds before the meeting, not how the department performed, so no achievement figure is printed. Every figure behind it is a dummy value.</p>
   </div>
  </section>
 </div></article>
@@ -1720,7 +1720,7 @@ html.js-calm *,html.js-calm *::before,html.js-calm *::after{animation:none!impor
   <li><b>Size People from the Work, Not from Last Year.</b>Operators come from fleet, roster and availability; mechanics from the downtime the fleet generates; supervisors from span of control. A request built that way can be argued with figures. <a href="#manpower">Step 5</a></li>
   <li><b>Report a Range, and Say Which Way It Can Break.</b>A single headcount number hides the exit rate it depends on. Two thousand runs show how wide the band is. <a href="#workforce">Step 6</a></li>
   <li><b>Make Every Number Recomputable.</b>The incentive workbook takes its inputs in marked cells, computes the rest by formula and flags any required input still empty, so a figure can be rebuilt from what went in. A reported total has to pass the same test, and step 8 shows one that did not. <a href="#engagement">Step 8</a>, <a href="#incentive">Step 9</a></li>
-  <li><b>Count What Was Promised, Not What Is on the Dashboard.</b>The monthly reading counts only the KPIs committed at the Raker, so a KPI that leaves the dashboard shows up as a gap instead of disappearing. <a href="#performance-review">Step 7</a></li>
+  <li><b>Count What Was Promised, Not What Is on the Dashboard.</b>The monthly reading counts only the KPIs committed in the annual plan, so a KPI that leaves the dashboard shows up as a gap instead of disappearing. <a href="#performance-review">Step 7</a></li>
  </ul>
 </div></section>
 
@@ -2150,7 +2150,7 @@ $('k-reset').addEventListener('click',function(){S.kview='c';S.kflag=false;S.kfi
 var SUBS=[{k:'1a',g:'map',t:'Output filled and written as a noun'},{k:'1b',g:'map',t:'Output not repeated'},{k:'1c',g:'map',t:'Plan, do and evaluate cycle complete'},{k:'1d',g:'map',t:'SOP, work instruction and standard documents mapped'},
  {k:'2a',g:'raci',t:'Exactly one Accountable'},{k:'2b',g:'raci',t:'Exactly one Responsible'},{k:'2c',g:'raci',t:'Every position has a RACI column'},
  {k:'3a',g:'fte',t:'FTE filled at the deepest rows'},{k:'3b',g:'fte',t:'Parent FTE equals the sum of its children'}];
-var BANDS=[[0.85,'Lengkap'],[0.70,'Hampir lengkap'],[0.45,'Sebagian'],[0.20,'Minim'],[0.01,'Awal/Draft'],[0,'Belum ada']];
+var BANDS=[[0.85,'Complete'],[0.70,'Nearly complete'],[0.45,'Partial'],[0.20,'Minimal'],[0.01,'Early draft'],[0,'None']];
 var FILES=[
  {e:'Mining',s:'Pit A',p:42,on:42,ou:40,ph:26,pc:25,sd:10,sm:9,a1:41,r1:42,pos:7,pr:7,dr:28,df:28,pt:14,pm:13},
  {e:'Mining',s:'Pit B',p:40,on:40,ou:37,ph:25,pc:23,sd:9,sm:8,a1:39,r1:40,pos:7,pr:7,dr:27,df:26,pt:13,pm:12},
@@ -2167,7 +2167,7 @@ var FILES=[
  {e:'HCGA',s:'Industrial Relations',p:21,on:17,ou:13,ph:12,pc:6,sd:5,sm:2,a1:15,r1:17,pos:3,pr:2,dr:13,df:8,pt:7,pm:3}];
 function ratios(f){return {'1a':f.on/f.p,'1b':f.on?f.ou/f.on:0,'1c':f.ph?f.pc/f.ph:0,'1d':f.sd?f.sm/f.sd:0,'2a':f.a1/f.p,'2b':f.r1/f.p,'2c':f.pos?f.pr/f.pos:0,'3a':f.dr?f.df/f.dr:0,'3b':f.pt?f.pm/f.pt:0};}
 function aspect(r,w,g){var n=0,d=0;SUBS.forEach(function(s){if(s.g!==g)return;n+=r[s.k]*w[s.k];d+=w[s.k];});return d>0?n/d:null;}
-function band(v){for(var i=0;i<BANDS.length;i++)if(v>=BANDS[i][0])return BANDS[i][1];return 'Belum ada';}
+function band(v){for(var i=0;i<BANDS.length;i++)if(v>=BANDS[i][0])return BANDS[i][1];return 'None';}
 function scoreBP(w){return FILES.map(function(f){var r=ratios(f),m=aspect(r,w,'map'),c=aspect(r,w,'raci'),t=aspect(r,w,'fte'),ps=[m,c,t].filter(function(x){return x!==null;}),cf=ps.length?sum(ps)/ps.length:0;return {f:f,r:r,map:m,raci:c,fte:t,conf:cf,status:band(cf)};});}
 var bpSel=4;
 function lc(t){return /^[A-Z]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);}
@@ -2181,11 +2181,11 @@ function renderBP(){
   ['map','raci','fte'].forEach(function(g){SUBS.filter(function(s){return s.g===g;}).forEach(function(s){h+='<span>'+s.k+'&nbsp; '+s.t+'</span><b style="'+(S.bpw[s.k]?'':'opacity:.35')+'">'+pc(x.r[s.k])+'</b><span class="w">Weight '+S.bpw[s.k]+'</span>';});
     h+='<span style="font-weight:600;color:var(--ink)">'+{map:'Process mapping',raci:'RACI',fte:'FTE'}[g]+'</span><b>'+(x[g]===null?'off':pc(x[g]))+'</b><span class="w"></span><hr>';});
   $('bp-d').innerHTML=h+'<span style="font-weight:600;color:var(--ink)">Conformance</span><b style="color:var(--cl)">'+pc(x.conf)+'</b><span class="w">'+x.status+'</span></div>';
-  var full=rows.filter(function(r){return r.status==='Lengkap';}).length,ins;
+  var full=rows.filter(function(r){return r.status==='Complete';}).length,ins;
   if(base){var ch=rows.map(function(r,i){return base[i].status!==r.status?r.f.s+' '+arrow(base[i].status,r.status):null;}).filter(Boolean);
     ins=ch.length?ch.length+(ch.length>1?' sections change':' section changes')+' band: '+ch.join('; ')+'. The weights are a policy choice, which is why the workbook prints them.':'No section changes band. The rule set is stable against this choice.';}
   else{var lo=rows.slice().sort(function(a,b){return a.conf-b.conf;})[0],weak=SUBS.slice().sort(function(a,b){return lo.r[a.k]-lo.r[b.k];}).slice(0,2);
-    ins='<b>'+full+'</b> '+(full===1?'section reaches':'sections reach')+' Lengkap, the top band. The weakest, '+lo.f.s+' at <b>'+pc(lo.conf)+'</b>, fails first on '+weak[0].k+' ('+lc(weak[0].t)+', '+pc(lo.r[weak[0].k],0)+') and '+weak[1].k+' ('+lc(weak[1].t)+', '+pc(lo.r[weak[1].k],0)+').';}
+    ins='<b>'+full+'</b> '+(full===1?'section reaches':'sections reach')+' the top band, Complete. The weakest, '+lo.f.s+' at <b>'+pc(lo.conf)+'</b>, fails first on '+weak[0].k+' ('+lc(weak[0].t)+', '+pc(lo.r[weak[0].k],0)+') and '+weak[1].k+' ('+lc(weak[1].t)+', '+pc(lo.r[weak[1].k],0)+').';}
   $('bp-ins').innerHTML=ins;
 }
 $('bp-t').addEventListener('click',function(e){var tr=e.target.closest('tr[data-i]');if(tr){bpSel=Number(tr.dataset.i);renderBP();}});
@@ -2342,9 +2342,9 @@ function renderSP(){
   var s=SPS,c=spCalc(s),ins;
   $('sp-roe').value=s.roe;$('sp-px').value=s.px;$('sp-cc').value=s.cc;
   $('sp-roe-o').textContent=s.roe+'%';$('sp-px-o').textContent='US$'+s.px;$('sp-cc-o').textContent='US$'+s.cc;
-  if(c.mg<=0)ins='At US$'+s.px+' coal and a cash cost of US$'+s.cc+', every tonne loses money, so <b>no volume</b> reaches a '+s.roe+'% return. The price assumption or the cost base has to change before Raker.';
+  if(c.mg<=0)ins='At US$'+s.px+' coal and a cash cost of US$'+s.cc+', every tonne loses money, so <b>no volume</b> reaches a '+s.roe+'% return. The price assumption or the cost base has to change before the annual planning meeting.';
   else if(c.ok)ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa needs <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne. Capacity is '+nf(SPK.cap,2)+' Mt, so the target holds with <b>'+nf(SPK.cap-c.v,2)+' Mt</b> to spare, and cash cost can rise to <b>'+ut(c.ccMax)+'</b> before it breaks.';
-  else ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa would need <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne, more than the '+nf(SPK.cap,2)+' Mt it can move. Before the Raker, either cash cost comes down to <b>'+ut(c.ccMax)+'</b> or the return asked drops to <b>'+nf(c.roeMax,1)+'%</b>.';
+  else ins='At a '+s.roe+'% return and US$'+s.px+' coal, Site Alfa would need <b>'+mt(c.v)+'</b> at US$'+s.cc+' a tonne, more than the '+nf(SPK.cap,2)+' Mt it can move. Before the annual planning meeting, either cash cost comes down to <b>'+ut(c.ccMax)+'</b> or the return asked drops to <b>'+nf(c.roeMax,1)+'%</b>.';
   var el=$('sp-ins');el.innerHTML=ins;el.classList.toggle('loss',!c.ok);
   $('sp-out').innerHTML='<span class="spl">Corporate KPIs that fall out</span><span>Volume</span><b>'+(isFinite(c.v)?'At least '+mt(c.v):'None reaches the target')+'</b><span>Cash cost</span><b>At most US$'+s.cc+' a tonne</b><span>Overburden</span><b>'+(isFinite(c.v)?nf(c.ob,1)+' Mbcm':'None')+'</b>';
   var rows=[[1,'Return on equity asked','Input',s.roe+'%'],[2,'Equity','Dummy',um(SPK.E)],[3,'Net profit required','1 &times; 2',um(c.np)],
@@ -2538,7 +2538,7 @@ function renderPR(){
   $('pr-big').innerHTML=N+'<small>'+(N===1?'finding':'findings')+'</small>';
   $('pr-cap').innerHTML='For the Mining Department to answer before its monthly review, from four of the six checks.';
   $('pr-mini').innerHTML=E.map(function(e){return '<i class="'+e.cls+'"></i>';}).join('');
-  if(ab.length)t.push(prQL(ab)+(ab.length>1?' are':' is')+' committed at the Raker but not on the dashboard, so the reading still counts '+(ab.length>1?'them':'it')+' and asks why '+(ab.length>1?'they':'it')+' left.');
+  if(ab.length)t.push(prQL(ab)+(ab.length>1?' are':' is')+' committed in the annual plan but not on the dashboard, so the reading still counts '+(ab.length>1?'them':'it')+' and asks why '+(ab.length>1?'they':'it')+' left.');
   if(ex.length)t.push(prQL(ex)+(ex.length>1?' are':' is')+' on the dashboard but '+(ex.length>1?'were':'was')+' never committed, so '+(ex.length>1?'they do':'it does')+' not count.');
   if(nd.length)c.push(prQL(nd)+(nd.length>1?' have':' has')+' no September figure');
   if(zr.length)c.push((c.length?'zeros':'Zeros')+' were typed into '+prQL(zr,'.'));
@@ -2547,7 +2547,7 @@ function renderPR(){
   if(np.length)t.push(prQL(np)+' missed and '+(np.length>1?'have':'has')+' no PICA.');
   if(uc.length)t.push('The PICA for '+prQL(uc)+' names a cause the owner has not confirmed, so it stays open.');
   $('pr-ins').innerHTML=(N?'<b>'+N+'</b> '+(N===1?'finding':'findings')+'. ':'Every check passes. ')+t.join(' ');
-  var th='<tr><th>KPI</th><th>Raker</th><th>Dashboard</th>'+PRM.map(function(m){return '<th class="m">'+m+'</th>';}).join('')+'<th>Year to Date</th><th>PICA</th></tr>';
+  var th='<tr><th>KPI</th><th>Annual Plan</th><th>Dashboard</th>'+PRM.map(function(m){return '<th class="m">'+m+'</th>';}).join('')+'<th>Year to Date</th><th>PICA</th></tr>';
   var body=E.map(function(e){var k=e.k;
     var cells=e.a.map(function(v,i){if(!e.onDash||v===null)return '<td class="m e" title="'+PRM[i]+': no figure">&middot;</td>';if(v===0&&!k.zok)return '<td class="m z" title="'+PRM[i]+': zero typed in">0</td>';return '<td class="m" title="'+PRM[i]+': figure in">&#9679;</td>';}).join('');
     var y=(!k.raker||!e.onDash)?'&ndash;':(e.ytd?'<span class="pk miss">Changes under one rule</span>':'<span class="pk ok">Recomputes</span>');
