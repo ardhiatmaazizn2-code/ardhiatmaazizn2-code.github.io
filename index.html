@@ -341,10 +341,10 @@ details.dd summary b{color:var(--ink);font-weight:600}
 /* manpower org chart */
 .org{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 @media (max-width:640px){.org{grid-template-columns:minmax(0,1fr)}}
-.dept h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:0 0 8px}
+.dept{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}.dept+.dept{margin-top:24px}.dept h4{flex:0 0 100%;font-family:var(--sans);font-size:14.5px;font-weight:600;margin:0}
 .dept h4 span{color:var(--ink2);font-weight:500}
-.sshg{position:relative;border:1.5px solid var(--ink);padding:24px 8px 8px;margin:0 0 12px}
-.sshg>em{position:absolute;top:6px;left:8px;font-style:normal;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--ink2)}
+.sshg{position:relative;border:1.5px solid var(--ink);padding:8px;margin:0;flex:0 1 auto;max-width:100%}
+.sshg>em{display:block;margin:0 0 6px;white-space:nowrap;font-style:normal;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--ink2)}
 .pods{display:flex;flex-wrap:wrap;gap:8px}
 .pod{border:1.5px solid var(--cl);padding:4px 6px 6px;width:72px;font-family:var(--sans);font-size:13px;line-height:1.2;font-weight:600;color:var(--cl)}
 .pod.rel{border-style:dashed;color:var(--ink2);border-color:var(--ink2)}
@@ -448,7 +448,7 @@ details.dd summary b{color:var(--ink);font-weight:600}
 
 /* ---------- opening conclusion: the management cycle, read plan to act ---------- */
 .sys{margin-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.28)}
-.pr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.sys .pr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .phn{font:600 18px/1.2 var(--sans);letter-spacing:-.01em;color:#fff;padding-top:3px}
 .phn span{display:block;margin-top:4px;font-weight:400;font-size:13px;line-height:1.35;color:var(--on2)}
 .sysl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
